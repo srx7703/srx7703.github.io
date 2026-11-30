@@ -1,7 +1,9 @@
 {
- "generated_at": "2026-11-30T19:46:56.796873+00:00",
+ "generated_at": "2026-11-30T20:41:13.463875+00:00",
  "plan": "docs/EVALUATION_PLAN.md",
- "snapshot_vintages_written": [],
+ "snapshot_vintages_written": [
+  "/home/runner/work/srx7703.github.io/srx7703.github.io/data/snapshots/valuation/vintages/2026-11-30-snapshot.parquet"
+ ],
  "tracks": {
   "optical": {
    "consensus_accuracy": {
@@ -10,14 +12,14 @@
    },
    "revision_persistence": {
     "status": "not_yet",
-    "why": "no window yet has 10 listings whose consensus moved; 45 windows were dropped for being too quiet"
+    "why": "no window yet has 10 listings whose consensus moved; 49 windows were dropped for being too quiet"
    },
    "valuation_dispersion": {
     "status": "partial",
-    "as_of": "2026-11-30T19:46:55.464694+00:00",
-    "iqr": 31.76806868588035,
-    "p25": 19.54134644371522,
-    "p75": 51.30941512959557,
+    "as_of": "2026-11-30T20:41:12.175514+00:00",
+    "iqr": 32.60081941423038,
+    "p25": 19.470324237771557,
+    "p75": 52.071143652001936,
     "median": 32.028656146311285,
     "n_priced": 34,
     "n_listings": 34,
@@ -25,7 +27,7 @@
    },
    "dual_listing_premium": {
     "status": "partial",
-    "as_of": "2026-11-30T19:46:55.464694+00:00",
+    "as_of": "2026-11-30T20:41:12.175514+00:00",
     "pairs": [
      {
       "name": "YOFC",
@@ -234,79 +236,79 @@
    },
    "revision_persistence": {
     "status": "partial",
-    "periods_used": 2,
-    "periods_dropped_as_quiet": 43,
-    "n_transitions": 60,
+    "periods_used": 3,
+    "periods_dropped_as_quiet": 46,
+    "n_transitions": 86,
     "step_days": 7,
     "horizon_days": 28,
     "matrix": {
      "up": {
-      "up": 6,
+      "up": 12,
       "unchanged": 2,
-      "down": 10
+      "down": 11
      },
      "unchanged": {
-      "up": 12,
-      "unchanged": 12,
-      "down": 15
+      "up": 16,
+      "unchanged": 15,
+      "down": 20
      },
      "down": {
       "up": 0,
-      "unchanged": 0,
-      "down": 3
+      "unchanged": 1,
+      "down": 9
      }
     },
     "row_shares": {
      "up": {
-      "up": 0.3333333333333333,
-      "unchanged": 0.1111111111111111,
-      "down": 0.5555555555555556
+      "up": 0.48,
+      "unchanged": 0.08,
+      "down": 0.44
      },
      "unchanged": {
-      "up": 0.3076923076923077,
-      "unchanged": 0.3076923076923077,
-      "down": 0.38461538461538464
+      "up": 0.3137254901960784,
+      "unchanged": 0.29411764705882354,
+      "down": 0.39215686274509803
      },
      "down": {
       "up": 0.0,
-      "unchanged": 0.0,
-      "down": 1.0
+      "unchanged": 0.1,
+      "down": 0.9
      }
     },
     "chi_square": {
-     "statistic": 6.446886446886447,
+     "statistic": 14.113194211017742,
      "df": 4,
-     "p_value": 0.16816788243155065,
-     "min_expected": 0.7,
+     "p_value": 0.006942413256067336,
+     "min_expected": 2.0930232558139537,
      "reliable": false,
-     "why": "the thinnest expected cell is 0.70, below 5; the asymptotic p-value is not dependable at that count"
+     "why": "the thinnest expected cell is 2.09, below 5; the asymptotic p-value is not dependable at that count"
     },
     "note": "a short history, and the same listing contributes to overlapping windows, so the transitions are not independent observations and the p-value is optimistic. Reported as a description of what has happened, not as evidence of persistence"
    },
    "valuation_dispersion": {
     "status": "partial",
-    "as_of": "2026-11-30T19:46:55.464694+00:00",
-    "iqr": 15.213937797955996,
-    "p25": 11.28568934596645,
+    "as_of": "2026-11-30T20:41:12.175514+00:00",
+    "iqr": 15.195206104182075,
+    "p25": 11.30442103974037,
     "p75": 26.499627143922446,
-    "median": 17.15749235474006,
+    "median": 17.45633187772926,
     "n_priced": 25,
     "n_listings": 34,
     "note": "one observation so far; the series needs quarter ends to answer whether the spread narrows"
    },
    "dual_listing_premium": {
     "status": "partial",
-    "as_of": "2026-11-30T19:46:55.464694+00:00",
+    "as_of": "2026-11-30T20:41:12.175514+00:00",
     "pairs": [
      {
       "name": "CATL",
       "primary": "300750.SZ",
       "secondary": "3750.HK",
-      "primary_pe": 11.28568934596645,
-      "secondary_pe": 14.097648011959492,
+      "primary_pe": 11.30442103974037,
+      "secondary_pe": 14.121046921622636,
       "basis": "both lines on 300750.SZ's consensus for calendar 2026",
       "nm": null,
-      "premium": -0.19946296457448554
+      "premium": -0.19946296457448565
      },
      {
       "name": "BYD",
@@ -319,7 +321,7 @@
       "premium": 0.49630972998563627
      }
     ],
-    "median_premium": 0.14842338270557537,
+    "median_premium": 0.1484233827055753,
     "note": "the premium is the A line over the H line on identical reported earnings"
    },
    "share_bases": {
@@ -623,15 +625,15 @@
    },
    "revision_persistence": {
     "status": "not_yet",
-    "why": "no window yet has 10 listings whose consensus moved; 36 windows were dropped for being too quiet"
+    "why": "no window yet has 10 listings whose consensus moved; 40 windows were dropped for being too quiet"
    },
    "valuation_dispersion": {
     "status": "partial",
-    "as_of": "2026-11-30T19:46:55.464694+00:00",
-    "iqr": 98.40897449081865,
-    "p25": 18.805095180631156,
-    "p75": 117.2140696714498,
-    "median": 31.344313559605734,
+    "as_of": "2026-11-30T20:41:12.175514+00:00",
+    "iqr": 98.42727508158795,
+    "p25": 18.82011188670219,
+    "p75": 117.24738696829014,
+    "median": 31.440981565428473,
     "n_priced": 6,
     "n_listings": 8,
     "note": "one observation so far; the series needs quarter ends to answer whether the spread narrows"
@@ -652,62 +654,62 @@
    },
    "revision_persistence": {
     "status": "partial",
-    "periods_used": 3,
-    "periods_dropped_as_quiet": 37,
-    "n_transitions": 87,
+    "periods_used": 4,
+    "periods_dropped_as_quiet": 40,
+    "n_transitions": 116,
     "step_days": 7,
     "horizon_days": 28,
     "matrix": {
      "up": {
-      "up": 5,
-      "unchanged": 15,
-      "down": 8
+      "up": 9,
+      "unchanged": 19,
+      "down": 9
      },
      "unchanged": {
-      "up": 14,
-      "unchanged": 27,
-      "down": 10
+      "up": 22,
+      "unchanged": 30,
+      "down": 12
      },
      "down": {
-      "up": 2,
-      "unchanged": 2,
-      "down": 4
+      "up": 4,
+      "unchanged": 5,
+      "down": 6
      }
     },
     "row_shares": {
      "up": {
-      "up": 0.17857142857142858,
-      "unchanged": 0.5357142857142857,
-      "down": 0.2857142857142857
+      "up": 0.24324324324324326,
+      "unchanged": 0.5135135135135135,
+      "down": 0.24324324324324326
      },
      "unchanged": {
-      "up": 0.27450980392156865,
-      "unchanged": 0.5294117647058824,
-      "down": 0.19607843137254902
+      "up": 0.34375,
+      "unchanged": 0.46875,
+      "down": 0.1875
      },
      "down": {
-      "up": 0.25,
-      "unchanged": 0.25,
-      "down": 0.5
+      "up": 0.26666666666666666,
+      "unchanged": 0.3333333333333333,
+      "down": 0.4
      }
     },
     "chi_square": {
-     "statistic": 4.534843482847684,
+     "statistic": 3.9858446541779875,
      "df": 4,
-     "p_value": 0.33843591476085977,
-     "min_expected": 1.9310344827586208,
+     "p_value": 0.40792495713766364,
+     "min_expected": 3.4913793103448274,
      "reliable": false,
-     "why": "the thinnest expected cell is 1.93, below 5; the asymptotic p-value is not dependable at that count"
+     "why": "the thinnest expected cell is 3.49, below 5; the asymptotic p-value is not dependable at that count"
     },
     "note": "a short history, and the same listing contributes to overlapping windows, so the transitions are not independent observations and the p-value is optimistic. Reported as a description of what has happened, not as evidence of persistence"
    },
    "valuation_dispersion": {
     "status": "partial",
-    "as_of": "2026-11-30T19:46:55.464694+00:00",
-    "iqr": 5.6389792253754045,
-    "p25": 18.737476696337094,
-    "p75": 24.3764559217125,
-    "median": 21.186656777617333,
+    "as_of": "2026-11-30T20:41:12.175514+00:00",
+    "iqr": 5.588286647136318,
+    "p25": 18.78609709047444,
+    "p75": 24.374383737610756,
+    "median": 21.258541812076007,
     "n_priced": 27,
     "n_listings": 30,
     "note": "one observation so far; the series needs quarter ends to answer whether the spread narrows"
@@ -728,15 +730,15 @@
    },
    "revision_persistence": {
     "status": "not_yet",
-    "why": "no window yet has 10 listings whose consensus moved; 3 windows were dropped for being too quiet"
+    "why": "no window yet has 10 listings whose consensus moved; 6 windows were dropped for being too quiet"
    },
    "valuation_dispersion": {
     "status": "partial",
-    "as_of": "2026-11-30T19:46:55.464694+00:00",
-    "iqr": 6.109827464037798,
-    "p25": 9.941530151070213,
-    "p75": 16.05135761510801,
-    "median": 12.957121263718866,
+    "as_of": "2026-11-30T20:41:12.175514+00:00",
+    "iqr": 6.125268333609473,
+    "p25": 9.941534218350167,
+    "p75": 16.06680255195964,
+    "median": 12.115356605330874,
     "n_priced": 23,
     "n_listings": 23,
     "note": "one observation so far; the series needs quarter ends to answer whether the spread narrows"

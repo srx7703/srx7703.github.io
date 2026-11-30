@@ -296,6 +296,20 @@
  {
   "ticker": "GEV",
   "name": "GE Vernova",
+  "as_of": "2026-09-01",
+  "year": 2026,
+  "eps": 30.70764
+ },
+ {
+  "ticker": "GEV",
+  "name": "GE Vernova",
+  "as_of": "2026-09-01",
+  "year": 2027,
+  "eps": 24.45406
+ },
+ {
+  "ticker": "GEV",
+  "name": "GE Vernova",
   "as_of": "2026-09-03",
   "year": 2026,
   "eps": 30.70764
@@ -478,6 +492,20 @@
  {
   "ticker": "GEV",
   "name": "GE Vernova",
+  "as_of": "2026-10-01",
+  "year": 2026,
+  "eps": 30.74622
+ },
+ {
+  "ticker": "GEV",
+  "name": "GE Vernova",
+  "as_of": "2026-10-01",
+  "year": 2027,
+  "eps": 24.60952
+ },
+ {
+  "ticker": "GEV",
+  "name": "GE Vernova",
   "as_of": "2026-10-03",
   "year": 2026,
   "eps": 30.6543
@@ -590,6 +618,20 @@
  {
   "ticker": "GEV",
   "name": "GE Vernova",
+  "as_of": "2026-10-31",
+  "year": 2026,
+  "eps": 30.42269
+ },
+ {
+  "ticker": "GEV",
+  "name": "GE Vernova",
+  "as_of": "2026-10-31",
+  "year": 2027,
+  "eps": 24.44026
+ },
+ {
+  "ticker": "GEV",
+  "name": "GE Vernova",
   "as_of": "2026-11-02",
   "year": 2026,
   "eps": 31.6879
@@ -640,6 +682,20 @@
   "ticker": "GEV",
   "name": "GE Vernova",
   "as_of": "2026-11-23",
+  "year": 2027,
+  "eps": 25.95559
+ },
+ {
+  "ticker": "GEV",
+  "name": "GE Vernova",
+  "as_of": "2026-11-30",
+  "year": 2026,
+  "eps": 31.79654
+ },
+ {
+  "ticker": "GEV",
+  "name": "GE Vernova",
+  "as_of": "2026-11-30",
   "year": 2027,
   "eps": 26.23496
  },
@@ -793,6 +849,13 @@
  {
   "ticker": "ENR.DE",
   "name": "Siemens Energy",
+  "as_of": "2026-09-01",
+  "year": 2026,
+  "eps": 6.6401775
+ },
+ {
+  "ticker": "ENR.DE",
+  "name": "Siemens Energy",
   "as_of": "2026-09-03",
   "year": 2026,
   "eps": 4.8919025
@@ -884,6 +947,13 @@
  {
   "ticker": "ENR.DE",
   "name": "Siemens Energy",
+  "as_of": "2026-10-01",
+  "year": 2026,
+  "eps": 6.7015175
+ },
+ {
+  "ticker": "ENR.DE",
+  "name": "Siemens Energy",
   "as_of": "2026-10-03",
   "year": 2026,
   "eps": 4.90332
@@ -940,6 +1010,13 @@
  {
   "ticker": "ENR.DE",
   "name": "Siemens Energy",
+  "as_of": "2026-10-31",
+  "year": 2026,
+  "eps": 6.7318375
+ },
+ {
+  "ticker": "ENR.DE",
+  "name": "Siemens Energy",
   "as_of": "2026-11-02",
   "year": 2026,
   "eps": 4.9509475
@@ -962,6 +1039,13 @@
   "ticker": "ENR.DE",
   "name": "Siemens Energy",
   "as_of": "2026-11-23",
+  "year": 2026,
+  "eps": 6.75833
+ },
+ {
+  "ticker": "ENR.DE",
+  "name": "Siemens Energy",
+  "as_of": "2026-11-30",
   "year": 2026,
   "eps": 7.001895
  },
@@ -1115,6 +1199,13 @@
  {
   "ticker": "7011.T",
   "name": "Mitsubishi Heavy Industries",
+  "as_of": "2026-09-01",
+  "year": 2027,
+  "eps": 144.52893
+ },
+ {
+  "ticker": "7011.T",
+  "name": "Mitsubishi Heavy Industries",
   "as_of": "2026-09-03",
   "year": 2027,
   "eps": 144.52893
@@ -1227,6 +1318,13 @@
  {
   "ticker": "7011.T",
   "name": "Mitsubishi Heavy Industries",
+  "as_of": "2026-10-01",
+  "year": 2027,
+  "eps": 146.9220225
+ },
+ {
+  "ticker": "7011.T",
+  "name": "Mitsubishi Heavy Industries",
   "as_of": "2026-10-03",
   "year": 2027,
   "eps": 146.9220225
@@ -1311,6 +1409,13 @@
  {
   "ticker": "7011.T",
   "name": "Mitsubishi Heavy Industries",
+  "as_of": "2026-10-31",
+  "year": 2027,
+  "eps": 148.471975
+ },
+ {
+  "ticker": "7011.T",
+  "name": "Mitsubishi Heavy Industries",
   "as_of": "2026-11-02",
   "year": 2026,
   "eps": 125.7233125
@@ -1355,14 +1460,21 @@
   "name": "Mitsubishi Heavy Industries",
   "as_of": "2026-11-23",
   "year": 2026,
-  "eps": 129.919225
+  "eps": 129.34057
  },
  {
   "ticker": "7011.T",
   "name": "Mitsubishi Heavy Industries",
   "as_of": "2026-11-23",
   "year": 2027,
-  "eps": 153.715495
+  "eps": 152.86636000000001
+ },
+ {
+  "ticker": "7011.T",
+  "name": "Mitsubishi Heavy Industries",
+  "as_of": "2026-11-30",
+  "year": 2027,
+  "eps": 154.830625
  },
  {
   "ticker": "CAT",
@@ -1661,6 +1773,20 @@
  {
   "ticker": "CAT",
   "name": "Caterpillar",
+  "as_of": "2026-09-01",
+  "year": 2026,
+  "eps": 27.30467
+ },
+ {
+  "ticker": "CAT",
+  "name": "Caterpillar",
+  "as_of": "2026-09-01",
+  "year": 2027,
+  "eps": 32.37746
+ },
+ {
+  "ticker": "CAT",
+  "name": "Caterpillar",
   "as_of": "2026-09-03",
   "year": 2026,
   "eps": 27.19206
@@ -1843,6 +1969,20 @@
  {
   "ticker": "CAT",
   "name": "Caterpillar",
+  "as_of": "2026-10-01",
+  "year": 2026,
+  "eps": 27.18657
+ },
+ {
+  "ticker": "CAT",
+  "name": "Caterpillar",
+  "as_of": "2026-10-01",
+  "year": 2027,
+  "eps": 32.37734
+ },
+ {
+  "ticker": "CAT",
+  "name": "Caterpillar",
   "as_of": "2026-10-03",
   "year": 2026,
   "eps": 27.18657
@@ -1955,6 +2095,20 @@
  {
   "ticker": "CAT",
   "name": "Caterpillar",
+  "as_of": "2026-10-31",
+  "year": 2026,
+  "eps": 27.32942
+ },
+ {
+  "ticker": "CAT",
+  "name": "Caterpillar",
+  "as_of": "2026-10-31",
+  "year": 2027,
+  "eps": 32.17498
+ },
+ {
+  "ticker": "CAT",
+  "name": "Caterpillar",
   "as_of": "2026-11-02",
   "year": 2026,
   "eps": 27.16462
@@ -1999,7 +2153,7 @@
   "name": "Caterpillar",
   "as_of": "2026-11-23",
   "year": 2026,
-  "eps": 27.02847
+  "eps": 27.13921
  },
  {
   "ticker": "CAT",
@@ -2007,6 +2161,20 @@
   "as_of": "2026-11-23",
   "year": 2027,
   "eps": 32.1774
+ },
+ {
+  "ticker": "CAT",
+  "name": "Caterpillar",
+  "as_of": "2026-11-30",
+  "year": 2026,
+  "eps": 27.02847
+ },
+ {
+  "ticker": "CAT",
+  "name": "Caterpillar",
+  "as_of": "2026-11-30",
+  "year": 2027,
+  "eps": 32.18296
  },
  {
   "ticker": "CMI",
@@ -2305,6 +2473,20 @@
  {
   "ticker": "CMI",
   "name": "Cummins",
+  "as_of": "2026-09-01",
+  "year": 2026,
+  "eps": 28.79946
+ },
+ {
+  "ticker": "CMI",
+  "name": "Cummins",
+  "as_of": "2026-09-01",
+  "year": 2027,
+  "eps": 33.78117
+ },
+ {
+  "ticker": "CMI",
+  "name": "Cummins",
   "as_of": "2026-09-03",
   "year": 2026,
   "eps": 28.41626
@@ -2487,6 +2669,20 @@
  {
   "ticker": "CMI",
   "name": "Cummins",
+  "as_of": "2026-10-01",
+  "year": 2026,
+  "eps": 28.2241
+ },
+ {
+  "ticker": "CMI",
+  "name": "Cummins",
+  "as_of": "2026-10-01",
+  "year": 2027,
+  "eps": 33.73172
+ },
+ {
+  "ticker": "CMI",
+  "name": "Cummins",
   "as_of": "2026-10-03",
   "year": 2026,
   "eps": 28.26209
@@ -2599,6 +2795,20 @@
  {
   "ticker": "CMI",
   "name": "Cummins",
+  "as_of": "2026-10-31",
+  "year": 2026,
+  "eps": 28.24108
+ },
+ {
+  "ticker": "CMI",
+  "name": "Cummins",
+  "as_of": "2026-10-31",
+  "year": 2027,
+  "eps": 34.22257
+ },
+ {
+  "ticker": "CMI",
+  "name": "Cummins",
   "as_of": "2026-11-02",
   "year": 2026,
   "eps": 28.08471
@@ -2642,13 +2852,27 @@
   "ticker": "CMI",
   "name": "Cummins",
   "as_of": "2026-11-23",
+  "year": 2026,
+  "eps": 28.08471
+ },
+ {
+  "ticker": "CMI",
+  "name": "Cummins",
+  "as_of": "2026-11-23",
+  "year": 2027,
+  "eps": 34.34487
+ },
+ {
+  "ticker": "CMI",
+  "name": "Cummins",
+  "as_of": "2026-11-30",
   "year": 2026,
   "eps": 27.69039
  },
  {
   "ticker": "CMI",
   "name": "Cummins",
-  "as_of": "2026-11-23",
+  "as_of": "2026-11-30",
   "year": 2027,
   "eps": 33.38547
  },
@@ -2949,6 +3173,20 @@
  {
   "ticker": "BKR",
   "name": "Baker Hughes",
+  "as_of": "2026-09-01",
+  "year": 2026,
+  "eps": 2.603
+ },
+ {
+  "ticker": "BKR",
+  "name": "Baker Hughes",
+  "as_of": "2026-09-01",
+  "year": 2027,
+  "eps": 3.16072
+ },
+ {
+  "ticker": "BKR",
+  "name": "Baker Hughes",
   "as_of": "2026-09-03",
   "year": 2026,
   "eps": 2.60112
@@ -3131,6 +3369,20 @@
  {
   "ticker": "BKR",
   "name": "Baker Hughes",
+  "as_of": "2026-10-01",
+  "year": 2026,
+  "eps": 2.57609
+ },
+ {
+  "ticker": "BKR",
+  "name": "Baker Hughes",
+  "as_of": "2026-10-01",
+  "year": 2027,
+  "eps": 3.11092
+ },
+ {
+  "ticker": "BKR",
+  "name": "Baker Hughes",
   "as_of": "2026-10-03",
   "year": 2026,
   "eps": 2.56924
@@ -3243,6 +3495,20 @@
  {
   "ticker": "BKR",
   "name": "Baker Hughes",
+  "as_of": "2026-10-31",
+  "year": 2026,
+  "eps": 2.55457
+ },
+ {
+  "ticker": "BKR",
+  "name": "Baker Hughes",
+  "as_of": "2026-10-31",
+  "year": 2027,
+  "eps": 2.941
+ },
+ {
+  "ticker": "BKR",
+  "name": "Baker Hughes",
   "as_of": "2026-11-02",
   "year": 2026,
   "eps": 2.61317
@@ -3287,14 +3553,28 @@
   "name": "Baker Hughes",
   "as_of": "2026-11-23",
   "year": 2026,
-  "eps": 2.53872
+  "eps": 2.55098
  },
  {
   "ticker": "BKR",
   "name": "Baker Hughes",
   "as_of": "2026-11-23",
   "year": 2027,
-  "eps": 2.80421
+  "eps": 2.80537
+ },
+ {
+  "ticker": "BKR",
+  "name": "Baker Hughes",
+  "as_of": "2026-11-30",
+  "year": 2026,
+  "eps": 2.49081
+ },
+ {
+  "ticker": "BKR",
+  "name": "Baker Hughes",
+  "as_of": "2026-11-30",
+  "year": 2027,
+  "eps": 2.78781
  },
  {
   "ticker": "BE",
@@ -3593,6 +3873,20 @@
  {
   "ticker": "BE",
   "name": "Bloom Energy",
+  "as_of": "2026-09-01",
+  "year": 2026,
+  "eps": 2.69134
+ },
+ {
+  "ticker": "BE",
+  "name": "Bloom Energy",
+  "as_of": "2026-09-01",
+  "year": 2027,
+  "eps": 4.92763
+ },
+ {
+  "ticker": "BE",
+  "name": "Bloom Energy",
   "as_of": "2026-09-03",
   "year": 2026,
   "eps": 2.7062
@@ -3775,6 +4069,20 @@
  {
   "ticker": "BE",
   "name": "Bloom Energy",
+  "as_of": "2026-10-01",
+  "year": 2026,
+  "eps": 2.67101
+ },
+ {
+  "ticker": "BE",
+  "name": "Bloom Energy",
+  "as_of": "2026-10-01",
+  "year": 2027,
+  "eps": 4.95125
+ },
+ {
+  "ticker": "BE",
+  "name": "Bloom Energy",
   "as_of": "2026-10-03",
   "year": 2026,
   "eps": 2.69085
@@ -3887,6 +4195,20 @@
  {
   "ticker": "BE",
   "name": "Bloom Energy",
+  "as_of": "2026-10-31",
+  "year": 2026,
+  "eps": 3.21688
+ },
+ {
+  "ticker": "BE",
+  "name": "Bloom Energy",
+  "as_of": "2026-10-31",
+  "year": 2027,
+  "eps": 5.31008
+ },
+ {
+  "ticker": "BE",
+  "name": "Bloom Energy",
   "as_of": "2026-11-02",
   "year": 2026,
   "eps": 3.26673
@@ -3938,7 +4260,21 @@
   "name": "Bloom Energy",
   "as_of": "2026-11-23",
   "year": 2027,
-  "eps": 5.31428
+  "eps": 5.32391
+ },
+ {
+  "ticker": "BE",
+  "name": "Bloom Energy",
+  "as_of": "2026-11-30",
+  "year": 2026,
+  "eps": 3.26858
+ },
+ {
+  "ticker": "BE",
+  "name": "Bloom Energy",
+  "as_of": "2026-11-30",
+  "year": 2027,
+  "eps": 5.35406
  },
  {
   "ticker": "CEG",
@@ -4237,6 +4573,20 @@
  {
   "ticker": "CEG",
   "name": "Constellation Energy",
+  "as_of": "2026-09-01",
+  "year": 2026,
+  "eps": 12.145
+ },
+ {
+  "ticker": "CEG",
+  "name": "Constellation Energy",
+  "as_of": "2026-09-01",
+  "year": 2027,
+  "eps": 13.377
+ },
+ {
+  "ticker": "CEG",
+  "name": "Constellation Energy",
   "as_of": "2026-09-03",
   "year": 2026,
   "eps": 12.16306
@@ -4419,6 +4769,20 @@
  {
   "ticker": "CEG",
   "name": "Constellation Energy",
+  "as_of": "2026-10-01",
+  "year": 2026,
+  "eps": 12.145
+ },
+ {
+  "ticker": "CEG",
+  "name": "Constellation Energy",
+  "as_of": "2026-10-01",
+  "year": 2027,
+  "eps": 13.35841
+ },
+ {
+  "ticker": "CEG",
+  "name": "Constellation Energy",
   "as_of": "2026-10-03",
   "year": 2026,
   "eps": 12.16306
@@ -4531,6 +4895,20 @@
  {
   "ticker": "CEG",
   "name": "Constellation Energy",
+  "as_of": "2026-10-31",
+  "year": 2026,
+  "eps": 12.19828
+ },
+ {
+  "ticker": "CEG",
+  "name": "Constellation Energy",
+  "as_of": "2026-10-31",
+  "year": 2027,
+  "eps": 13.3848
+ },
+ {
+  "ticker": "CEG",
+  "name": "Constellation Energy",
   "as_of": "2026-11-02",
   "year": 2026,
   "eps": 12.17737
@@ -4583,6 +4961,20 @@
   "as_of": "2026-11-23",
   "year": 2027,
   "eps": 13.38236
+ },
+ {
+  "ticker": "CEG",
+  "name": "Constellation Energy",
+  "as_of": "2026-11-30",
+  "year": 2026,
+  "eps": 12.57588
+ },
+ {
+  "ticker": "CEG",
+  "name": "Constellation Energy",
+  "as_of": "2026-11-30",
+  "year": 2027,
+  "eps": 13.40093
  },
  {
   "ticker": "VST",
@@ -4881,6 +5273,20 @@
  {
   "ticker": "VST",
   "name": "Vistra",
+  "as_of": "2026-09-01",
+  "year": 2026,
+  "eps": 9.58625
+ },
+ {
+  "ticker": "VST",
+  "name": "Vistra",
+  "as_of": "2026-09-01",
+  "year": 2027,
+  "eps": 10.34614
+ },
+ {
+  "ticker": "VST",
+  "name": "Vistra",
   "as_of": "2026-09-03",
   "year": 2026,
   "eps": 9.58625
@@ -5059,6 +5465,20 @@
   "as_of": "2026-09-28",
   "year": 2027,
   "eps": 10.38114
+ },
+ {
+  "ticker": "VST",
+  "name": "Vistra",
+  "as_of": "2026-10-01",
+  "year": 2026,
+  "eps": 9.51078
+ },
+ {
+  "ticker": "VST",
+  "name": "Vistra",
+  "as_of": "2026-10-01",
+  "year": 2027,
+  "eps": 10.4546
  },
  {
   "ticker": "VST",
@@ -5175,6 +5595,20 @@
  {
   "ticker": "VST",
   "name": "Vistra",
+  "as_of": "2026-10-31",
+  "year": 2026,
+  "eps": 9.45663
+ },
+ {
+  "ticker": "VST",
+  "name": "Vistra",
+  "as_of": "2026-10-31",
+  "year": 2027,
+  "eps": 10.31529
+ },
+ {
+  "ticker": "VST",
+  "name": "Vistra",
   "as_of": "2026-11-02",
   "year": 2026,
   "eps": 9.27696
@@ -5219,12 +5653,26 @@
   "name": "Vistra",
   "as_of": "2026-11-23",
   "year": 2026,
-  "eps": 9.00713
+  "eps": 9.2422
  },
  {
   "ticker": "VST",
   "name": "Vistra",
   "as_of": "2026-11-23",
+  "year": 2027,
+  "eps": 10.06031
+ },
+ {
+  "ticker": "VST",
+  "name": "Vistra",
+  "as_of": "2026-11-30",
+  "year": 2026,
+  "eps": 9.2854
+ },
+ {
+  "ticker": "VST",
+  "name": "Vistra",
+  "as_of": "2026-11-30",
   "year": 2027,
   "eps": 10.07273
  },
@@ -5525,6 +5973,20 @@
  {
   "ticker": "TLN",
   "name": "Talen Energy",
+  "as_of": "2026-09-01",
+  "year": 2026,
+  "eps": 22.31129
+ },
+ {
+  "ticker": "TLN",
+  "name": "Talen Energy",
+  "as_of": "2026-09-01",
+  "year": 2027,
+  "eps": 30.76806
+ },
+ {
+  "ticker": "TLN",
+  "name": "Talen Energy",
   "as_of": "2026-09-03",
   "year": 2026,
   "eps": 22.31129
@@ -5703,6 +6165,20 @@
   "as_of": "2026-09-28",
   "year": 2027,
   "eps": 30.76806
+ },
+ {
+  "ticker": "TLN",
+  "name": "Talen Energy",
+  "as_of": "2026-10-01",
+  "year": 2026,
+  "eps": 22.26295
+ },
+ {
+  "ticker": "TLN",
+  "name": "Talen Energy",
+  "as_of": "2026-10-01",
+  "year": 2027,
+  "eps": 30.75472
  },
  {
   "ticker": "TLN",
@@ -5819,6 +6295,20 @@
  {
   "ticker": "TLN",
   "name": "Talen Energy",
+  "as_of": "2026-10-31",
+  "year": 2026,
+  "eps": 22.07795
+ },
+ {
+  "ticker": "TLN",
+  "name": "Talen Energy",
+  "as_of": "2026-10-31",
+  "year": 2027,
+  "eps": 30.99472
+ },
+ {
+  "ticker": "TLN",
+  "name": "Talen Energy",
   "as_of": "2026-11-02",
   "year": 2026,
   "eps": 22.872
@@ -5870,7 +6360,21 @@
   "name": "Talen Energy",
   "as_of": "2026-11-23",
   "year": 2027,
-  "eps": 33.80667
+  "eps": 32.18
+ },
+ {
+  "ticker": "TLN",
+  "name": "Talen Energy",
+  "as_of": "2026-11-30",
+  "year": 2026,
+  "eps": 23.95667
+ },
+ {
+  "ticker": "TLN",
+  "name": "Talen Energy",
+  "as_of": "2026-11-30",
+  "year": 2027,
+  "eps": 33.66
  },
  {
   "ticker": "OKLO",
@@ -6169,6 +6673,20 @@
  {
   "ticker": "OKLO",
   "name": "Oklo",
+  "as_of": "2026-09-01",
+  "year": 2026,
+  "eps": -0.93955
+ },
+ {
+  "ticker": "OKLO",
+  "name": "Oklo",
+  "as_of": "2026-09-01",
+  "year": 2027,
+  "eps": -0.96019
+ },
+ {
+  "ticker": "OKLO",
+  "name": "Oklo",
   "as_of": "2026-09-03",
   "year": 2026,
   "eps": -0.93955
@@ -6351,6 +6869,20 @@
  {
   "ticker": "OKLO",
   "name": "Oklo",
+  "as_of": "2026-10-01",
+  "year": 2026,
+  "eps": -0.97182
+ },
+ {
+  "ticker": "OKLO",
+  "name": "Oklo",
+  "as_of": "2026-10-01",
+  "year": 2027,
+  "eps": -1.00992
+ },
+ {
+  "ticker": "OKLO",
+  "name": "Oklo",
   "as_of": "2026-10-03",
   "year": 2026,
   "eps": -0.97182
@@ -6463,6 +6995,20 @@
  {
   "ticker": "OKLO",
   "name": "Oklo",
+  "as_of": "2026-10-31",
+  "year": 2026,
+  "eps": -0.95973
+ },
+ {
+  "ticker": "OKLO",
+  "name": "Oklo",
+  "as_of": "2026-10-31",
+  "year": 2027,
+  "eps": -1.0177
+ },
+ {
+  "ticker": "OKLO",
+  "name": "Oklo",
   "as_of": "2026-11-02",
   "year": 2026,
   "eps": -0.95973
@@ -6517,6 +7063,20 @@
   "eps": -1.11934
  },
  {
+  "ticker": "OKLO",
+  "name": "Oklo",
+  "as_of": "2026-11-30",
+  "year": 2026,
+  "eps": -0.9374
+ },
+ {
+  "ticker": "OKLO",
+  "name": "Oklo",
+  "as_of": "2026-11-30",
+  "year": 2027,
+  "eps": -1.11932
+ },
+ {
   "ticker": "SMR",
   "name": "NuScale Power",
   "as_of": "2026-06-20",
@@ -6813,6 +7373,20 @@
  {
   "ticker": "SMR",
   "name": "NuScale Power",
+  "as_of": "2026-09-01",
+  "year": 2026,
+  "eps": -0.48258
+ },
+ {
+  "ticker": "SMR",
+  "name": "NuScale Power",
+  "as_of": "2026-09-01",
+  "year": 2027,
+  "eps": -0.71246
+ },
+ {
+  "ticker": "SMR",
+  "name": "NuScale Power",
   "as_of": "2026-09-03",
   "year": 2026,
   "eps": -0.48258
@@ -6995,6 +7569,20 @@
  {
   "ticker": "SMR",
   "name": "NuScale Power",
+  "as_of": "2026-10-01",
+  "year": 2026,
+  "eps": -0.48258
+ },
+ {
+  "ticker": "SMR",
+  "name": "NuScale Power",
+  "as_of": "2026-10-01",
+  "year": 2027,
+  "eps": -0.72371
+ },
+ {
+  "ticker": "SMR",
+  "name": "NuScale Power",
   "as_of": "2026-10-03",
   "year": 2026,
   "eps": -0.48401
@@ -7101,6 +7689,20 @@
   "ticker": "SMR",
   "name": "NuScale Power",
   "as_of": "2026-10-26",
+  "year": 2027,
+  "eps": -0.72671
+ },
+ {
+  "ticker": "SMR",
+  "name": "NuScale Power",
+  "as_of": "2026-10-31",
+  "year": 2026,
+  "eps": -0.48401
+ },
+ {
+  "ticker": "SMR",
+  "name": "NuScale Power",
+  "as_of": "2026-10-31",
   "year": 2027,
   "eps": -0.72671
  },
@@ -7151,12 +7753,26 @@
   "name": "NuScale Power",
   "as_of": "2026-11-23",
   "year": 2026,
-  "eps": -0.53881
+  "eps": -0.49616
  },
  {
   "ticker": "SMR",
   "name": "NuScale Power",
   "as_of": "2026-11-23",
+  "year": 2027,
+  "eps": -0.72249
+ },
+ {
+  "ticker": "SMR",
+  "name": "NuScale Power",
+  "as_of": "2026-11-30",
+  "year": 2026,
+  "eps": -0.53881
+ },
+ {
+  "ticker": "SMR",
+  "name": "NuScale Power",
+  "as_of": "2026-11-30",
   "year": 2027,
   "eps": -0.70703
  },
@@ -7457,6 +8073,20 @@
  {
   "ticker": "BWXT",
   "name": "BWX Technologies",
+  "as_of": "2026-09-01",
+  "year": 2026,
+  "eps": 4.73851
+ },
+ {
+  "ticker": "BWXT",
+  "name": "BWX Technologies",
+  "as_of": "2026-09-01",
+  "year": 2027,
+  "eps": 5.25008
+ },
+ {
+  "ticker": "BWXT",
+  "name": "BWX Technologies",
   "as_of": "2026-09-03",
   "year": 2026,
   "eps": 4.73851
@@ -7639,6 +8269,20 @@
  {
   "ticker": "BWXT",
   "name": "BWX Technologies",
+  "as_of": "2026-10-01",
+  "year": 2026,
+  "eps": 4.7428
+ },
+ {
+  "ticker": "BWXT",
+  "name": "BWX Technologies",
+  "as_of": "2026-10-01",
+  "year": 2027,
+  "eps": 5.24944
+ },
+ {
+  "ticker": "BWXT",
+  "name": "BWX Technologies",
   "as_of": "2026-10-03",
   "year": 2026,
   "eps": 4.7428
@@ -7751,6 +8395,20 @@
  {
   "ticker": "BWXT",
   "name": "BWX Technologies",
+  "as_of": "2026-10-31",
+  "year": 2026,
+  "eps": 4.74261
+ },
+ {
+  "ticker": "BWXT",
+  "name": "BWX Technologies",
+  "as_of": "2026-10-31",
+  "year": 2027,
+  "eps": 5.23018
+ },
+ {
+  "ticker": "BWXT",
+  "name": "BWX Technologies",
   "as_of": "2026-11-02",
   "year": 2026,
   "eps": 4.74261
@@ -7795,12 +8453,26 @@
   "name": "BWX Technologies",
   "as_of": "2026-11-23",
   "year": 2026,
-  "eps": 4.75661
+  "eps": 4.75779
  },
  {
   "ticker": "BWXT",
   "name": "BWX Technologies",
   "as_of": "2026-11-23",
+  "year": 2027,
+  "eps": 5.21871
+ },
+ {
+  "ticker": "BWXT",
+  "name": "BWX Technologies",
+  "as_of": "2026-11-30",
+  "year": 2026,
+  "eps": 4.75661
+ },
+ {
+  "ticker": "BWXT",
+  "name": "BWX Technologies",
+  "as_of": "2026-11-30",
   "year": 2027,
   "eps": 5.20558
  },
@@ -8101,6 +8773,20 @@
  {
   "ticker": "NEE",
   "name": "NextEra Energy",
+  "as_of": "2026-09-01",
+  "year": 2026,
+  "eps": 4.04804
+ },
+ {
+  "ticker": "NEE",
+  "name": "NextEra Energy",
+  "as_of": "2026-09-01",
+  "year": 2027,
+  "eps": 4.38861
+ },
+ {
+  "ticker": "NEE",
+  "name": "NextEra Energy",
   "as_of": "2026-09-03",
   "year": 2026,
   "eps": 4.04804
@@ -8277,6 +8963,20 @@
   "ticker": "NEE",
   "name": "NextEra Energy",
   "as_of": "2026-09-28",
+  "year": 2027,
+  "eps": 4.39361
+ },
+ {
+  "ticker": "NEE",
+  "name": "NextEra Energy",
+  "as_of": "2026-10-01",
+  "year": 2026,
+  "eps": 4.04954
+ },
+ {
+  "ticker": "NEE",
+  "name": "NextEra Energy",
+  "as_of": "2026-10-01",
   "year": 2027,
   "eps": 4.39361
  },
@@ -8395,6 +9095,20 @@
  {
   "ticker": "NEE",
   "name": "NextEra Energy",
+  "as_of": "2026-10-31",
+  "year": 2026,
+  "eps": 4.02962
+ },
+ {
+  "ticker": "NEE",
+  "name": "NextEra Energy",
+  "as_of": "2026-10-31",
+  "year": 2027,
+  "eps": 4.37788
+ },
+ {
+  "ticker": "NEE",
+  "name": "NextEra Energy",
   "as_of": "2026-11-02",
   "year": 2026,
   "eps": 4.02812
@@ -8447,6 +9161,20 @@
   "as_of": "2026-11-23",
   "year": 2027,
   "eps": 4.37701
+ },
+ {
+  "ticker": "NEE",
+  "name": "NextEra Energy",
+  "as_of": "2026-11-30",
+  "year": 2026,
+  "eps": 4.02112
+ },
+ {
+  "ticker": "NEE",
+  "name": "NextEra Energy",
+  "as_of": "2026-11-30",
+  "year": 2027,
+  "eps": 4.36962
  },
  {
   "ticker": "FSLR",
@@ -8745,6 +9473,20 @@
  {
   "ticker": "FSLR",
   "name": "First Solar",
+  "as_of": "2026-09-01",
+  "year": 2026,
+  "eps": 17.47627
+ },
+ {
+  "ticker": "FSLR",
+  "name": "First Solar",
+  "as_of": "2026-09-01",
+  "year": 2027,
+  "eps": 23.06854
+ },
+ {
+  "ticker": "FSLR",
+  "name": "First Solar",
   "as_of": "2026-09-03",
   "year": 2026,
   "eps": 17.47627
@@ -8923,6 +9665,20 @@
   "as_of": "2026-09-28",
   "year": 2027,
   "eps": 23.18859
+ },
+ {
+  "ticker": "FSLR",
+  "name": "First Solar",
+  "as_of": "2026-10-01",
+  "year": 2026,
+  "eps": 17.46736
+ },
+ {
+  "ticker": "FSLR",
+  "name": "First Solar",
+  "as_of": "2026-10-01",
+  "year": 2027,
+  "eps": 23.15827
  },
  {
   "ticker": "FSLR",
@@ -9039,6 +9795,20 @@
  {
   "ticker": "FSLR",
   "name": "First Solar",
+  "as_of": "2026-10-31",
+  "year": 2026,
+  "eps": 17.6161
+ },
+ {
+  "ticker": "FSLR",
+  "name": "First Solar",
+  "as_of": "2026-10-31",
+  "year": 2027,
+  "eps": 23.09606
+ },
+ {
+  "ticker": "FSLR",
+  "name": "First Solar",
   "as_of": "2026-11-02",
   "year": 2026,
   "eps": 17.45755
@@ -9083,14 +9853,28 @@
   "name": "First Solar",
   "as_of": "2026-11-23",
   "year": 2026,
-  "eps": 17.59022
+  "eps": 17.61567
  },
  {
   "ticker": "FSLR",
   "name": "First Solar",
   "as_of": "2026-11-23",
   "year": 2027,
-  "eps": 23.10806
+  "eps": 23.18987
+ },
+ {
+  "ticker": "FSLR",
+  "name": "First Solar",
+  "as_of": "2026-11-30",
+  "year": 2026,
+  "eps": 17.5887
+ },
+ {
+  "ticker": "FSLR",
+  "name": "First Solar",
+  "as_of": "2026-11-30",
+  "year": 2027,
+  "eps": 23.09139
  },
  {
   "ticker": "FLNC",
@@ -9242,6 +10026,13 @@
  {
   "ticker": "FLNC",
   "name": "Fluence Energy",
+  "as_of": "2026-09-01",
+  "year": 2027,
+  "eps": 0.28553
+ },
+ {
+  "ticker": "FLNC",
+  "name": "Fluence Energy",
   "as_of": "2026-09-03",
   "year": 2026,
   "eps": -0.14067249999999998
@@ -9333,6 +10124,13 @@
  {
   "ticker": "FLNC",
   "name": "Fluence Energy",
+  "as_of": "2026-10-01",
+  "year": 2027,
+  "eps": -0.1552775
+ },
+ {
+  "ticker": "FLNC",
+  "name": "Fluence Energy",
   "as_of": "2026-10-03",
   "year": 2026,
   "eps": -0.7355325
@@ -9389,6 +10187,13 @@
  {
   "ticker": "FLNC",
   "name": "Fluence Energy",
+  "as_of": "2026-10-31",
+  "year": 2027,
+  "eps": -0.4043225
+ },
+ {
+  "ticker": "FLNC",
+  "name": "Fluence Energy",
   "as_of": "2026-11-02",
   "year": 2026,
   "eps": -1.1097175
@@ -9413,6 +10218,20 @@
   "as_of": "2026-11-23",
   "year": 2026,
   "eps": -1.1097175
+ },
+ {
+  "ticker": "FLNC",
+  "name": "Fluence Energy",
+  "as_of": "2026-11-23",
+  "year": 2027,
+  "eps": -0.4043225
+ },
+ {
+  "ticker": "FLNC",
+  "name": "Fluence Energy",
+  "as_of": "2026-11-30",
+  "year": 2027,
+  "eps": -0.471905
  },
  {
   "ticker": "TSLA",
@@ -9711,6 +10530,20 @@
  {
   "ticker": "TSLA",
   "name": "Tesla",
+  "as_of": "2026-09-01",
+  "year": 2026,
+  "eps": 1.76971
+ },
+ {
+  "ticker": "TSLA",
+  "name": "Tesla",
+  "as_of": "2026-09-01",
+  "year": 2027,
+  "eps": 2.25195
+ },
+ {
+  "ticker": "TSLA",
+  "name": "Tesla",
   "as_of": "2026-09-03",
   "year": 2026,
   "eps": 1.76971
@@ -9893,6 +10726,20 @@
  {
   "ticker": "TSLA",
   "name": "Tesla",
+  "as_of": "2026-10-01",
+  "year": 2026,
+  "eps": 1.74712
+ },
+ {
+  "ticker": "TSLA",
+  "name": "Tesla",
+  "as_of": "2026-10-01",
+  "year": 2027,
+  "eps": 2.25916
+ },
+ {
+  "ticker": "TSLA",
+  "name": "Tesla",
   "as_of": "2026-10-03",
   "year": 2026,
   "eps": 1.74712
@@ -10005,6 +10852,20 @@
  {
   "ticker": "TSLA",
   "name": "Tesla",
+  "as_of": "2026-10-31",
+  "year": 2026,
+  "eps": 1.72424
+ },
+ {
+  "ticker": "TSLA",
+  "name": "Tesla",
+  "as_of": "2026-10-31",
+  "year": 2027,
+  "eps": 2.15922
+ },
+ {
+  "ticker": "TSLA",
+  "name": "Tesla",
   "as_of": "2026-11-02",
   "year": 2026,
   "eps": 1.72424
@@ -10057,6 +10918,20 @@
   "as_of": "2026-11-23",
   "year": 2027,
   "eps": 2.15922
+ },
+ {
+  "ticker": "TSLA",
+  "name": "Tesla",
+  "as_of": "2026-11-30",
+  "year": 2026,
+  "eps": 1.72866
+ },
+ {
+  "ticker": "TSLA",
+  "name": "Tesla",
+  "as_of": "2026-11-30",
+  "year": 2027,
+  "eps": 2.16378
  },
  {
   "ticker": "EOSE",
@@ -10355,6 +11230,20 @@
  {
   "ticker": "EOSE",
   "name": "Eos Energy",
+  "as_of": "2026-09-01",
+  "year": 2026,
+  "eps": -0.57635
+ },
+ {
+  "ticker": "EOSE",
+  "name": "Eos Energy",
+  "as_of": "2026-09-01",
+  "year": 2027,
+  "eps": -0.14955
+ },
+ {
+  "ticker": "EOSE",
+  "name": "Eos Energy",
   "as_of": "2026-09-03",
   "year": 2026,
   "eps": -0.57635
@@ -10537,6 +11426,20 @@
  {
   "ticker": "EOSE",
   "name": "Eos Energy",
+  "as_of": "2026-10-01",
+  "year": 2026,
+  "eps": -0.28039
+ },
+ {
+  "ticker": "EOSE",
+  "name": "Eos Energy",
+  "as_of": "2026-10-01",
+  "year": 2027,
+  "eps": -0.14955
+ },
+ {
+  "ticker": "EOSE",
+  "name": "Eos Energy",
   "as_of": "2026-10-03",
   "year": 2026,
   "eps": -0.08831
@@ -10643,6 +11546,20 @@
   "ticker": "EOSE",
   "name": "Eos Energy",
   "as_of": "2026-10-26",
+  "year": 2027,
+  "eps": -0.17355
+ },
+ {
+  "ticker": "EOSE",
+  "name": "Eos Energy",
+  "as_of": "2026-10-31",
+  "year": 2026,
+  "eps": -0.08831
+ },
+ {
+  "ticker": "EOSE",
+  "name": "Eos Energy",
+  "as_of": "2026-10-31",
   "year": 2027,
   "eps": -0.17355
  },
@@ -10692,13 +11609,27 @@
   "ticker": "EOSE",
   "name": "Eos Energy",
   "as_of": "2026-11-23",
+  "year": 2026,
+  "eps": -0.09041
+ },
+ {
+  "ticker": "EOSE",
+  "name": "Eos Energy",
+  "as_of": "2026-11-23",
+  "year": 2027,
+  "eps": -0.17477
+ },
+ {
+  "ticker": "EOSE",
+  "name": "Eos Energy",
+  "as_of": "2026-11-30",
   "year": 2026,
   "eps": 0.64942
  },
  {
   "ticker": "EOSE",
   "name": "Eos Energy",
-  "as_of": "2026-11-23",
+  "as_of": "2026-11-30",
   "year": 2027,
   "eps": -0.22852
  },
@@ -10999,6 +11930,20 @@
  {
   "ticker": "ETN",
   "name": "Eaton",
+  "as_of": "2026-09-01",
+  "year": 2026,
+  "eps": 13.51521
+ },
+ {
+  "ticker": "ETN",
+  "name": "Eaton",
+  "as_of": "2026-09-01",
+  "year": 2027,
+  "eps": 16.0337
+ },
+ {
+  "ticker": "ETN",
+  "name": "Eaton",
   "as_of": "2026-09-03",
   "year": 2026,
   "eps": 13.5506
@@ -11181,6 +12126,20 @@
  {
   "ticker": "ETN",
   "name": "Eaton",
+  "as_of": "2026-10-01",
+  "year": 2026,
+  "eps": 13.55393
+ },
+ {
+  "ticker": "ETN",
+  "name": "Eaton",
+  "as_of": "2026-10-01",
+  "year": 2027,
+  "eps": 16.13361
+ },
+ {
+  "ticker": "ETN",
+  "name": "Eaton",
   "as_of": "2026-10-03",
   "year": 2026,
   "eps": 13.56339
@@ -11293,6 +12252,20 @@
  {
   "ticker": "ETN",
   "name": "Eaton",
+  "as_of": "2026-10-31",
+  "year": 2026,
+  "eps": 13.60251
+ },
+ {
+  "ticker": "ETN",
+  "name": "Eaton",
+  "as_of": "2026-10-31",
+  "year": 2027,
+  "eps": 16.29552
+ },
+ {
+  "ticker": "ETN",
+  "name": "Eaton",
   "as_of": "2026-11-02",
   "year": 2026,
   "eps": 13.60059
@@ -11337,12 +12310,26 @@
   "name": "Eaton",
   "as_of": "2026-11-23",
   "year": 2026,
-  "eps": 13.79172
+  "eps": 13.78779
  },
  {
   "ticker": "ETN",
   "name": "Eaton",
   "as_of": "2026-11-23",
+  "year": 2027,
+  "eps": 16.4683
+ },
+ {
+  "ticker": "ETN",
+  "name": "Eaton",
+  "as_of": "2026-11-30",
+  "year": 2026,
+  "eps": 13.79172
+ },
+ {
+  "ticker": "ETN",
+  "name": "Eaton",
+  "as_of": "2026-11-30",
   "year": 2027,
   "eps": 16.49259
  },
@@ -11643,6 +12630,20 @@
  {
   "ticker": "VRT",
   "name": "Vertiv",
+  "as_of": "2026-09-01",
+  "year": 2026,
+  "eps": 6.70757
+ },
+ {
+  "ticker": "VRT",
+  "name": "Vertiv",
+  "as_of": "2026-09-01",
+  "year": 2027,
+  "eps": 9.09879
+ },
+ {
+  "ticker": "VRT",
+  "name": "Vertiv",
   "as_of": "2026-09-03",
   "year": 2026,
   "eps": 6.70757
@@ -11825,6 +12826,20 @@
  {
   "ticker": "VRT",
   "name": "Vertiv",
+  "as_of": "2026-10-01",
+  "year": 2026,
+  "eps": 6.73489
+ },
+ {
+  "ticker": "VRT",
+  "name": "Vertiv",
+  "as_of": "2026-10-01",
+  "year": 2027,
+  "eps": 9.17432
+ },
+ {
+  "ticker": "VRT",
+  "name": "Vertiv",
   "as_of": "2026-10-03",
   "year": 2026,
   "eps": 6.73626
@@ -11937,6 +12952,20 @@
  {
   "ticker": "VRT",
   "name": "Vertiv",
+  "as_of": "2026-10-31",
+  "year": 2026,
+  "eps": 6.73516
+ },
+ {
+  "ticker": "VRT",
+  "name": "Vertiv",
+  "as_of": "2026-10-31",
+  "year": 2027,
+  "eps": 9.82945
+ },
+ {
+  "ticker": "VRT",
+  "name": "Vertiv",
   "as_of": "2026-11-02",
   "year": 2026,
   "eps": 7.19086
@@ -11981,12 +13010,26 @@
   "name": "Vertiv",
   "as_of": "2026-11-23",
   "year": 2026,
-  "eps": 7.1907
+  "eps": 7.18808
  },
  {
   "ticker": "VRT",
   "name": "Vertiv",
   "as_of": "2026-11-23",
+  "year": 2027,
+  "eps": 9.90613
+ },
+ {
+  "ticker": "VRT",
+  "name": "Vertiv",
+  "as_of": "2026-11-30",
+  "year": 2026,
+  "eps": 7.1907
+ },
+ {
+  "ticker": "VRT",
+  "name": "Vertiv",
+  "as_of": "2026-11-30",
   "year": 2027,
   "eps": 9.90613
  },
@@ -12287,6 +13330,20 @@
  {
   "ticker": "SU.PA",
   "name": "Schneider Electric",
+  "as_of": "2026-09-01",
+  "year": 2026,
+  "eps": 10.27484
+ },
+ {
+  "ticker": "SU.PA",
+  "name": "Schneider Electric",
+  "as_of": "2026-09-01",
+  "year": 2027,
+  "eps": 12.09476
+ },
+ {
+  "ticker": "SU.PA",
+  "name": "Schneider Electric",
   "as_of": "2026-09-03",
   "year": 2026,
   "eps": 10.27484
@@ -12469,6 +13526,20 @@
  {
   "ticker": "SU.PA",
   "name": "Schneider Electric",
+  "as_of": "2026-10-01",
+  "year": 2026,
+  "eps": 10.28279
+ },
+ {
+  "ticker": "SU.PA",
+  "name": "Schneider Electric",
+  "as_of": "2026-10-01",
+  "year": 2027,
+  "eps": 12.11798
+ },
+ {
+  "ticker": "SU.PA",
+  "name": "Schneider Electric",
   "as_of": "2026-10-03",
   "year": 2026,
   "eps": 10.27314
@@ -12581,6 +13652,20 @@
  {
   "ticker": "SU.PA",
   "name": "Schneider Electric",
+  "as_of": "2026-10-31",
+  "year": 2026,
+  "eps": 10.51991
+ },
+ {
+  "ticker": "SU.PA",
+  "name": "Schneider Electric",
+  "as_of": "2026-10-31",
+  "year": 2027,
+  "eps": 12.30419
+ },
+ {
+  "ticker": "SU.PA",
+  "name": "Schneider Electric",
   "as_of": "2026-11-02",
   "year": 2026,
   "eps": 10.3715
@@ -12625,12 +13710,26 @@
   "name": "Schneider Electric",
   "as_of": "2026-11-23",
   "year": 2026,
-  "eps": 10.34852
+  "eps": 10.40058
  },
  {
   "ticker": "SU.PA",
   "name": "Schneider Electric",
   "as_of": "2026-11-23",
+  "year": 2027,
+  "eps": 12.59293
+ },
+ {
+  "ticker": "SU.PA",
+  "name": "Schneider Electric",
+  "as_of": "2026-11-30",
+  "year": 2026,
+  "eps": 10.4137
+ },
+ {
+  "ticker": "SU.PA",
+  "name": "Schneider Electric",
+  "as_of": "2026-11-30",
   "year": 2027,
   "eps": 12.5932
  },
@@ -12931,6 +14030,20 @@
  {
   "ticker": "ABBN.SW",
   "name": "ABB",
+  "as_of": "2026-09-01",
+  "year": 2026,
+  "eps": 3.20006
+ },
+ {
+  "ticker": "ABBN.SW",
+  "name": "ABB",
+  "as_of": "2026-09-01",
+  "year": 2027,
+  "eps": 3.57623
+ },
+ {
+  "ticker": "ABBN.SW",
+  "name": "ABB",
   "as_of": "2026-09-03",
   "year": 2026,
   "eps": 3.19949
@@ -13113,6 +14226,20 @@
  {
   "ticker": "ABBN.SW",
   "name": "ABB",
+  "as_of": "2026-10-01",
+  "year": 2026,
+  "eps": 3.21198
+ },
+ {
+  "ticker": "ABBN.SW",
+  "name": "ABB",
+  "as_of": "2026-10-01",
+  "year": 2027,
+  "eps": 3.57593
+ },
+ {
+  "ticker": "ABBN.SW",
+  "name": "ABB",
   "as_of": "2026-10-03",
   "year": 2026,
   "eps": 3.21198
@@ -13225,6 +14352,20 @@
  {
   "ticker": "ABBN.SW",
   "name": "ABB",
+  "as_of": "2026-10-31",
+  "year": 2026,
+  "eps": 3.25366
+ },
+ {
+  "ticker": "ABBN.SW",
+  "name": "ABB",
+  "as_of": "2026-10-31",
+  "year": 2027,
+  "eps": 3.74329
+ },
+ {
+  "ticker": "ABBN.SW",
+  "name": "ABB",
   "as_of": "2026-11-02",
   "year": 2026,
   "eps": 3.25366
@@ -13277,6 +14418,20 @@
   "as_of": "2026-11-23",
   "year": 2027,
   "eps": 3.70816
+ },
+ {
+  "ticker": "ABBN.SW",
+  "name": "ABB",
+  "as_of": "2026-11-30",
+  "year": 2026,
+  "eps": 3.23919
+ },
+ {
+  "ticker": "ABBN.SW",
+  "name": "ABB",
+  "as_of": "2026-11-30",
+  "year": 2027,
+  "eps": 3.70524
  },
  {
   "ticker": "HUBB",
@@ -13575,6 +14730,20 @@
  {
   "ticker": "HUBB",
   "name": "Hubbell",
+  "as_of": "2026-09-01",
+  "year": 2026,
+  "eps": 20.45775
+ },
+ {
+  "ticker": "HUBB",
+  "name": "Hubbell",
+  "as_of": "2026-09-01",
+  "year": 2027,
+  "eps": 22.87801
+ },
+ {
+  "ticker": "HUBB",
+  "name": "Hubbell",
   "as_of": "2026-09-03",
   "year": 2026,
   "eps": 20.45775
@@ -13751,6 +14920,20 @@
   "ticker": "HUBB",
   "name": "Hubbell",
   "as_of": "2026-09-28",
+  "year": 2027,
+  "eps": 22.91317
+ },
+ {
+  "ticker": "HUBB",
+  "name": "Hubbell",
+  "as_of": "2026-10-01",
+  "year": 2026,
+  "eps": 20.46293
+ },
+ {
+  "ticker": "HUBB",
+  "name": "Hubbell",
+  "as_of": "2026-10-01",
   "year": 2027,
   "eps": 22.91317
  },
@@ -13869,6 +15052,20 @@
  {
   "ticker": "HUBB",
   "name": "Hubbell",
+  "as_of": "2026-10-31",
+  "year": 2026,
+  "eps": 20.51385
+ },
+ {
+  "ticker": "HUBB",
+  "name": "Hubbell",
+  "as_of": "2026-10-31",
+  "year": 2027,
+  "eps": 23.04677
+ },
+ {
+  "ticker": "HUBB",
+  "name": "Hubbell",
   "as_of": "2026-11-02",
   "year": 2026,
   "eps": 20.51385
@@ -13919,6 +15116,20 @@
   "ticker": "HUBB",
   "name": "Hubbell",
   "as_of": "2026-11-23",
+  "year": 2027,
+  "eps": 23.06521
+ },
+ {
+  "ticker": "HUBB",
+  "name": "Hubbell",
+  "as_of": "2026-11-30",
+  "year": 2026,
+  "eps": 20.58843
+ },
+ {
+  "ticker": "HUBB",
+  "name": "Hubbell",
+  "as_of": "2026-11-30",
   "year": 2027,
   "eps": 23.06521
  },
@@ -14219,6 +15430,20 @@
  {
   "ticker": "PWR",
   "name": "Quanta Services",
+  "as_of": "2026-09-01",
+  "year": 2026,
+  "eps": 16.72777
+ },
+ {
+  "ticker": "PWR",
+  "name": "Quanta Services",
+  "as_of": "2026-09-01",
+  "year": 2027,
+  "eps": 19.6413
+ },
+ {
+  "ticker": "PWR",
+  "name": "Quanta Services",
   "as_of": "2026-09-03",
   "year": 2026,
   "eps": 16.72777
@@ -14401,6 +15626,20 @@
  {
   "ticker": "PWR",
   "name": "Quanta Services",
+  "as_of": "2026-10-01",
+  "year": 2026,
+  "eps": 16.72468
+ },
+ {
+  "ticker": "PWR",
+  "name": "Quanta Services",
+  "as_of": "2026-10-01",
+  "year": 2027,
+  "eps": 19.7675
+ },
+ {
+  "ticker": "PWR",
+  "name": "Quanta Services",
   "as_of": "2026-10-03",
   "year": 2026,
   "eps": 16.74256
@@ -14513,6 +15752,20 @@
  {
   "ticker": "PWR",
   "name": "Quanta Services",
+  "as_of": "2026-10-31",
+  "year": 2026,
+  "eps": 16.75109
+ },
+ {
+  "ticker": "PWR",
+  "name": "Quanta Services",
+  "as_of": "2026-10-31",
+  "year": 2027,
+  "eps": 19.8885
+ },
+ {
+  "ticker": "PWR",
+  "name": "Quanta Services",
   "as_of": "2026-11-02",
   "year": 2026,
   "eps": 17.96238
@@ -14564,7 +15817,21 @@
   "name": "Quanta Services",
   "as_of": "2026-11-23",
   "year": 2027,
-  "eps": 21.7285
+  "eps": 21.65248
+ },
+ {
+  "ticker": "PWR",
+  "name": "Quanta Services",
+  "as_of": "2026-11-30",
+  "year": 2026,
+  "eps": 18.18477
+ },
+ {
+  "ticker": "PWR",
+  "name": "Quanta Services",
+  "as_of": "2026-11-30",
+  "year": 2027,
+  "eps": 21.72309
  },
  {
   "ticker": "267260.KS",
@@ -14863,6 +16130,20 @@
  {
   "ticker": "267260.KS",
   "name": "HD Hyundai Electric",
+  "as_of": "2026-09-01",
+  "year": 2026,
+  "eps": 26692.453
+ },
+ {
+  "ticker": "267260.KS",
+  "name": "HD Hyundai Electric",
+  "as_of": "2026-09-01",
+  "year": 2027,
+  "eps": 34185.668
+ },
+ {
+  "ticker": "267260.KS",
+  "name": "HD Hyundai Electric",
   "as_of": "2026-09-03",
   "year": 2026,
   "eps": 26692.453
@@ -15039,6 +16320,20 @@
   "ticker": "267260.KS",
   "name": "HD Hyundai Electric",
   "as_of": "2026-09-28",
+  "year": 2027,
+  "eps": 34100.816
+ },
+ {
+  "ticker": "267260.KS",
+  "name": "HD Hyundai Electric",
+  "as_of": "2026-10-01",
+  "year": 2026,
+  "eps": 26606.771
+ },
+ {
+  "ticker": "267260.KS",
+  "name": "HD Hyundai Electric",
+  "as_of": "2026-10-01",
   "year": 2027,
   "eps": 34100.816
  },
@@ -15157,6 +16452,20 @@
  {
   "ticker": "267260.KS",
   "name": "HD Hyundai Electric",
+  "as_of": "2026-10-31",
+  "year": 2026,
+  "eps": 24152.857
+ },
+ {
+  "ticker": "267260.KS",
+  "name": "HD Hyundai Electric",
+  "as_of": "2026-10-31",
+  "year": 2027,
+  "eps": 32096.707
+ },
+ {
+  "ticker": "267260.KS",
+  "name": "HD Hyundai Electric",
   "as_of": "2026-11-02",
   "year": 2026,
   "eps": 25896.475
@@ -15201,14 +16510,28 @@
   "name": "HD Hyundai Electric",
   "as_of": "2026-11-23",
   "year": 2026,
-  "eps": 24296.264
+  "eps": 24320.113
  },
  {
   "ticker": "267260.KS",
   "name": "HD Hyundai Electric",
   "as_of": "2026-11-23",
   "year": 2027,
-  "eps": 31742.553
+  "eps": 31844.65
+ },
+ {
+  "ticker": "267260.KS",
+  "name": "HD Hyundai Electric",
+  "as_of": "2026-11-30",
+  "year": 2026,
+  "eps": 24279.805
+ },
+ {
+  "ticker": "267260.KS",
+  "name": "HD Hyundai Electric",
+  "as_of": "2026-11-30",
+  "year": 2027,
+  "eps": 31907.512
  },
  {
   "ticker": "GNRC",
@@ -15507,6 +16830,20 @@
  {
   "ticker": "GNRC",
   "name": "Generac",
+  "as_of": "2026-09-01",
+  "year": 2026,
+  "eps": 9.74759
+ },
+ {
+  "ticker": "GNRC",
+  "name": "Generac",
+  "as_of": "2026-09-01",
+  "year": 2027,
+  "eps": 11.82023
+ },
+ {
+  "ticker": "GNRC",
+  "name": "Generac",
   "as_of": "2026-09-03",
   "year": 2026,
   "eps": 9.74759
@@ -15689,6 +17026,20 @@
  {
   "ticker": "GNRC",
   "name": "Generac",
+  "as_of": "2026-10-01",
+  "year": 2026,
+  "eps": 9.72628
+ },
+ {
+  "ticker": "GNRC",
+  "name": "Generac",
+  "as_of": "2026-10-01",
+  "year": 2027,
+  "eps": 12.386
+ },
+ {
+  "ticker": "GNRC",
+  "name": "Generac",
   "as_of": "2026-10-03",
   "year": 2026,
   "eps": 9.70371
@@ -15801,6 +17152,20 @@
  {
   "ticker": "GNRC",
   "name": "Generac",
+  "as_of": "2026-10-31",
+  "year": 2026,
+  "eps": 9.70492
+ },
+ {
+  "ticker": "GNRC",
+  "name": "Generac",
+  "as_of": "2026-10-31",
+  "year": 2027,
+  "eps": 12.99434
+ },
+ {
+  "ticker": "GNRC",
+  "name": "Generac",
   "as_of": "2026-11-02",
   "year": 2026,
   "eps": 9.70492
@@ -15845,12 +17210,26 @@
   "name": "Generac",
   "as_of": "2026-11-23",
   "year": 2026,
-  "eps": 9.90343
+  "eps": 9.89806
  },
  {
   "ticker": "GNRC",
   "name": "Generac",
   "as_of": "2026-11-23",
+  "year": 2027,
+  "eps": 13.97516
+ },
+ {
+  "ticker": "GNRC",
+  "name": "Generac",
+  "as_of": "2026-11-30",
+  "year": 2026,
+  "eps": 9.90343
+ },
+ {
+  "ticker": "GNRC",
+  "name": "Generac",
+  "as_of": "2026-11-30",
   "year": 2027,
   "eps": 14.11066
  },
@@ -16151,6 +17530,20 @@
  {
   "ticker": "D",
   "name": "Dominion Energy",
+  "as_of": "2026-09-01",
+  "year": 2026,
+  "eps": 3.58692
+ },
+ {
+  "ticker": "D",
+  "name": "Dominion Energy",
+  "as_of": "2026-09-01",
+  "year": 2027,
+  "eps": 3.81455
+ },
+ {
+  "ticker": "D",
+  "name": "Dominion Energy",
   "as_of": "2026-09-03",
   "year": 2026,
   "eps": 3.58485
@@ -16333,6 +17726,20 @@
  {
   "ticker": "D",
   "name": "Dominion Energy",
+  "as_of": "2026-10-01",
+  "year": 2026,
+  "eps": 3.58485
+ },
+ {
+  "ticker": "D",
+  "name": "Dominion Energy",
+  "as_of": "2026-10-01",
+  "year": 2027,
+  "eps": 3.81423
+ },
+ {
+  "ticker": "D",
+  "name": "Dominion Energy",
   "as_of": "2026-10-03",
   "year": 2026,
   "eps": 3.58485
@@ -16445,6 +17852,20 @@
  {
   "ticker": "D",
   "name": "Dominion Energy",
+  "as_of": "2026-10-31",
+  "year": 2026,
+  "eps": 3.58521
+ },
+ {
+  "ticker": "D",
+  "name": "Dominion Energy",
+  "as_of": "2026-10-31",
+  "year": 2027,
+  "eps": 3.81511
+ },
+ {
+  "ticker": "D",
+  "name": "Dominion Energy",
   "as_of": "2026-11-02",
   "year": 2026,
   "eps": 3.58706
@@ -16489,12 +17910,26 @@
   "name": "Dominion Energy",
   "as_of": "2026-11-23",
   "year": 2026,
-  "eps": 3.60513
+  "eps": 3.60231
  },
  {
   "ticker": "D",
   "name": "Dominion Energy",
   "as_of": "2026-11-23",
+  "year": 2027,
+  "eps": 3.81921
+ },
+ {
+  "ticker": "D",
+  "name": "Dominion Energy",
+  "as_of": "2026-11-30",
+  "year": 2026,
+  "eps": 3.60513
+ },
+ {
+  "ticker": "D",
+  "name": "Dominion Energy",
+  "as_of": "2026-11-30",
   "year": 2027,
   "eps": 3.81916
  },
@@ -16795,6 +18230,20 @@
  {
   "ticker": "AEP",
   "name": "American Electric Power",
+  "as_of": "2026-09-01",
+  "year": 2026,
+  "eps": 6.37571
+ },
+ {
+  "ticker": "AEP",
+  "name": "American Electric Power",
+  "as_of": "2026-09-01",
+  "year": 2027,
+  "eps": 6.85316
+ },
+ {
+  "ticker": "AEP",
+  "name": "American Electric Power",
   "as_of": "2026-09-03",
   "year": 2026,
   "eps": 6.37624
@@ -16977,6 +18426,20 @@
  {
   "ticker": "AEP",
   "name": "American Electric Power",
+  "as_of": "2026-10-01",
+  "year": 2026,
+  "eps": 6.38203
+ },
+ {
+  "ticker": "AEP",
+  "name": "American Electric Power",
+  "as_of": "2026-10-01",
+  "year": 2027,
+  "eps": 6.85684
+ },
+ {
+  "ticker": "AEP",
+  "name": "American Electric Power",
   "as_of": "2026-10-03",
   "year": 2026,
   "eps": 6.38203
@@ -17089,6 +18552,20 @@
  {
   "ticker": "AEP",
   "name": "American Electric Power",
+  "as_of": "2026-10-31",
+  "year": 2026,
+  "eps": 6.40281
+ },
+ {
+  "ticker": "AEP",
+  "name": "American Electric Power",
+  "as_of": "2026-10-31",
+  "year": 2027,
+  "eps": 6.87136
+ },
+ {
+  "ticker": "AEP",
+  "name": "American Electric Power",
   "as_of": "2026-11-02",
   "year": 2026,
   "eps": 6.43611
@@ -17133,7 +18610,7 @@
   "name": "American Electric Power",
   "as_of": "2026-11-23",
   "year": 2026,
-  "eps": 6.45758
+  "eps": 6.46356
  },
  {
   "ticker": "AEP",
@@ -17141,6 +18618,20 @@
   "as_of": "2026-11-23",
   "year": 2027,
   "eps": 6.8981
+ },
+ {
+  "ticker": "AEP",
+  "name": "American Electric Power",
+  "as_of": "2026-11-30",
+  "year": 2026,
+  "eps": 6.47464
+ },
+ {
+  "ticker": "AEP",
+  "name": "American Electric Power",
+  "as_of": "2026-11-30",
+  "year": 2027,
+  "eps": 6.90127
  },
  {
   "ticker": "SO",
@@ -17439,6 +18930,20 @@
  {
   "ticker": "SO",
   "name": "Southern Company",
+  "as_of": "2026-09-01",
+  "year": 2026,
+  "eps": 4.58768
+ },
+ {
+  "ticker": "SO",
+  "name": "Southern Company",
+  "as_of": "2026-09-01",
+  "year": 2027,
+  "eps": 4.92496
+ },
+ {
+  "ticker": "SO",
+  "name": "Southern Company",
   "as_of": "2026-09-03",
   "year": 2026,
   "eps": 4.58768
@@ -17621,6 +19126,20 @@
  {
   "ticker": "SO",
   "name": "Southern Company",
+  "as_of": "2026-10-01",
+  "year": 2026,
+  "eps": 4.5891
+ },
+ {
+  "ticker": "SO",
+  "name": "Southern Company",
+  "as_of": "2026-10-01",
+  "year": 2027,
+  "eps": 4.92412
+ },
+ {
+  "ticker": "SO",
+  "name": "Southern Company",
   "as_of": "2026-10-03",
   "year": 2026,
   "eps": 4.5891
@@ -17733,6 +19252,20 @@
  {
   "ticker": "SO",
   "name": "Southern Company",
+  "as_of": "2026-10-31",
+  "year": 2026,
+  "eps": 4.59373
+ },
+ {
+  "ticker": "SO",
+  "name": "Southern Company",
+  "as_of": "2026-10-31",
+  "year": 2027,
+  "eps": 4.923
+ },
+ {
+  "ticker": "SO",
+  "name": "Southern Company",
   "as_of": "2026-11-02",
   "year": 2026,
   "eps": 4.59328
@@ -17777,14 +19310,28 @@
   "name": "Southern Company",
   "as_of": "2026-11-23",
   "year": 2026,
-  "eps": 4.65454
+  "eps": 4.63863
  },
  {
   "ticker": "SO",
   "name": "Southern Company",
   "as_of": "2026-11-23",
   "year": 2027,
-  "eps": 4.93875
+  "eps": 4.93557
+ },
+ {
+  "ticker": "SO",
+  "name": "Southern Company",
+  "as_of": "2026-11-30",
+  "year": 2026,
+  "eps": 4.66322
+ },
+ {
+  "ticker": "SO",
+  "name": "Southern Company",
+  "as_of": "2026-11-30",
+  "year": 2027,
+  "eps": 4.9451
  },
  {
   "ticker": "ETR",
@@ -18083,6 +19630,20 @@
  {
   "ticker": "ETR",
   "name": "Entergy",
+  "as_of": "2026-09-01",
+  "year": 2026,
+  "eps": 4.39713
+ },
+ {
+  "ticker": "ETR",
+  "name": "Entergy",
+  "as_of": "2026-09-01",
+  "year": 2027,
+  "eps": 5.09678
+ },
+ {
+  "ticker": "ETR",
+  "name": "Entergy",
   "as_of": "2026-09-03",
   "year": 2026,
   "eps": 4.39713
@@ -18265,6 +19826,20 @@
  {
   "ticker": "ETR",
   "name": "Entergy",
+  "as_of": "2026-10-01",
+  "year": 2026,
+  "eps": 4.39963
+ },
+ {
+  "ticker": "ETR",
+  "name": "Entergy",
+  "as_of": "2026-10-01",
+  "year": 2027,
+  "eps": 5.1044
+ },
+ {
+  "ticker": "ETR",
+  "name": "Entergy",
   "as_of": "2026-10-03",
   "year": 2026,
   "eps": 4.39963
@@ -18377,6 +19952,20 @@
  {
   "ticker": "ETR",
   "name": "Entergy",
+  "as_of": "2026-10-31",
+  "year": 2026,
+  "eps": 4.40937
+ },
+ {
+  "ticker": "ETR",
+  "name": "Entergy",
+  "as_of": "2026-10-31",
+  "year": 2027,
+  "eps": 5.10428
+ },
+ {
+  "ticker": "ETR",
+  "name": "Entergy",
   "as_of": "2026-11-02",
   "year": 2026,
   "eps": 4.41237
@@ -18429,5 +20018,19 @@
   "as_of": "2026-11-23",
   "year": 2027,
   "eps": 5.11465
+ },
+ {
+  "ticker": "ETR",
+  "name": "Entergy",
+  "as_of": "2026-11-30",
+  "year": 2026,
+  "eps": 4.40429
+ },
+ {
+  "ticker": "ETR",
+  "name": "Entergy",
+  "as_of": "2026-11-30",
+  "year": 2027,
+  "eps": 5.11363
  }
 ]
