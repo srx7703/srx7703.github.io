@@ -1,12 +1,12 @@
 {
- "generated_at": "2026-11-27T17:01:24.859803+00:00",
+ "generated_at": "2026-11-30T19:46:55.464694+00:00",
  "track": "optical",
  "label": "Optical modules",
  "years": [
   2026,
   2027
  ],
- "as_of_price": "2026-11-27T16:59:23+00:00",
+ "as_of_price": "2026-11-30T19:44:54+00:00",
  "as_of_estimates": "2026-11-23T19:32:45+00:00",
  "as_of_fx": "2026-11-20",
  "n_listings": 34,
@@ -16,26 +16,26 @@
  "n_thin": 2,
  "n_nm": 0,
  "n_stale_prices": 0,
- "median_fwd_pe_this": 29.333818431823158,
- "median_fwd_pe_next": 16.892794416056113,
- "p25_fwd_pe_this": 18.500009261336203,
- "p75_fwd_pe_this": 49.13743730042572,
- "iqr_fwd_pe_this": 30.637428039089514,
+ "median_fwd_pe_this": 32.028656146311285,
+ "median_fwd_pe_next": 18.55243037751065,
+ "p25_fwd_pe_this": 19.54134644371522,
+ "p75_fwd_pe_this": 51.30941512959557,
+ "iqr_fwd_pe_this": 31.76806868588035,
  "median_growth": 0.7318113981099856,
- "median_trailing_pe": 42.12947050799261,
+ "median_trailing_pe": 46.41442242941058,
  "cheapest": {
   "ticker": "6869.HK",
   "name": "YOFC (H)",
-  "fwd_pe_2026": 6.323262117696629,
+  "fwd_pe_2026": 7.158256987084774,
   "growth": 0.32667749489275,
   "coverage": "covered"
  },
  "priciest": {
-  "ticker": "301205.SZ",
-  "name": "Linktel Technologies",
-  "fwd_pe_2026": 267.1372549019608,
-  "growth": 6.2745098039215685,
-  "coverage": "unknown"
+  "ticker": "688048.SS",
+  "name": "Everbright Photonics",
+  "fwd_pe_2026": 290.20211742059666,
+  "growth": 1.434071222329162,
+  "coverage": "covered"
  },
  "nm_reasons": [],
  "share": {
@@ -709,11 +709,11 @@
    "name": "YOFC",
    "primary": "601869.SS",
    "secondary": "6869.HK",
-   "primary_pe": 26.387035271687324,
-   "secondary_pe": 7.918823385877142,
+   "primary_pe": 29.025262154432795,
+   "secondary_pe": 8.964514166319892,
    "basis": "both lines on 601869.SS's consensus for calendar 2026",
    "nm": null,
-   "premium": 2.3321914110052497
+   "premium": 2.2377953356894777
   }
  ],
  "share_base_artefacts": [
@@ -721,9 +721,9 @@
    "ticker": "6869.HK",
    "name": "YOFC (H)",
    "primary": "601869.SS",
-   "implied_shares": 1423658797.9487178,
-   "primary_implied_shares": 821905091.3294798,
-   "gap": 0.7321450042922426
+   "implied_shares": 1423658827.0894678,
+   "primary_implied_shares": 821905061.7620494,
+   "gap": 0.7321451020600147
   }
  ],
  "excluded_from_pool": [
