@@ -7,41 +7,41 @@
     "buckets": {
      "cut50": 0.0015,
      "cut25": 0.0015,
-     "hold": 0.0355,
-     "hike25": 0.945,
-     "hike50": 0.0175
+     "hold": 0.0195,
+     "hike25": 0.9555,
+     "hike50": 0.0225
     },
-    "expected_bps": 24.4,
-    "sum_prob": 1.001,
+    "expected_bps": 24.9,
+    "sum_prob": 1.0005,
     "rollup": {
      "cut": 0.003,
-     "hold": 0.0355,
-     "hike": 0.9625
+     "hold": 0.0195,
+     "hike": 0.978
     },
     "modal_side": "hike",
-    "modal_prob": 0.9625
+    "modal_prob": 0.978
    },
    "kalshi": {
     "buckets": {
      "cut50": 0.005,
      "cut25": 0.005,
-     "hold": 0.035,
-     "hike25": 0.935,
-     "hike50": 0.025
+     "hold": 0.025,
+     "hike25": 0.945,
+     "hike50": 0.035
     },
-    "expected_bps": 24.2,
-    "sum_prob": 1.005,
+    "expected_bps": 25.0,
+    "sum_prob": 1.015,
     "rollup": {
      "cut": 0.01,
-     "hold": 0.035,
-     "hike": 0.96
+     "hold": 0.025,
+     "hike": 0.98
     },
     "modal_side": "hike",
-    "modal_prob": 0.96
+    "modal_prob": 0.98
    }
   },
   "agree": true,
-  "gap_hike_pt": 0.3
+  "gap_hike_pt": -0.2
  },
  {
   "meeting": "2027-01",
@@ -49,43 +49,43 @@
   "platforms": {
    "polymarket": {
     "buckets": {
-     "cut50": 0.0145,
-     "cut25": 0.0175,
-     "hold": 0.415,
+     "cut50": 0.0125,
+     "cut25": 0.0155,
+     "hold": 0.425,
      "hike25": 0.535,
-     "hike50": 0.0125
+     "hike50": 0.015
     },
-    "expected_bps": 12.8,
-    "sum_prob": 0.9945,
+    "expected_bps": 13.1,
+    "sum_prob": 1.003,
     "rollup": {
-     "cut": 0.032,
-     "hold": 0.415,
-     "hike": 0.5475
+     "cut": 0.028,
+     "hold": 0.425,
+     "hike": 0.55
     },
     "modal_side": "hike",
-    "modal_prob": 0.5475
+    "modal_prob": 0.55
    },
    "kalshi": {
     "buckets": {
      "cut50": 0.015,
-     "cut25": 0.015,
-     "hold": 0.42,
-     "hike25": 0.535,
-     "hike50": 0.03
+     "cut25": 0.025,
+     "hold": 0.415,
+     "hike25": 0.545,
+     "hike50": 0.025
     },
-    "expected_bps": 13.8,
-    "sum_prob": 1.015,
+    "expected_bps": 13.5,
+    "sum_prob": 1.025,
     "rollup": {
-     "cut": 0.03,
-     "hold": 0.42,
-     "hike": 0.565
+     "cut": 0.04,
+     "hold": 0.415,
+     "hike": 0.57
     },
     "modal_side": "hike",
-    "modal_prob": 0.565
+    "modal_prob": 0.57
    }
   },
   "agree": true,
-  "gap_hike_pt": -1.7
+  "gap_hike_pt": -2.0
  },
  {
   "meeting": "2027-03",
@@ -93,35 +93,35 @@
   "platforms": {
    "polymarket": {
     "buckets": {
-     "cut50": 0.0135,
-     "cut25": 0.045,
+     "cut50": 0.0175,
+     "cut25": 0.044,
      "hold": 0.405,
      "hike25": 0.525,
-     "hike50": 0.0255
+     "hike50": 0.022
     },
-    "expected_bps": 12.6,
-    "sum_prob": 1.014,
+    "expected_bps": 12.2,
+    "sum_prob": 1.0135,
     "rollup": {
-     "cut": 0.0585,
+     "cut": 0.0615,
      "hold": 0.405,
-     "hike": 0.5505
+     "hike": 0.547
     },
     "modal_side": "hike",
-    "modal_prob": 0.5505
+    "modal_prob": 0.547
    },
    "kalshi": {
     "buckets": {
-     "cut50": 0.01,
+     "cut50": 0.015,
      "cut25": 0.05,
-     "hold": 0.415,
+     "hold": 0.42,
      "hike25": 0.515,
      "hike50": 0.015
     },
-    "expected_bps": 11.9,
-    "sum_prob": 1.005,
+    "expected_bps": 11.6,
+    "sum_prob": 1.015,
     "rollup": {
-     "cut": 0.06,
-     "hold": 0.415,
+     "cut": 0.065,
+     "hold": 0.42,
      "hike": 0.53
     },
     "modal_side": "hike",
@@ -129,7 +129,7 @@
    }
   },
   "agree": true,
-  "gap_hike_pt": 2.0
+  "gap_hike_pt": 1.7
  },
  {
   "meeting": "2027-04",
@@ -137,42 +137,42 @@
   "platforms": {
    "polymarket": {
     "buckets": {
-     "cut50": 0.0285,
-     "cut25": 0.145,
-     "hold": 0.665,
-     "hike25": 0.145,
-     "hike50": 0.0275
+     "cut50": 0.028,
+     "cut25": 0.135,
+     "hold": 0.655,
+     "hike25": 0.18,
+     "hike50": 0.0235
     },
-    "expected_bps": -0.1,
-    "sum_prob": 1.011,
+    "expected_bps": 0.9,
+    "sum_prob": 1.0215,
     "rollup": {
-     "cut": 0.1735,
-     "hold": 0.665,
-     "hike": 0.1725
+     "cut": 0.163,
+     "hold": 0.655,
+     "hike": 0.2035
     },
     "modal_side": "hold",
-    "modal_prob": 0.665
+    "modal_prob": 0.655
    },
    "kalshi": {
     "buckets": {
-     "cut50": 0.01,
-     "cut25": 0.175,
+     "cut50": 0.015,
+     "cut25": 0.165,
      "hold": 0.66,
-     "hike25": 0.115,
+     "hike25": 0.135,
      "hike50": 0.025
     },
-    "expected_bps": -0.8,
-    "sum_prob": 0.985,
+    "expected_bps": -0.2,
+    "sum_prob": 1.0,
     "rollup": {
-     "cut": 0.185,
+     "cut": 0.18,
      "hold": 0.66,
-     "hike": 0.14
+     "hike": 0.16
     },
     "modal_side": "hold",
     "modal_prob": 0.66
    }
   },
   "agree": true,
-  "gap_hike_pt": 3.2
+  "gap_hike_pt": 4.3
  }
 ]

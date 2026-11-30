@@ -1,15 +1,15 @@
 {
  "project": "fomc-markets",
- "generated_at": "2026-11-29T15:44:44+00:00",
+ "generated_at": "2026-11-30T19:31:12+00:00",
  "window": {
   "from": "2025-01-01",
-  "to": "2026-11-29"
+  "to": "2026-11-30"
  },
  "forward_from": "2026-09-24",
  "series": {
   "DFEDTARU": {
    "label": "Federal funds target range, upper bound",
-   "last": "2026-11-29"
+   "last": "2026-11-30"
   },
   "DGS2": {
    "label": "2-year Treasury yield",
@@ -40,13 +40,13 @@
  "overlay": {
   "coverage": {
    "polymarket": {
-    "days": 698,
-    "with_next2": 697,
+    "days": 699,
+    "with_next2": 698,
     "first_next2": "2025-01-01"
    },
    "kalshi": {
-    "days": 698,
-    "with_next2": 479,
+    "days": 699,
+    "with_next2": 480,
     "first_next2": "2025-08-05"
    }
   },
@@ -55,7 +55,7 @@
   "endpoints": {
    "implied_polymarket": [
     4.37,
-    4.37
+    4.38
    ],
    "implied_polymarket_low": {
     "value": 3.55,
@@ -89,15 +89,15 @@
   },
   "forward": {
    "from": "2026-09-24",
-   "to": "2026-11-29",
+   "to": "2026-11-30",
    "n_days_2y": 41,
    "corr_daily_change_vs_2y": 0.764,
    "n_days_oil": 40,
    "corr_daily_change_vs_wti": 0.042,
    "wti_5pct_days": 7,
    "wti_5pct_same_direction": 4,
-   "n_days_both_platforms": 67,
-   "mean_abs_platform_gap_bps": 0.74,
+   "n_days_both_platforms": 68,
+   "mean_abs_platform_gap_bps": 0.73,
    "share_days_gap_over_5bps": 0.0
   }
  },
@@ -636,7 +636,7 @@
     "label": "Polymarket and Kalshi two-meeting expectations stay within 5 bps",
     "threshold": "share of days over 5 bps < 0.1",
     "min_n": 60,
-    "n": 67,
+    "n": 68,
     "value": 0.0,
     "status": "holding"
    }
@@ -651,7 +651,7 @@
   {
    "name": "Market data current",
    "status": "pass",
-   "detail": "DFEDTARU 2026-11-29, DGS2 2026-11-25, T5YIE 2026-11-27, T5YIFR 2026-11-27, DCOILWTICO 2026-11-24, DCOILBRENTEU 2026-11-24"
+   "detail": "DFEDTARU 2026-11-30, DGS2 2026-11-25, T5YIE 2026-11-27, T5YIFR 2026-11-27, DCOILWTICO 2026-11-24, DCOILBRENTEU 2026-11-24"
   },
   {
    "name": "Claims as first printed",
@@ -661,7 +661,7 @@
   {
    "name": "Rolling expectation coverage",
    "status": "pass",
-   "detail": "polymarket: 697/698 days; kalshi: 479/698 days"
+   "detail": "polymarket: 698/699 days; kalshi: 480/699 days"
   },
   {
    "name": "Release calendar ahead",
