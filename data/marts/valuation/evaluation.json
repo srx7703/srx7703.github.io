@@ -1,9 +1,7 @@
 {
- "generated_at": "2026-11-30T20:41:13.463875+00:00",
+ "generated_at": "2026-12-02T03:38:38.627368+00:00",
  "plan": "docs/EVALUATION_PLAN.md",
- "snapshot_vintages_written": [
-  "/home/runner/work/srx7703.github.io/srx7703.github.io/data/snapshots/valuation/vintages/2026-11-30-snapshot.parquet"
- ],
+ "snapshot_vintages_written": [],
  "tracks": {
   "optical": {
    "consensus_accuracy": {
@@ -16,31 +14,31 @@
    },
    "valuation_dispersion": {
     "status": "partial",
-    "as_of": "2026-11-30T20:41:12.175514+00:00",
-    "iqr": 32.60081941423038,
-    "p25": 19.470324237771557,
-    "p75": 52.071143652001936,
-    "median": 32.028656146311285,
+    "as_of": "2026-12-02T03:38:37.311039+00:00",
+    "iqr": 32.500682329744095,
+    "p25": 21.216411720173245,
+    "p75": 53.717094049917335,
+    "median": 33.586485160851495,
     "n_priced": 34,
     "n_listings": 34,
     "note": "one observation so far; the series needs quarter ends to answer whether the spread narrows"
    },
    "dual_listing_premium": {
     "status": "partial",
-    "as_of": "2026-11-30T20:41:12.175514+00:00",
+    "as_of": "2026-12-02T03:38:37.311039+00:00",
     "pairs": [
      {
       "name": "YOFC",
       "primary": "601869.SS",
       "secondary": "6869.HK",
-      "primary_pe": 29.025262154432795,
-      "secondary_pe": 8.964514166319892,
+      "primary_pe": 32.36653956148713,
+      "secondary_pe": 9.169372257799392,
       "basis": "both lines on 601869.SS's consensus for calendar 2026",
       "nm": null,
-      "premium": 2.2377953356894777
+      "premium": 2.5298533696193237
      }
     ],
-    "median_premium": 2.2377953356894777,
+    "median_premium": 2.5298533696193237,
     "note": "the premium is the A line over the H line on identical reported earnings"
    },
    "share_bases": {
@@ -56,7 +54,7 @@
     },
     "rank_correlation_why": null,
     "share_difference": {
-     "median_abs_difference": 0.001230358262167365,
+     "median_abs_difference": 0.0012922270651273826,
      "n": 1,
      "source_name": "武汉光迅科技股份有限公司 2025年年度报告全文 (披露日期 2026-04-23), p.9–10",
      "source_url": "https://disc.static.szse.cn/download/disc/disk03/finalpage/2026-04-23/2cd37123-8015-43e0-bffe-2190652dd502.PDF",
@@ -65,10 +63,10 @@
       {
        "name": "Accelink",
        "ticker": "002281.SZ",
-       "computed_share": 0.06023035826216737,
+       "computed_share": 0.060292227065127386,
        "cited_value": 0.059000000000000004,
        "cited_rank": null,
-       "difference": 0.001230358262167365,
+       "difference": 0.0012922270651273826,
        "cited_text": "5.9% share, rank 5 globally overall; datacom optical components rank 4 (5.9%); telecom rank 5 (5.6%); access rank 4 (7.6%)"
       }
      ]
@@ -88,7 +86,7 @@
        {
         "name": "Innolight",
         "ticker": "300308.SZ",
-        "computed_share": 0.33063350180899925,
+        "computed_share": 0.3309731295244175,
         "cited_value": -1.0,
         "cited_rank": 1,
         "difference": null,
@@ -97,7 +95,7 @@
        {
         "name": "Eoptolink",
         "ticker": "300502.SZ",
-        "computed_share": 0.1605074074566535,
+        "computed_share": 0.16067228114248375,
         "cited_value": -2.0,
         "cited_rank": 2,
         "difference": null,
@@ -106,7 +104,7 @@
        {
         "name": "Coherent",
         "ticker": "COHR",
-        "computed_share": 0.14066331198598975,
+        "computed_share": 0.14053997802243395,
         "cited_value": -3.0,
         "cited_rank": 3,
         "difference": null,
@@ -115,7 +113,7 @@
        {
         "name": "Accelink",
         "ticker": "002281.SZ",
-        "computed_share": 0.06023035826216737,
+        "computed_share": 0.060292227065127386,
         "cited_value": -4.0,
         "cited_rank": 4,
         "difference": null,
@@ -124,7 +122,7 @@
        {
         "name": "CIG Shanghai",
         "ticker": "603083.SS",
-        "computed_share": 0.02549909105951169,
+        "computed_share": 0.02552528380160951,
         "cited_value": -10.0,
         "cited_rank": 10,
         "difference": null,
@@ -145,7 +143,7 @@
        {
         "name": "Innolight",
         "ticker": "300308.SZ",
-        "computed_share": 0.33063350180899925,
+        "computed_share": 0.3309731295244175,
         "cited_value": -1.0,
         "cited_rank": 1,
         "difference": null,
@@ -154,7 +152,7 @@
        {
         "name": "Eoptolink",
         "ticker": "300502.SZ",
-        "computed_share": 0.1605074074566535,
+        "computed_share": 0.16067228114248375,
         "cited_value": -2.0,
         "cited_rank": 2,
         "difference": null,
@@ -163,7 +161,7 @@
        {
         "name": "Accelink",
         "ticker": "002281.SZ",
-        "computed_share": 0.06023035826216737,
+        "computed_share": 0.060292227065127386,
         "cited_value": -4.0,
         "cited_rank": 4,
         "difference": null,
@@ -172,7 +170,7 @@
        {
         "name": "CIG Shanghai",
         "ticker": "603083.SS",
-        "computed_share": 0.02549909105951169,
+        "computed_share": 0.02552528380160951,
         "cited_value": -10.0,
         "cited_rank": 10,
         "difference": null,
@@ -188,15 +186,15 @@
       "period": "rolling four quarters 2024Q4–2025Q3 — NOT FY2025; relabelling it \"2025\" would be wrong",
       "n": 1,
       "spearman": null,
-      "median_abs_difference": 0.001230358262167365,
+      "median_abs_difference": 0.0012922270651273826,
       "pairs": [
        {
         "name": "Accelink",
         "ticker": "002281.SZ",
-        "computed_share": 0.06023035826216737,
+        "computed_share": 0.060292227065127386,
         "cited_value": 0.059000000000000004,
         "cited_rank": null,
-        "difference": 0.001230358262167365,
+        "difference": 0.0012922270651273826,
         "cited_text": "5.9% share, rank 5 globally overall; datacom optical components rank 4 (5.9%); telecom rank 5 (5.6%); access rank 4 (7.6%)"
        }
       ]
@@ -287,41 +285,41 @@
    },
    "valuation_dispersion": {
     "status": "partial",
-    "as_of": "2026-11-30T20:41:12.175514+00:00",
-    "iqr": 15.195206104182075,
-    "p25": 11.30442103974037,
-    "p75": 26.499627143922446,
-    "median": 17.45633187772926,
+    "as_of": "2026-12-02T03:38:37.311039+00:00",
+    "iqr": 16.4368397432035,
+    "p25": 10.985493246550302,
+    "p75": 27.4223329897538,
+    "median": 17.139737991266372,
     "n_priced": 25,
     "n_listings": 34,
     "note": "one observation so far; the series needs quarter ends to answer whether the spread narrows"
    },
    "dual_listing_premium": {
     "status": "partial",
-    "as_of": "2026-11-30T20:41:12.175514+00:00",
+    "as_of": "2026-12-02T03:38:37.311039+00:00",
     "pairs": [
      {
       "name": "CATL",
       "primary": "300750.SZ",
       "secondary": "3750.HK",
-      "primary_pe": 11.30442103974037,
-      "secondary_pe": 14.121046921622636,
+      "primary_pe": 10.69115103178005,
+      "secondary_pe": 13.478948302157052,
       "basis": "both lines on 300750.SZ's consensus for calendar 2026",
       "nm": null,
-      "premium": -0.19946296457448565
+      "premium": -0.20682602291240093
      },
      {
       "name": "BYD",
       "primary": "002594.SZ",
       "secondary": "1211.HK",
-      "primary_pe": 18.976023976023978,
-      "secondary_pe": 12.681882364158747,
+      "primary_pe": 18.434065934065938,
+      "secondary_pe": 11.811028703769264,
       "basis": "both lines on 002594.SZ's consensus for calendar 2026",
       "nm": null,
-      "premium": 0.49630972998563627
+      "premium": 0.5607502442342773
      }
     ],
-    "median_premium": 0.1484233827055753,
+    "median_premium": 0.1769621106609382,
     "note": "the premium is the A line over the H line on identical reported earnings"
    },
    "share_bases": {
@@ -337,7 +335,7 @@
     },
     "rank_correlation_why": null,
     "share_difference": {
-     "median_abs_difference": 0.05442396163852724,
+     "median_abs_difference": 0.054162254161631576,
      "n": 3,
      "source_name": "SNE Research — Press Release (Insight), \"From Jan to Jul 2026, Global EV Battery Usage Posted 725.2GWh\" (English edition; data from its Global EV and Battery Monthly Tracker, August 2026)",
      "source_url": "https://www.sneresearch.com/en/insight/release_view/727/page/0",
@@ -346,28 +344,28 @@
       {
        "name": "CATL",
        "ticker": "300750.SZ",
-       "computed_share": 0.5385032320285785,
+       "computed_share": 0.5387867892124945,
        "cited_value": 0.39899999999999997,
        "cited_rank": null,
-       "difference": 0.13950323202857856,
+       "difference": 0.1397867892124945,
        "cited_text": "CATL 289.6 GWh / 39.9% share (+26.6% YoY"
       },
       {
        "name": "LG Energy Solution",
        "ticker": "373220.KS",
-       "computed_share": 0.13742396163852724,
+       "computed_share": 0.13716225416163158,
        "cited_value": 0.083,
        "cited_rank": null,
-       "difference": 0.05442396163852724,
+       "difference": 0.054162254161631576,
        "cited_text": "LG Energy Solution 60.3 GWh / 8.3% (+4.5%"
       },
       {
        "name": "Panasonic Holdings",
        "ticker": "6752.T",
-       "computed_share": 0.03656844180107948,
+       "computed_share": 0.03639888544635858,
        "cited_value": 0.036000000000000004,
        "cited_rank": null,
-       "difference": 0.0005684418010794764,
+       "difference": 0.0003988854463585767,
        "cited_text": "Panasonic 26.2 GWh / 3.6% (+7.6%"
       }
      ]
@@ -387,7 +385,7 @@
        {
         "name": "CATL",
         "ticker": "300750.SZ",
-        "computed_share": 0.5385032320285785,
+        "computed_share": 0.5387867892124945,
         "cited_value": 289.6,
         "cited_rank": null,
         "difference": null,
@@ -396,7 +394,7 @@
        {
         "name": "LG Energy Solution",
         "ticker": "373220.KS",
-        "computed_share": 0.13742396163852724,
+        "computed_share": 0.13716225416163158,
         "cited_value": 60.3,
         "cited_rank": null,
         "difference": null,
@@ -405,7 +403,7 @@
        {
         "name": "CALB",
         "ticker": "3931.HK",
-        "computed_share": 0.04102766365166281,
+        "computed_share": 0.04104926740086203,
         "cited_value": 37.3,
         "cited_rank": null,
         "difference": null,
@@ -414,7 +412,7 @@
        {
         "name": "Gotion High-tech",
         "ticker": "002074.SZ",
-        "computed_share": 0.05636650712338955,
+        "computed_share": 0.0563961877772398,
         "cited_value": 34.0,
         "cited_rank": null,
         "difference": null,
@@ -423,7 +421,7 @@
        {
         "name": "Panasonic Holdings",
         "ticker": "6752.T",
-        "computed_share": 0.03656844180107948,
+        "computed_share": 0.03639888544635858,
         "cited_value": 26.2,
         "cited_rank": null,
         "difference": null,
@@ -432,7 +430,7 @@
        {
         "name": "EVE Energy",
         "ticker": "300014.SZ",
-        "computed_share": 0.08303289919068224,
+        "computed_share": 0.08307662144463825,
         "cited_value": 25.0,
         "cited_rank": null,
         "difference": null,
@@ -453,7 +451,7 @@
        {
         "name": "CATL",
         "ticker": "300750.SZ",
-        "computed_share": 0.5385032320285785,
+        "computed_share": 0.5387867892124945,
         "cited_value": 107.5,
         "cited_rank": null,
         "difference": null,
@@ -462,7 +460,7 @@
        {
         "name": "LG Energy Solution",
         "ticker": "373220.KS",
-        "computed_share": 0.13742396163852724,
+        "computed_share": 0.13716225416163158,
         "cited_value": 51.6,
         "cited_rank": null,
         "difference": null,
@@ -471,7 +469,7 @@
        {
         "name": "Panasonic Holdings",
         "ticker": "6752.T",
-        "computed_share": 0.03656844180107948,
+        "computed_share": 0.03639888544635858,
         "cited_value": 26.2,
         "cited_rank": null,
         "difference": null,
@@ -480,7 +478,7 @@
        {
         "name": "Gotion High-tech",
         "ticker": "002074.SZ",
-        "computed_share": 0.05636650712338955,
+        "computed_share": 0.0563961877772398,
         "cited_value": 11.6,
         "cited_rank": null,
         "difference": null,
@@ -489,7 +487,7 @@
        {
         "name": "CALB",
         "ticker": "3931.HK",
-        "computed_share": 0.04102766365166281,
+        "computed_share": 0.04104926740086203,
         "cited_value": 7.4,
         "cited_rank": null,
         "difference": null,
@@ -498,7 +496,7 @@
        {
         "name": "EVE Energy",
         "ticker": "300014.SZ",
-        "computed_share": 0.08303289919068224,
+        "computed_share": 0.08307662144463825,
         "cited_value": 6.3,
         "cited_rank": null,
         "difference": null,
@@ -514,33 +512,33 @@
       "period": "2026-01 to 2026-07 (calendar, actuals)",
       "n": 3,
       "spearman": 1.0,
-      "median_abs_difference": 0.05442396163852724,
+      "median_abs_difference": 0.054162254161631576,
       "pairs": [
        {
         "name": "CATL",
         "ticker": "300750.SZ",
-        "computed_share": 0.5385032320285785,
+        "computed_share": 0.5387867892124945,
         "cited_value": 0.39899999999999997,
         "cited_rank": null,
-        "difference": 0.13950323202857856,
+        "difference": 0.1397867892124945,
         "cited_text": "CATL 289.6 GWh / 39.9% share (+26.6% YoY"
        },
        {
         "name": "LG Energy Solution",
         "ticker": "373220.KS",
-        "computed_share": 0.13742396163852724,
+        "computed_share": 0.13716225416163158,
         "cited_value": 0.083,
         "cited_rank": null,
-        "difference": 0.05442396163852724,
+        "difference": 0.054162254161631576,
         "cited_text": "LG Energy Solution 60.3 GWh / 8.3% (+4.5%"
        },
        {
         "name": "Panasonic Holdings",
         "ticker": "6752.T",
-        "computed_share": 0.03656844180107948,
+        "computed_share": 0.03639888544635858,
         "cited_value": 0.036000000000000004,
         "cited_rank": null,
-        "difference": 0.0005684418010794764,
+        "difference": 0.0003988854463585767,
         "cited_text": "Panasonic 26.2 GWh / 3.6% (+7.6%"
        }
       ]
@@ -553,33 +551,33 @@
       "period": "2026-01 to 2026-07 (calendar, actuals)",
       "n": 3,
       "spearman": 1.0,
-      "median_abs_difference": 0.046431558198920524,
+      "median_abs_difference": 0.04660111455364142,
       "pairs": [
        {
         "name": "CATL",
         "ticker": "300750.SZ",
-        "computed_share": 0.5385032320285785,
+        "computed_share": 0.5387867892124945,
         "cited_value": 0.34,
         "cited_rank": null,
-        "difference": 0.1985032320285785,
+        "difference": 0.19878678921249443,
         "cited_text": "CATL 107.5 GWh / 34.0% (+43.7%"
        },
        {
         "name": "LG Energy Solution",
         "ticker": "373220.KS",
-        "computed_share": 0.13742396163852724,
+        "computed_share": 0.13716225416163158,
         "cited_value": 0.163,
         "cited_rank": null,
-        "difference": -0.025576038361472764,
+        "difference": -0.025837745838368426,
         "cited_text": "LG Energy Solution 51.6 GWh / 16.3% (−1.7%"
        },
        {
         "name": "Panasonic Holdings",
         "ticker": "6752.T",
-        "computed_share": 0.03656844180107948,
+        "computed_share": 0.03639888544635858,
         "cited_value": 0.083,
         "cited_rank": null,
-        "difference": -0.046431558198920524,
+        "difference": -0.04660111455364142,
         "cited_text": "Panasonic 26.2 GWh / 8.3% (+7.6%"
        }
       ]
@@ -629,11 +627,11 @@
    },
    "valuation_dispersion": {
     "status": "partial",
-    "as_of": "2026-11-30T20:41:12.175514+00:00",
-    "iqr": 98.42727508158795,
-    "p25": 18.82011188670219,
-    "p75": 117.24738696829014,
-    "median": 31.440981565428473,
+    "as_of": "2026-12-02T03:38:37.311039+00:00",
+    "iqr": 99.6828937363787,
+    "p25": 18.634093803931815,
+    "p75": 118.31698754031052,
+    "median": 30.45620726044743,
     "n_priced": 6,
     "n_listings": 8,
     "note": "one observation so far; the series needs quarter ends to answer whether the spread narrows"
@@ -705,11 +703,11 @@
    },
    "valuation_dispersion": {
     "status": "partial",
-    "as_of": "2026-11-30T20:41:12.175514+00:00",
-    "iqr": 5.588286647136318,
-    "p25": 18.78609709047444,
-    "p75": 24.374383737610756,
-    "median": 21.258541812076007,
+    "as_of": "2026-12-02T03:38:37.311039+00:00",
+    "iqr": 5.8971403423874555,
+    "p25": 19.406331130209683,
+    "p75": 25.30347147259714,
+    "median": 21.829204538769677,
     "n_priced": 27,
     "n_listings": 30,
     "note": "one observation so far; the series needs quarter ends to answer whether the spread narrows"
@@ -734,11 +732,11 @@
    },
    "valuation_dispersion": {
     "status": "partial",
-    "as_of": "2026-11-30T20:41:12.175514+00:00",
-    "iqr": 6.125268333609473,
-    "p25": 9.941534218350167,
-    "p75": 16.06680255195964,
-    "median": 12.115356605330874,
+    "as_of": "2026-12-02T03:38:37.311039+00:00",
+    "iqr": 6.396728226619203,
+    "p25": 10.220231284090417,
+    "p75": 16.61695951070962,
+    "median": 12.502232689118655,
     "n_priced": 23,
     "n_listings": 23,
     "note": "one observation so far; the series needs quarter ends to answer whether the spread narrows"

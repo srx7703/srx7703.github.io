@@ -1,14 +1,14 @@
 {
- "generated_at": "2026-11-30T20:41:12.175514+00:00",
+ "generated_at": "2026-12-02T03:38:37.311039+00:00",
  "track": "optical",
  "label": "Optical modules",
  "years": [
   2026,
   2027
  ],
- "as_of_price": "2026-11-30T20:30:34+00:00",
+ "as_of_price": "2026-12-02T03:36:36+00:00",
  "as_of_estimates": "2026-11-30T20:34:05+00:00",
- "as_of_fx": "2026-11-20",
+ "as_of_fx": "2026-11-23",
  "n_listings": 34,
  "n_issuers": 33,
  "n_priced": 34,
@@ -16,24 +16,24 @@
  "n_thin": 2,
  "n_nm": 0,
  "n_stale_prices": 0,
- "median_fwd_pe_this": 32.028656146311285,
- "median_fwd_pe_next": 18.46717544161178,
- "p25_fwd_pe_this": 19.470324237771557,
- "p75_fwd_pe_this": 52.071143652001936,
- "iqr_fwd_pe_this": 32.60081941423038,
+ "median_fwd_pe_this": 33.586485160851495,
+ "median_fwd_pe_next": 20.353549717713737,
+ "p25_fwd_pe_this": 21.216411720173245,
+ "p75_fwd_pe_this": 53.717094049917335,
+ "iqr_fwd_pe_this": 32.500682329744095,
  "median_growth": 0.7153511087645195,
- "median_trailing_pe": 46.274103723931006,
+ "median_trailing_pe": 48.42306298707573,
  "cheapest": {
   "ticker": "6869.HK",
   "name": "YOFC (H)",
-  "fwd_pe_2026": 7.158256987084774,
+  "fwd_pe_2026": 7.321838285244067,
   "growth": 0.32667749489275,
   "coverage": "covered"
  },
  "priciest": {
   "ticker": "688048.SS",
   "name": "Everbright Photonics",
-  "fwd_pe_2026": 290.20211742059666,
+  "fwd_pe_2026": 288.9316650625601,
   "growth": 1.434071222329162,
   "coverage": "covered"
  },
@@ -41,7 +41,7 @@
  "share": {
   "n_members": 16,
   "n_excluded": 17,
-  "pool_revenue_usd": 37498050668.14691,
+  "pool_revenue_usd": 37530957911.1933,
   "basis_counts": {
    "disclosed segment": 3,
    "total revenue": 13
@@ -52,21 +52,21 @@
    "not_recorded": 10,
    "no_data": 0
   },
-  "top3_share": 0.6318042212516425,
-  "top5_share": 0.8280619394071584,
-  "hhi": 1799.9689836283253,
+  "top3_share": 0.6321853886893352,
+  "top5_share": 0.8279132531760448,
+  "hhi": 1801.3743512688459,
   "leader": {
    "ticker": "300308.SZ",
    "name": "Innolight",
    "name_cn": "中际旭创",
    "purity": "high",
-   "revenue_usd": 12398111803.420698,
+   "revenue_usd": 12421738593.916842,
    "revenue_native": 82782192511.44,
    "currency": "CNY",
    "basis": "total revenue",
    "note": "the company's whole revenue competes in this market",
    "period_end": "2026-09-30",
-   "share": 0.33063350180899925
+   "share": 0.3309731295244175
   },
   "members": [
    {
@@ -74,26 +74,26 @@
     "name": "Innolight",
     "name_cn": "中际旭创",
     "purity": "high",
-    "revenue_usd": 12398111803.420698,
+    "revenue_usd": 12421738593.916842,
     "revenue_native": 82782192511.44,
     "currency": "CNY",
     "basis": "total revenue",
     "note": "the company's whole revenue competes in this market",
     "period_end": "2026-09-30",
-    "share": 0.33063350180899925
+    "share": 0.3309731295244175
    },
    {
     "ticker": "300502.SZ",
     "name": "Eoptolink",
     "name_cn": "新易盛",
     "purity": "high",
-    "revenue_usd": 6018714897.422495,
+    "revenue_usd": 6030184621.053974,
     "revenue_native": 40186959370.09,
     "currency": "CNY",
     "basis": "total revenue",
     "note": "the company's whole revenue competes in this market",
     "period_end": "2026-09-30",
-    "share": 0.1605074074566535
+    "share": 0.16067228114248375
    },
    {
     "ticker": "COHR",
@@ -106,20 +106,20 @@
     "basis": "disclosed segment",
     "note": "Segment Revenues, Datacenter & Communications segment, fiscal year ended 2026-06-30 (earnings release Table 5; audited equivalent in FY2026 Form 10-K Note 20)",
     "period_end": "FY2026",
-    "share": 0.14066331198598975
+    "share": 0.14053997802243395
    },
    {
     "ticker": "5803.T",
     "name": "Fujikura",
     "name_cn": null,
     "purity": "partial",
-    "revenue_usd": 4112981859.410431,
+    "revenue_usd": 4099554244.098443,
     "revenue_native": 652977000000,
     "currency": "JPY",
     "basis": "disclosed segment",
     "note": "reportable segment information, 情報通信事業部門 (Information and Telecommunications), sales to external customers, year ended 2026-03-31",
     "period_end": "FY2026",
-    "share": 0.10968521792798802
+    "share": 0.10923127125608975
    },
    {
     "ticker": "CIEN",
@@ -132,46 +132,46 @@
     "basis": "disclosed segment",
     "note": "Revenue by Segment, Optical Networking product line within Networking Platforms, fiscal year ended 2025-11-01",
     "period_end": "FY2025",
-    "share": 0.08657250022752787
+    "share": 0.08649659323061983
    },
    {
     "ticker": "002281.SZ",
     "name": "Accelink",
     "name_cn": "光迅科技",
     "purity": "high",
-    "revenue_usd": 2258521025.875393,
+    "revenue_usd": 2262825036.3534055,
     "revenue_native": 15080144889.769999,
     "currency": "CNY",
     "basis": "total revenue",
     "note": "the company's whole revenue competes in this market",
     "period_end": "2026-09-30",
-    "share": 0.06023035826216737
+    "share": 0.060292227065127386
    },
    {
     "ticker": "603083.SS",
     "name": "CIG Shanghai",
     "name_cn": "剑桥科技",
     "purity": "high",
-    "revenue_usd": 956166208.5412612,
+    "revenue_usd": 957988352.0294706,
     "revenue_native": 6384321774.43,
     "currency": "CNY",
     "basis": "total revenue",
     "note": "the company's whole revenue competes in this market",
     "period_end": "2026-09-30",
-    "share": 0.02549909105951169
+    "share": 0.02552528380160951
    },
    {
     "ticker": "300394.SZ",
     "name": "TFC Optical Communication",
     "name_cn": "天孚通信",
     "purity": "high",
-    "revenue_usd": 898027447.0825222,
+    "revenue_usd": 899738796.898399,
     "revenue_native": 5996129264.17,
     "currency": "CNY",
     "basis": "total revenue",
     "note": "the company's whole revenue competes in this market",
     "period_end": "2026-09-30",
-    "share": 0.02394864349162983
+    "share": 0.02397324360937932
    },
    {
     "ticker": "AAOI",
@@ -184,98 +184,98 @@
     "basis": "total revenue",
     "note": "the company's whole revenue competes in this market",
     "period_end": "2026-09-30",
-    "share": 0.019926769170289942
+    "share": 0.01990929732643859
    },
    {
     "ticker": "688313.SS",
     "name": "Shijia Photons",
     "name_cn": "仕佳光子",
     "purity": "high",
-    "revenue_usd": 492881464.45858914,
+    "revenue_usd": 493820737.0901669,
     "revenue_native": 3290969538.1899996,
     "currency": "CNY",
     "basis": "total revenue",
     "note": "the company's whole revenue competes in this market",
     "period_end": "2026-09-30",
-    "share": 0.013144188982529488
+    "share": 0.01315769073250563
    },
    {
     "ticker": "300570.SZ",
     "name": "T&S Communications",
     "name_cn": "太辰光",
     "purity": "high",
-    "revenue_usd": 350540960.4283361,
+    "revenue_usd": 351208978.10422695,
     "revenue_native": 2340561992.7799997,
     "currency": "CNY",
     "basis": "total revenue",
     "note": "the company's whole revenue competes in this market",
     "period_end": "2026-09-30",
-    "share": 0.009348244886929724
+    "share": 0.009357847431852567
    },
    {
     "ticker": "301205.SZ",
     "name": "Linktel Technologies",
     "name_cn": "联特科技",
     "purity": "high",
-    "revenue_usd": 252455731.85262847,
+    "revenue_usd": 252936830.81193826,
     "revenue_native": 1685646921.5800002,
     "currency": "CNY",
     "basis": "total revenue",
     "note": "the company's whole revenue competes in this market",
     "period_end": "2026-09-30",
-    "share": 0.006732502819595352
+    "share": 0.0067394184664948805
    },
    {
     "ticker": "688205.SS",
     "name": "Taclink Optoelectronics",
     "name_cn": "德科立",
     "purity": "high",
-    "revenue_usd": 160949950.57660627,
+    "revenue_usd": 161256669.11753672,
     "revenue_native": 1074662820.0,
     "currency": "CNY",
     "basis": "total revenue",
     "note": "the company's whole revenue competes in this market",
     "period_end": "2026-09-30",
-    "share": 0.004292221801100898
+    "share": 0.004296630784087801
    },
    {
     "ticker": "4979.TWO",
     "name": "Luxnet",
     "name_cn": "光环科技",
     "purity": "high",
-    "revenue_usd": 159731968.4561723,
+    "revenue_usd": 160217919.07514453,
     "revenue_native": 5266363000.0,
     "currency": "TWD",
     "basis": "total revenue",
     "note": "the company's whole revenue competes in this market",
     "period_end": "2026-09-30",
-    "share": 0.0042597405894450446
+    "share": 0.004268953631672717
    },
    {
     "ticker": "3081.TWO",
     "name": "LandMark Optoelectronics",
     "name_cn": "联亚光电",
     "purity": "high",
-    "revenue_usd": 131336427.0548984,
+    "revenue_usd": 131735990.26467904,
     "revenue_native": 4330162000.0,
     "currency": "TWD",
     "basis": "total revenue",
     "note": "the company's whole revenue competes in this market",
     "period_end": "2026-09-30",
-    "share": 0.0035024867883722663
+    "share": 0.003510062028696312
    },
    {
     "ticker": "4977.TW",
     "name": "PCL Technologies",
     "name_cn": "眾達光電",
     "purity": "high",
-    "revenue_usd": 39515923.56687898,
+    "revenue_usd": 39636142.37906906,
     "revenue_native": 1302840000.0,
     "currency": "TWD",
     "basis": "total revenue",
     "note": "the company's whole revenue competes in this market",
     "period_end": "2026-09-30",
-    "share": 0.0010538127412699394
+    "share": 0.001056091946090401
    }
   ],
   "excluded": [
@@ -709,11 +709,11 @@
    "name": "YOFC",
    "primary": "601869.SS",
    "secondary": "6869.HK",
-   "primary_pe": 29.025262154432795,
-   "secondary_pe": 8.964514166319892,
+   "primary_pe": 32.36653956148713,
+   "secondary_pe": 9.169372257799392,
    "basis": "both lines on 601869.SS's consensus for calendar 2026",
    "nm": null,
-   "premium": 2.2377953356894777
+   "premium": 2.5298533696193237
   }
  ],
  "share_base_artefacts": [
@@ -721,9 +721,9 @@
    "ticker": "6869.HK",
    "name": "YOFC (H)",
    "primary": "601869.SS",
-   "implied_shares": 1423658827.0894678,
-   "primary_implied_shares": 821905061.7620494,
-   "gap": 0.7321451020600147
+   "implied_shares": 1423658775.0414135,
+   "primary_implied_shares": 821905091.1714896,
+   "gap": 0.7321449767542183
   }
  ],
  "excluded_from_pool": [
