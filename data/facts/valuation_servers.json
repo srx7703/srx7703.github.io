@@ -1,12 +1,12 @@
 {
- "generated_at": "2026-12-02T03:38:37.311039+00:00",
+ "generated_at": "2026-12-03T08:20:11.464738+00:00",
  "track": "servers",
  "label": "AI server makers",
  "years": [
   2026,
   2027
  ],
- "as_of_price": "2026-12-02T03:36:36+00:00",
+ "as_of_price": "2026-12-03T08:18:10+00:00",
  "as_of_estimates": "2026-11-30T20:34:05+00:00",
  "as_of_fx": "2026-11-23",
  "n_listings": 23,
@@ -16,24 +16,24 @@
  "n_thin": 1,
  "n_nm": 0,
  "n_stale_prices": 0,
- "median_fwd_pe_this": 12.502232689118655,
- "median_fwd_pe_next": 10.005376636787442,
- "p25_fwd_pe_this": 10.220231284090417,
- "p75_fwd_pe_this": 16.61695951070962,
- "iqr_fwd_pe_this": 6.396728226619203,
+ "median_fwd_pe_this": 12.6488552871554,
+ "median_fwd_pe_next": 10.254627556781642,
+ "p25_fwd_pe_this": 10.427763476630286,
+ "p75_fwd_pe_this": 16.63094172440839,
+ "iqr_fwd_pe_this": 6.203178247778105,
  "median_growth": 0.320014459905127,
- "median_trailing_pe": 15.089134523710655,
+ "median_trailing_pe": 15.228499582593697,
  "cheapest": {
   "ticker": "SMCI",
   "name": "Super Micro Computer",
-  "fwd_pe_2026": 5.048117175418378,
+  "fwd_pe_2026": 5.039252189159106,
   "growth": 0.3265329038739988,
   "coverage": "covered"
  },
  "priciest": {
   "ticker": "000066.SZ",
   "name": "China Greatwall Technology",
-  "fwd_pe_2026": 95.92307692307692,
+  "fwd_pe_2026": 99.07692307692308,
   "growth": -0.20512820512820518,
   "coverage": "covered"
  },
