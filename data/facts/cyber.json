@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-11-26T18:39:22+00:00",
+ "generated_at": "2026-12-04T06:56:35+00:00",
  "slug": "cybersecurity-landscape",
- "as_of": "2026-11-23",
+ "as_of": "2026-11-30",
  "registered": "2026-10-17",
  "scope": {
   "n_layers": 12,
@@ -340,8 +340,8 @@
   ]
  },
  "regression": {
-  "as_of": "2026-11-23",
-  "run_ts": "2026-11-23T19:33:31+00:00",
+  "as_of": "2026-11-30",
+  "run_ts": "2026-11-30T20:34:36+00:00",
   "fitted": true,
   "reason": null,
   "n": 25,
@@ -350,68 +350,68 @@
   "n_params": 8,
   "ci_draws": 9982,
   "r2": {
-   "value": 0.793666,
+   "value": 0.780018,
    "qualifier": "=",
    "unit": "share of variance",
-   "period": "one run, read at 2026-11-23",
-   "as_of": "2026-11-23",
+   "period": "one run, read at 2026-11-30",
+   "as_of": "2026-11-30",
    "source_url": "https://finance.yahoo.com/"
   },
   "adj_r2": {
-   "value": 0.708705,
+   "value": 0.689437,
    "qualifier": "=",
    "unit": "share of variance, adjusted",
-   "period": "one run, read at 2026-11-23",
-   "as_of": "2026-11-23",
+   "period": "one run, read at 2026-11-30",
+   "as_of": "2026-11-30",
    "source_url": "https://finance.yahoo.com/"
   },
   "adj_r2_no_layer": {
-   "value": 0.729064,
+   "value": 0.702636,
    "qualifier": "=",
    "unit": "share of variance, adjusted, without the layer groups",
-   "period": "one run, read at 2026-11-23",
-   "as_of": "2026-11-23",
+   "period": "one run, read at 2026-11-30",
+   "as_of": "2026-11-30",
    "source_url": "https://finance.yahoo.com/"
   },
   "layer_gain": {
-   "value": -0.02036,
+   "value": -0.013199,
    "qualifier": "=",
    "unit": "adjusted R squared gained by the layer groups in this model",
-   "period": "one run, read at 2026-11-23",
-   "as_of": "2026-11-23",
+   "period": "one run, read at 2026-11-30",
+   "as_of": "2026-11-30",
    "source_url": "https://finance.yahoo.com/"
   },
   "slope": {
-   "value": 5.438819,
+   "value": 5.1867,
    "qualifier": "=",
    "unit": "change in ln(EV/NTM revenue) per 1.00 of growth (1.00 = 100% growth)",
-   "period": "one run, read at 2026-11-23",
-   "as_of": "2026-11-23",
+   "period": "one run, read at 2026-11-30",
+   "as_of": "2026-11-30",
    "source_url": "https://finance.yahoo.com/",
-   "lo": 2.755911,
-   "hi": 7.075254,
+   "lo": 2.539602,
+   "hi": 6.979564,
    "level": "95%"
   },
   "fcf_coef": {
-   "value": 0.70368,
+   "value": 0.69765,
    "qualifier": "=",
    "unit": "change in ln(EV/NTM revenue) per 1.00 of FCF margin",
-   "period": "one run, read at 2026-11-23",
-   "as_of": "2026-11-23",
+   "period": "one run, read at 2026-11-30",
+   "as_of": "2026-11-30",
    "source_url": "https://finance.yahoo.com/",
-   "lo": -0.352621,
-   "hi": 6.068779,
+   "lo": -0.466986,
+   "hi": 6.244351,
    "level": "95%"
   },
   "china_dummy": {
-   "value": -0.677171,
+   "value": -0.642531,
    "qualifier": "=",
    "unit": "ln(EV/NTM revenue) of an A-share company relative to a US one, same growth, FCF margin and layer",
-   "period": "one run, read at 2026-11-23",
-   "as_of": "2026-11-23",
+   "period": "one run, read at 2026-11-30",
+   "as_of": "2026-11-30",
    "source_url": "https://finance.yahoo.com/",
-   "lo": -1.373006,
-   "hi": 1.011886,
+   "lo": -1.443695,
+   "hi": 1.045965,
    "level": "95%"
   },
   "layer_coefs": [
@@ -423,8 +423,8 @@
      "value": 0.0,
      "qualifier": "=",
      "unit": "ln(EV/NTM revenue) relative to the reference group, same growth, FCF margin and listing market",
-     "period": "one run, read at 2026-11-23",
-     "as_of": "2026-11-23",
+     "period": "one run, read at 2026-11-30",
+     "as_of": "2026-11-30",
      "source_url": "https://finance.yahoo.com/"
     }
    },
@@ -433,11 +433,11 @@
     "n": 5,
     "reference": false,
     "coef": {
-     "value": 0.091255,
+     "value": 0.053354,
      "qualifier": "=",
      "unit": "ln(EV/NTM revenue) relative to the reference group, same growth, FCF margin and listing market",
-     "period": "one run, read at 2026-11-23",
-     "as_of": "2026-11-23",
+     "period": "one run, read at 2026-11-30",
+     "as_of": "2026-11-30",
      "source_url": "https://finance.yahoo.com/"
     }
    },
@@ -446,11 +446,11 @@
     "n": 9,
     "reference": false,
     "coef": {
-     "value": 0.355104,
+     "value": 0.403036,
      "qualifier": "=",
      "unit": "ln(EV/NTM revenue) relative to the reference group, same growth, FCF margin and listing market",
-     "period": "one run, read at 2026-11-23",
-     "as_of": "2026-11-23",
+     "period": "one run, read at 2026-11-30",
+     "as_of": "2026-11-30",
      "source_url": "https://finance.yahoo.com/"
     }
    },
@@ -459,11 +459,11 @@
     "n": 3,
     "reference": false,
     "coef": {
-     "value": 0.059189,
+     "value": 0.113611,
      "qualifier": "=",
      "unit": "ln(EV/NTM revenue) relative to the reference group, same growth, FCF margin and listing market",
-     "period": "one run, read at 2026-11-23",
-     "as_of": "2026-11-23",
+     "period": "one run, read at 2026-11-30",
+     "as_of": "2026-11-30",
      "source_url": "https://finance.yahoo.com/"
     }
    },
@@ -472,11 +472,11 @@
     "n": 4,
     "reference": false,
     "coef": {
-     "value": 0.301994,
+     "value": 0.270449,
      "qualifier": "=",
      "unit": "ln(EV/NTM revenue) relative to the reference group, same growth, FCF margin and listing market",
-     "period": "one run, read at 2026-11-23",
-     "as_of": "2026-11-23",
+     "period": "one run, read at 2026-11-30",
+     "as_of": "2026-11-30",
      "source_url": "https://finance.yahoo.com/"
     }
    }
@@ -511,27 +511,27 @@
   "dropped": [],
   "premium": {
    "ai_trio_median": {
-    "value": 25.68277,
+    "value": 27.598289,
     "qualifier": "=",
     "unit": "EV/NTM revenue, a multiple (x)",
-    "period": "one run, read at 2026-11-23",
-    "as_of": "2026-11-23",
+    "period": "one run, read at 2026-11-30",
+    "as_of": "2026-11-30",
     "source_url": "https://finance.yahoo.com/"
    },
    "rest_median": {
-    "value": 5.332122,
+    "value": 5.864255,
     "qualifier": "=",
     "unit": "EV/NTM revenue, a multiple (x)",
-    "period": "one run, read at 2026-11-23",
-    "as_of": "2026-11-23",
+    "period": "one run, read at 2026-11-30",
+    "as_of": "2026-11-30",
     "source_url": "https://finance.yahoo.com/"
    },
    "ratio": {
-    "value": 4.816613,
+    "value": 4.706188,
     "qualifier": "=",
     "unit": "median EV/NTM revenue of the trio over the median of the rest of the population, a ratio",
-    "period": "one run, read at 2026-11-23",
-    "as_of": "2026-11-23",
+    "period": "one run, read at 2026-11-30",
+    "as_of": "2026-11-30",
     "source_url": "https://finance.yahoo.com/"
    },
    "n_trio": 3,
@@ -543,8 +543,8 @@
   "fitted_on": "the Q1 and Q2 population of the week plus the Q7 A-share group, one run",
   "draws": 10000,
   "seed": 20261026,
-  "age_days": 3,
-  "n_series": 5,
+  "age_days": 4,
+  "n_series": 6,
   "series_from": "2026-10-26",
   "baseline": {
    "as_of": "2026-10-16",
@@ -761,19 +761,18 @@
   "note": "this is the page's own model (growth, FCF margin, China and layer groups); it is not one of the registered readings, and its layer gain is not Q1's uplift"
  },
  "ev_sales": {
-  "as_of": "2026-11-23",
+  "as_of": "2026-11-30",
   "n_ring_a": 73,
-  "n_with": 63,
-  "n_refused": 10,
+  "n_with": 64,
+  "n_refused": 9,
   "refused_reasons": [
    {
     "reason": "no_revenue_consensus",
-    "n": 6,
+    "n": 5,
     "tickers": [
      "002268.SZ",
      "002912.SZ",
      "4417.T",
-     "688023.SS",
      "688201.SS",
      "688651.SS"
     ]
@@ -796,233 +795,233 @@
    }
   ],
   "median": {
-   "value": 3.577626,
+   "value": 3.692768,
    "qualifier": "=",
    "unit": "times next-twelve-month revenue",
-   "period": "snapshot of 2026-11-23",
-   "as_of": "2026-11-23",
+   "period": "snapshot of 2026-11-30",
+   "as_of": "2026-11-30",
    "source_url": "https://finance.yahoo.com/",
-   "n": 63,
+   "n": 64,
    "p25": {
-    "value": 2.16234,
+    "value": 2.23858,
     "qualifier": "=",
     "unit": "times next-twelve-month revenue",
-    "period": "snapshot of 2026-11-23",
-    "as_of": "2026-11-23",
+    "period": "snapshot of 2026-11-30",
+    "as_of": "2026-11-30",
     "source_url": "https://finance.yahoo.com/"
    },
    "p75": {
-    "value": 5.298809,
+    "value": 5.828281,
     "qualifier": "=",
     "unit": "times next-twelve-month revenue",
-    "period": "snapshot of 2026-11-23",
-    "as_of": "2026-11-23",
+    "period": "snapshot of 2026-11-30",
+    "as_of": "2026-11-30",
     "source_url": "https://finance.yahoo.com/"
    }
   },
   "p25": {
-   "value": 2.16234,
+   "value": 2.23858,
    "qualifier": "=",
    "unit": "times next-twelve-month revenue",
-   "period": "snapshot of 2026-11-23",
-   "as_of": "2026-11-23",
+   "period": "snapshot of 2026-11-30",
+   "as_of": "2026-11-30",
    "source_url": "https://finance.yahoo.com/"
   },
   "p75": {
-   "value": 5.298809,
+   "value": 5.828281,
    "qualifier": "=",
    "unit": "times next-twelve-month revenue",
-   "period": "snapshot of 2026-11-23",
-   "as_of": "2026-11-23",
+   "period": "snapshot of 2026-11-30",
+   "as_of": "2026-11-30",
    "source_url": "https://finance.yahoo.com/"
   },
   "by_layer": {
    "network_edge": {
     "n": 19,
     "median": {
-     "value": 4.541405,
+     "value": 4.858479,
      "qualifier": "=",
      "unit": "times next-twelve-month revenue",
-     "period": "snapshot of 2026-11-23",
-     "as_of": "2026-11-23",
+     "period": "snapshot of 2026-11-30",
+     "as_of": "2026-11-30",
      "source_url": "https://finance.yahoo.com/"
     },
     "p25": {
-     "value": 3.493288,
+     "value": 3.659093,
      "qualifier": "=",
      "unit": "times next-twelve-month revenue",
-     "period": "snapshot of 2026-11-23",
-     "as_of": "2026-11-23",
+     "period": "snapshot of 2026-11-30",
+     "as_of": "2026-11-30",
      "source_url": "https://finance.yahoo.com/"
     },
     "p75": {
-     "value": 6.373036,
+     "value": 7.367163,
      "qualifier": "=",
      "unit": "times next-twelve-month revenue",
-     "period": "snapshot of 2026-11-23",
-     "as_of": "2026-11-23",
+     "period": "snapshot of 2026-11-30",
+     "as_of": "2026-11-30",
      "source_url": "https://finance.yahoo.com/"
     }
    },
    "endpoint": {
     "n": 8,
     "median": {
-     "value": 4.824512,
+     "value": 5.179544,
      "qualifier": "=",
      "unit": "times next-twelve-month revenue",
-     "period": "snapshot of 2026-11-23",
-     "as_of": "2026-11-23",
+     "period": "snapshot of 2026-11-30",
+     "as_of": "2026-11-30",
      "source_url": "https://finance.yahoo.com/"
     },
     "p25": {
-     "value": 3.158588,
+     "value": 3.389408,
      "qualifier": "=",
      "unit": "times next-twelve-month revenue",
-     "period": "snapshot of 2026-11-23",
-     "as_of": "2026-11-23",
+     "period": "snapshot of 2026-11-30",
+     "as_of": "2026-11-30",
      "source_url": "https://finance.yahoo.com/"
     },
     "p75": {
-     "value": 7.056853,
+     "value": 7.912216,
      "qualifier": "=",
      "unit": "times next-twelve-month revenue",
-     "period": "snapshot of 2026-11-23",
-     "as_of": "2026-11-23",
+     "period": "snapshot of 2026-11-30",
+     "as_of": "2026-11-30",
      "source_url": "https://finance.yahoo.com/"
     }
    },
    "identity": {
     "n": 13,
     "median": {
-     "value": 2.946095,
+     "value": 3.261917,
      "qualifier": "=",
      "unit": "times next-twelve-month revenue",
-     "period": "snapshot of 2026-11-23",
-     "as_of": "2026-11-23",
+     "period": "snapshot of 2026-11-30",
+     "as_of": "2026-11-30",
      "source_url": "https://finance.yahoo.com/"
     },
     "p25": {
-     "value": 1.366883,
+     "value": 1.449635,
      "qualifier": "=",
      "unit": "times next-twelve-month revenue",
-     "period": "snapshot of 2026-11-23",
-     "as_of": "2026-11-23",
+     "period": "snapshot of 2026-11-30",
+     "as_of": "2026-11-30",
      "source_url": "https://finance.yahoo.com/"
     },
     "p75": {
-     "value": 4.684288,
+     "value": 5.684048,
      "qualifier": "=",
      "unit": "times next-twelve-month revenue",
-     "period": "snapshot of 2026-11-23",
-     "as_of": "2026-11-23",
+     "period": "snapshot of 2026-11-30",
+     "as_of": "2026-11-30",
      "source_url": "https://finance.yahoo.com/"
     }
    },
    "cloud_appsec": {
     "n": 1,
     "median": {
-     "value": 3.473418,
+     "value": 3.613442,
      "qualifier": "=",
      "unit": "times next-twelve-month revenue",
-     "period": "snapshot of 2026-11-23",
-     "as_of": "2026-11-23",
+     "period": "snapshot of 2026-11-30",
+     "as_of": "2026-11-30",
      "source_url": "https://finance.yahoo.com/"
     },
     "p25": {
      "value": null,
      "qualifier": null,
      "unit": "times next-twelve-month revenue",
-     "period": "snapshot of 2026-11-23",
-     "as_of": "2026-11-23",
+     "period": "snapshot of 2026-11-30",
+     "as_of": "2026-11-30",
      "source_url": "https://finance.yahoo.com/"
     },
     "p75": {
      "value": null,
      "qualifier": null,
      "unit": "times next-twelve-month revenue",
-     "period": "snapshot of 2026-11-23",
-     "as_of": "2026-11-23",
+     "period": "snapshot of 2026-11-30",
+     "as_of": "2026-11-30",
      "source_url": "https://finance.yahoo.com/"
     }
    },
    "data_privacy": {
     "n": 3,
     "median": {
-     "value": 6.442669,
+     "value": 6.4737,
      "qualifier": "=",
      "unit": "times next-twelve-month revenue",
-     "period": "snapshot of 2026-11-23",
-     "as_of": "2026-11-23",
+     "period": "snapshot of 2026-11-30",
+     "as_of": "2026-11-30",
      "source_url": "https://finance.yahoo.com/"
     },
     "p25": {
      "value": null,
      "qualifier": null,
      "unit": "times next-twelve-month revenue",
-     "period": "snapshot of 2026-11-23",
-     "as_of": "2026-11-23",
+     "period": "snapshot of 2026-11-30",
+     "as_of": "2026-11-30",
      "source_url": "https://finance.yahoo.com/"
     },
     "p75": {
      "value": null,
      "qualifier": null,
      "unit": "times next-twelve-month revenue",
-     "period": "snapshot of 2026-11-23",
-     "as_of": "2026-11-23",
+     "period": "snapshot of 2026-11-30",
+     "as_of": "2026-11-30",
      "source_url": "https://finance.yahoo.com/"
     }
    },
    "secops": {
-    "n": 6,
+    "n": 7,
     "median": {
-     "value": 3.178827,
+     "value": 2.275976,
      "qualifier": "=",
      "unit": "times next-twelve-month revenue",
-     "period": "snapshot of 2026-11-23",
-     "as_of": "2026-11-23",
+     "period": "snapshot of 2026-11-30",
+     "as_of": "2026-11-30",
      "source_url": "https://finance.yahoo.com/"
     },
     "p25": {
-     "value": 1.654984,
+     "value": 1.767789,
      "qualifier": "=",
      "unit": "times next-twelve-month revenue",
-     "period": "snapshot of 2026-11-23",
-     "as_of": "2026-11-23",
+     "period": "snapshot of 2026-11-30",
+     "as_of": "2026-11-30",
      "source_url": "https://finance.yahoo.com/"
     },
     "p75": {
-     "value": 4.470108,
+     "value": 4.767771,
      "qualifier": "=",
      "unit": "times next-twelve-month revenue",
-     "period": "snapshot of 2026-11-23",
-     "as_of": "2026-11-23",
+     "period": "snapshot of 2026-11-30",
+     "as_of": "2026-11-30",
      "source_url": "https://finance.yahoo.com/"
     }
    },
    "email_human": {
     "n": 1,
     "median": {
-     "value": 3.577626,
+     "value": 3.696445,
      "qualifier": "=",
      "unit": "times next-twelve-month revenue",
-     "period": "snapshot of 2026-11-23",
-     "as_of": "2026-11-23",
+     "period": "snapshot of 2026-11-30",
+     "as_of": "2026-11-30",
      "source_url": "https://finance.yahoo.com/"
     },
     "p25": {
      "value": null,
      "qualifier": null,
      "unit": "times next-twelve-month revenue",
-     "period": "snapshot of 2026-11-23",
-     "as_of": "2026-11-23",
+     "period": "snapshot of 2026-11-30",
+     "as_of": "2026-11-30",
      "source_url": "https://finance.yahoo.com/"
     },
     "p75": {
      "value": null,
      "qualifier": null,
      "unit": "times next-twelve-month revenue",
-     "period": "snapshot of 2026-11-23",
-     "as_of": "2026-11-23",
+     "period": "snapshot of 2026-11-30",
+     "as_of": "2026-11-30",
      "source_url": "https://finance.yahoo.com/"
     }
    },
@@ -1032,24 +1031,24 @@
      "value": null,
      "qualifier": null,
      "unit": "times next-twelve-month revenue",
-     "period": "snapshot of 2026-11-23",
-     "as_of": "2026-11-23",
+     "period": "snapshot of 2026-11-30",
+     "as_of": "2026-11-30",
      "source_url": "https://finance.yahoo.com/"
     },
     "p25": {
      "value": null,
      "qualifier": null,
      "unit": "times next-twelve-month revenue",
-     "period": "snapshot of 2026-11-23",
-     "as_of": "2026-11-23",
+     "period": "snapshot of 2026-11-30",
+     "as_of": "2026-11-30",
      "source_url": "https://finance.yahoo.com/"
     },
     "p75": {
      "value": null,
      "qualifier": null,
      "unit": "times next-twelve-month revenue",
-     "period": "snapshot of 2026-11-23",
-     "as_of": "2026-11-23",
+     "period": "snapshot of 2026-11-30",
+     "as_of": "2026-11-30",
      "source_url": "https://finance.yahoo.com/"
     }
    },
@@ -1059,51 +1058,51 @@
      "value": null,
      "qualifier": null,
      "unit": "times next-twelve-month revenue",
-     "period": "snapshot of 2026-11-23",
-     "as_of": "2026-11-23",
+     "period": "snapshot of 2026-11-30",
+     "as_of": "2026-11-30",
      "source_url": "https://finance.yahoo.com/"
     },
     "p25": {
      "value": null,
      "qualifier": null,
      "unit": "times next-twelve-month revenue",
-     "period": "snapshot of 2026-11-23",
-     "as_of": "2026-11-23",
+     "period": "snapshot of 2026-11-30",
+     "as_of": "2026-11-30",
      "source_url": "https://finance.yahoo.com/"
     },
     "p75": {
      "value": null,
      "qualifier": null,
      "unit": "times next-twelve-month revenue",
-     "period": "snapshot of 2026-11-23",
-     "as_of": "2026-11-23",
+     "period": "snapshot of 2026-11-30",
+     "as_of": "2026-11-30",
      "source_url": "https://finance.yahoo.com/"
     }
    },
    "services": {
     "n": 8,
     "median": {
-     "value": 0.929288,
+     "value": 1.079933,
      "qualifier": "=",
      "unit": "times next-twelve-month revenue",
-     "period": "snapshot of 2026-11-23",
-     "as_of": "2026-11-23",
+     "period": "snapshot of 2026-11-30",
+     "as_of": "2026-11-30",
      "source_url": "https://finance.yahoo.com/"
     },
     "p25": {
-     "value": 0.324439,
+     "value": 0.284966,
      "qualifier": "=",
      "unit": "times next-twelve-month revenue",
-     "period": "snapshot of 2026-11-23",
-     "as_of": "2026-11-23",
+     "period": "snapshot of 2026-11-30",
+     "as_of": "2026-11-30",
      "source_url": "https://finance.yahoo.com/"
     },
     "p75": {
-     "value": 2.008749,
+     "value": 2.183651,
      "qualifier": "=",
      "unit": "times next-twelve-month revenue",
-     "period": "snapshot of 2026-11-23",
-     "as_of": "2026-11-23",
+     "period": "snapshot of 2026-11-30",
+     "as_of": "2026-11-30",
      "source_url": "https://finance.yahoo.com/"
     }
    },
@@ -1113,136 +1112,136 @@
      "value": null,
      "qualifier": null,
      "unit": "times next-twelve-month revenue",
-     "period": "snapshot of 2026-11-23",
-     "as_of": "2026-11-23",
+     "period": "snapshot of 2026-11-30",
+     "as_of": "2026-11-30",
      "source_url": "https://finance.yahoo.com/"
     },
     "p25": {
      "value": null,
      "qualifier": null,
      "unit": "times next-twelve-month revenue",
-     "period": "snapshot of 2026-11-23",
-     "as_of": "2026-11-23",
+     "period": "snapshot of 2026-11-30",
+     "as_of": "2026-11-30",
      "source_url": "https://finance.yahoo.com/"
     },
     "p75": {
      "value": null,
      "qualifier": null,
      "unit": "times next-twelve-month revenue",
-     "period": "snapshot of 2026-11-23",
-     "as_of": "2026-11-23",
+     "period": "snapshot of 2026-11-30",
+     "as_of": "2026-11-30",
      "source_url": "https://finance.yahoo.com/"
     }
    },
    "infra_hw": {
     "n": 4,
     "median": {
-     "value": 2.326003,
+     "value": 2.353587,
      "qualifier": "=",
      "unit": "times next-twelve-month revenue",
-     "period": "snapshot of 2026-11-23",
-     "as_of": "2026-11-23",
+     "period": "snapshot of 2026-11-30",
+     "as_of": "2026-11-30",
      "source_url": "https://finance.yahoo.com/"
     },
     "p25": {
-     "value": 1.778492,
+     "value": 1.846098,
      "qualifier": "=",
      "unit": "times next-twelve-month revenue",
-     "period": "snapshot of 2026-11-23",
-     "as_of": "2026-11-23",
+     "period": "snapshot of 2026-11-30",
+     "as_of": "2026-11-30",
      "source_url": "https://finance.yahoo.com/"
     },
     "p75": {
-     "value": 2.917399,
+     "value": 3.266926,
      "qualifier": "=",
      "unit": "times next-twelve-month revenue",
-     "period": "snapshot of 2026-11-23",
-     "as_of": "2026-11-23",
+     "period": "snapshot of 2026-11-30",
+     "as_of": "2026-11-30",
      "source_url": "https://finance.yahoo.com/"
     }
    }
   },
   "pure_play_median": {
-   "value": 3.467254,
+   "value": 3.669969,
    "qualifier": "=",
    "unit": "times next-twelve-month revenue",
-   "period": "snapshot of 2026-11-23",
-   "as_of": "2026-11-23",
+   "period": "snapshot of 2026-11-30",
+   "as_of": "2026-11-30",
    "source_url": "https://finance.yahoo.com/",
-   "n": 50,
+   "n": 51,
    "p25": {
-    "value": 2.30561,
+    "value": 2.201185,
     "qualifier": "=",
     "unit": "times next-twelve-month revenue",
-    "period": "snapshot of 2026-11-23",
-    "as_of": "2026-11-23",
+    "period": "snapshot of 2026-11-30",
+    "as_of": "2026-11-30",
     "source_url": "https://finance.yahoo.com/"
    },
    "p75": {
-    "value": 5.302474,
+    "value": 5.864255,
     "qualifier": "=",
     "unit": "times next-twelve-month revenue",
-    "period": "snapshot of 2026-11-23",
-    "as_of": "2026-11-23",
+    "period": "snapshot of 2026-11-30",
+    "as_of": "2026-11-30",
     "source_url": "https://finance.yahoo.com/"
    }
   },
   "us_pure_play_median": {
-   "value": 4.342885,
+   "value": 4.554125,
    "qualifier": "=",
    "unit": "times next-twelve-month revenue",
-   "period": "snapshot of 2026-11-23",
-   "as_of": "2026-11-23",
+   "period": "snapshot of 2026-11-30",
+   "as_of": "2026-11-30",
    "source_url": "https://finance.yahoo.com/",
    "n": 27,
    "p25": {
-    "value": 1.937913,
+    "value": 2.129466,
     "qualifier": "=",
     "unit": "times next-twelve-month revenue",
-    "period": "snapshot of 2026-11-23",
-    "as_of": "2026-11-23",
+    "period": "snapshot of 2026-11-30",
+    "as_of": "2026-11-30",
     "source_url": "https://finance.yahoo.com/"
    },
    "p75": {
-    "value": 8.533926,
+    "value": 9.335773,
     "qualifier": "=",
     "unit": "times next-twelve-month revenue",
-    "period": "snapshot of 2026-11-23",
-    "as_of": "2026-11-23",
+    "period": "snapshot of 2026-11-30",
+    "as_of": "2026-11-30",
     "source_url": "https://finance.yahoo.com/"
    }
   },
   "us_population_median": {
-   "value": 7.295248,
+   "value": 8.449214,
    "qualifier": "=",
    "unit": "times next-twelve-month revenue",
-   "period": "snapshot of 2026-11-23",
-   "as_of": "2026-11-23",
+   "period": "snapshot of 2026-11-30",
+   "as_of": "2026-11-30",
    "source_url": "https://finance.yahoo.com/",
    "n": 19,
    "p25": {
-    "value": 3.558083,
+    "value": 4.051872,
     "qualifier": "=",
     "unit": "times next-twelve-month revenue",
-    "period": "snapshot of 2026-11-23",
-    "as_of": "2026-11-23",
+    "period": "snapshot of 2026-11-30",
+    "as_of": "2026-11-30",
     "source_url": "https://finance.yahoo.com/"
    },
    "p75": {
-    "value": 9.357343,
+    "value": 10.829415,
     "qualifier": "=",
     "unit": "times next-twelve-month revenue",
-    "period": "snapshot of 2026-11-23",
-    "as_of": "2026-11-23",
+    "period": "snapshot of 2026-11-30",
+    "as_of": "2026-11-30",
     "source_url": "https://finance.yahoo.com/"
    }
   },
   "cn_median": {
-   "value": 3.635474,
+   "value": 4.273786,
    "qualifier": "=",
    "unit": "times next-twelve-month revenue",
-   "period": "snapshot of 2026-11-23",
-   "as_of": "2026-11-23",
+   "period": "snapshot of 2026-11-30",
+   "as_of": "2026-11-30",
    "source_url": "https://emweb.securities.eastmoney.com/",
    "n": 6,
    "n_needed": 5,
@@ -1251,11 +1250,11 @@
    "note": "enterprise value from Yahoo, revenue consensus from East Money"
   },
   "cn_us_ratio": {
-   "value": 0.498335,
+   "value": 0.50582,
    "qualifier": "=",
    "unit": "ratio of the A-share median to the median of the Q1 and Q2 population",
-   "period": "snapshot of 2026-11-23",
-   "as_of": "2026-11-23",
+   "period": "snapshot of 2026-11-30",
+   "as_of": "2026-11-30",
    "source_url": "https://emweb.securities.eastmoney.com/"
   },
   "ev_source": "Yahoo enterpriseValue",
@@ -1263,181 +1262,181 @@
   "definition": "enterprise value over next-twelve-month revenue; a multiple is computed only where the quote currency and the revenue currency agree"
  },
  "rule_of_40": {
-  "as_of": "2026-11-23",
+  "as_of": "2026-11-30",
   "n_ring_a": 73,
-  "n_scored": 62,
+  "n_scored": 63,
   "n_pass": 21,
   "cut": 40.0,
   "median_score": {
-   "value": 31.088507,
+   "value": 31.079294,
    "qualifier": "=",
    "unit": "points (growth plus FCF margin, in percent)",
-   "period": "snapshot of 2026-11-23",
-   "as_of": "2026-11-23",
+   "period": "snapshot of 2026-11-30",
+   "as_of": "2026-11-30",
    "source_url": "https://finance.yahoo.com/"
   },
   "leaders": [
    {
-    "value": 141.497448,
+    "value": 141.87327,
     "qualifier": "=",
     "unit": "points (growth plus FCF margin, in percent)",
-    "period": "snapshot of 2026-11-23",
-    "as_of": "2026-11-23",
+    "period": "snapshot of 2026-11-30",
+    "as_of": "2026-11-30",
     "source_url": "https://finance.yahoo.com/",
     "ticker": "688168.SS",
     "name": "ABT Networks",
     "layer": "network_edge",
     "growth": {
-     "value": 1.431328,
+     "value": 1.435086,
      "qualifier": "=",
      "unit": "fraction",
-     "period": "snapshot of 2026-11-23",
-     "as_of": "2026-11-23",
+     "period": "snapshot of 2026-11-30",
+     "as_of": "2026-11-30",
      "source_url": "https://finance.yahoo.com/"
     },
     "fcf_margin": {
      "value": -0.016354,
      "qualifier": "=",
      "unit": "fraction",
-     "period": "snapshot of 2026-11-23",
-     "as_of": "2026-11-23",
+     "period": "snapshot of 2026-11-30",
+     "as_of": "2026-11-30",
      "source_url": "https://finance.yahoo.com/"
     }
    },
    {
-    "value": 113.808439,
+    "value": 121.831339,
     "qualifier": "=",
     "unit": "points (growth plus FCF margin, in percent)",
-    "period": "snapshot of 2026-11-23",
-    "as_of": "2026-11-23",
+    "period": "snapshot of 2026-11-30",
+    "as_of": "2026-11-30",
+    "source_url": "https://finance.yahoo.com/",
+    "ticker": "IDAI",
+    "name": "T Stamp (Trust Stamp)",
+    "layer": "identity",
+    "growth": {
+     "value": 2.754449,
+     "qualifier": "=",
+     "unit": "fraction",
+     "period": "snapshot of 2026-11-30",
+     "as_of": "2026-11-30",
+     "source_url": "https://finance.yahoo.com/"
+    },
+    "fcf_margin": {
+     "value": -1.536136,
+     "qualifier": "=",
+     "unit": "fraction",
+     "period": "snapshot of 2026-11-30",
+     "as_of": "2026-11-30",
+     "source_url": "https://finance.yahoo.com/"
+    }
+   },
+   {
+    "value": 114.302564,
+    "qualifier": "=",
+    "unit": "points (growth plus FCF margin, in percent)",
+    "period": "snapshot of 2026-11-30",
+    "as_of": "2026-11-30",
     "source_url": "https://finance.yahoo.com/",
     "ticker": "603232.SS",
     "name": "Koal Software",
     "layer": "identity",
     "growth": {
-     "value": 0.467279,
+     "value": 0.47222,
      "qualifier": "=",
      "unit": "fraction",
-     "period": "snapshot of 2026-11-23",
-     "as_of": "2026-11-23",
+     "period": "snapshot of 2026-11-30",
+     "as_of": "2026-11-30",
      "source_url": "https://finance.yahoo.com/"
     },
     "fcf_margin": {
      "value": 0.670805,
      "qualifier": "=",
      "unit": "fraction",
-     "period": "snapshot of 2026-11-23",
-     "as_of": "2026-11-23",
-     "source_url": "https://finance.yahoo.com/"
-    }
-   },
-   {
-    "value": 110.90208,
-    "qualifier": "=",
-    "unit": "points (growth plus FCF margin, in percent)",
-    "period": "snapshot of 2026-11-23",
-    "as_of": "2026-11-23",
-    "source_url": "https://finance.yahoo.com/",
-    "ticker": "IDAI",
-    "name": "T Stamp (Trust Stamp)",
-    "layer": "identity",
-    "growth": {
-     "value": 2.700197,
-     "qualifier": "=",
-     "unit": "fraction",
-     "period": "snapshot of 2026-11-23",
-     "as_of": "2026-11-23",
-     "source_url": "https://finance.yahoo.com/"
-    },
-    "fcf_margin": {
-     "value": -1.591176,
-     "qualifier": "=",
-     "unit": "fraction",
-     "period": "snapshot of 2026-11-23",
-     "as_of": "2026-11-23",
+     "period": "snapshot of 2026-11-30",
+     "as_of": "2026-11-30",
      "source_url": "https://finance.yahoo.com/"
     }
    }
   ],
   "laggards": [
    {
-    "value": -69.037908,
+    "value": -68.085948,
     "qualifier": "=",
     "unit": "points (growth plus FCF margin, in percent)",
-    "period": "snapshot of 2026-11-23",
-    "as_of": "2026-11-23",
+    "period": "snapshot of 2026-11-30",
+    "as_of": "2026-11-30",
     "source_url": "https://finance.yahoo.com/",
     "ticker": "LAES",
     "name": "SEALSQ",
     "layer": "infra_hw",
     "growth": {
-     "value": 0.628687,
+     "value": 0.638206,
      "qualifier": "=",
      "unit": "fraction",
-     "period": "snapshot of 2026-11-23",
-     "as_of": "2026-11-23",
+     "period": "snapshot of 2026-11-30",
+     "as_of": "2026-11-30",
      "source_url": "https://finance.yahoo.com/"
     },
     "fcf_margin": {
      "value": -1.319066,
      "qualifier": "=",
      "unit": "fraction",
-     "period": "snapshot of 2026-11-23",
-     "as_of": "2026-11-23",
+     "period": "snapshot of 2026-11-30",
+     "as_of": "2026-11-30",
      "source_url": "https://finance.yahoo.com/"
     }
    },
    {
-    "value": -31.615353,
+    "value": -34.894443,
     "qualifier": "=",
     "unit": "points (growth plus FCF margin, in percent)",
-    "period": "snapshot of 2026-11-23",
-    "as_of": "2026-11-23",
+    "period": "snapshot of 2026-11-30",
+    "as_of": "2026-11-30",
     "source_url": "https://finance.yahoo.com/",
     "ticker": "002439.SZ",
     "name": "Venustech",
     "layer": "network_edge",
     "growth": {
-     "value": 0.243395,
+     "value": 0.210604,
      "qualifier": "=",
      "unit": "fraction",
-     "period": "snapshot of 2026-11-23",
-     "as_of": "2026-11-23",
+     "period": "snapshot of 2026-11-30",
+     "as_of": "2026-11-30",
      "source_url": "https://finance.yahoo.com/"
     },
     "fcf_margin": {
      "value": -0.559549,
      "qualifier": "=",
      "unit": "fraction",
-     "period": "snapshot of 2026-11-23",
-     "as_of": "2026-11-23",
+     "period": "snapshot of 2026-11-30",
+     "as_of": "2026-11-30",
      "source_url": "https://finance.yahoo.com/"
     }
    },
    {
-    "value": -12.865916,
+    "value": -12.75352,
     "qualifier": "=",
     "unit": "points (growth plus FCF margin, in percent)",
-    "period": "snapshot of 2026-11-23",
-    "as_of": "2026-11-23",
+    "period": "snapshot of 2026-11-30",
+    "as_of": "2026-11-30",
     "source_url": "https://finance.yahoo.com/",
     "ticker": "KUD.SW",
     "name": "Kudelski",
     "layer": "services",
     "growth": {
-     "value": -0.122148,
+     "value": -0.121024,
      "qualifier": "=",
      "unit": "fraction",
-     "period": "snapshot of 2026-11-23",
-     "as_of": "2026-11-23",
+     "period": "snapshot of 2026-11-30",
+     "as_of": "2026-11-30",
      "source_url": "https://finance.yahoo.com/"
     },
     "fcf_margin": {
      "value": -0.006511,
      "qualifier": "=",
      "unit": "fraction",
-     "period": "snapshot of 2026-11-23",
-     "as_of": "2026-11-23",
+     "period": "snapshot of 2026-11-30",
+     "as_of": "2026-11-30",
      "source_url": "https://finance.yahoo.com/"
     }
    }
@@ -1445,36 +1444,36 @@
   "definition": "Rule of 40 = 100 x (growth + FCF margin)"
  },
  "targets": {
-  "as_of": "2026-11-23",
+  "as_of": "2026-11-30",
   "n_ring_a_outside_china": 58,
   "n_with_target": 57,
   "n_without": 1,
-  "n_above_price": 50,
-  "n_below_price": 7,
+  "n_above_price": 41,
+  "n_below_price": 16,
   "n_thin": 22,
   "thin_below": 3,
   "median_upside": {
-   "value": 0.236785,
+   "value": 0.128019,
    "qualifier": "=",
    "unit": "fraction (0.10 is 10% above the price)",
-   "period": "snapshot of 2026-11-23",
-   "as_of": "2026-11-23",
+   "period": "snapshot of 2026-11-30",
+   "as_of": "2026-11-30",
    "source_url": "https://finance.yahoo.com/"
   },
   "p25_upside": {
-   "value": 0.060075,
+   "value": -0.00595,
    "qualifier": "=",
    "unit": "fraction (0.10 is 10% above the price)",
-   "period": "snapshot of 2026-11-23",
-   "as_of": "2026-11-23",
+   "period": "snapshot of 2026-11-30",
+   "as_of": "2026-11-30",
    "source_url": "https://finance.yahoo.com/"
   },
   "p75_upside": {
-   "value": 0.639897,
+   "value": 0.485049,
    "qualifier": "=",
    "unit": "fraction (0.10 is 10% above the price)",
-   "period": "snapshot of 2026-11-23",
-   "as_of": "2026-11-23",
+   "period": "snapshot of 2026-11-30",
+   "as_of": "2026-11-30",
    "source_url": "https://finance.yahoo.com/"
   },
   "by_layer": {
@@ -1482,11 +1481,11 @@
     "n": 14,
     "n_thin": 4,
     "median_upside": {
-     "value": 0.203035,
+     "value": 0.066861,
      "qualifier": "=",
      "unit": "fraction (0.10 is 10% above the price)",
-     "period": "snapshot of 2026-11-23",
-     "as_of": "2026-11-23",
+     "period": "snapshot of 2026-11-30",
+     "as_of": "2026-11-30",
      "source_url": "https://finance.yahoo.com/"
     }
    },
@@ -1494,11 +1493,11 @@
     "n": 7,
     "n_thin": 0,
     "median_upside": {
-     "value": 0.162791,
+     "value": 0.055797,
      "qualifier": "=",
      "unit": "fraction (0.10 is 10% above the price)",
-     "period": "snapshot of 2026-11-23",
-     "as_of": "2026-11-23",
+     "period": "snapshot of 2026-11-30",
+     "as_of": "2026-11-30",
      "source_url": "https://finance.yahoo.com/"
     }
    },
@@ -1506,11 +1505,11 @@
     "n": 12,
     "n_thin": 5,
     "median_upside": {
-     "value": 0.318923,
+     "value": 0.162771,
      "qualifier": "=",
      "unit": "fraction (0.10 is 10% above the price)",
-     "period": "snapshot of 2026-11-23",
-     "as_of": "2026-11-23",
+     "period": "snapshot of 2026-11-30",
+     "as_of": "2026-11-30",
      "source_url": "https://finance.yahoo.com/"
     }
    },
@@ -1518,11 +1517,11 @@
     "n": 1,
     "n_thin": 0,
     "median_upside": {
-     "value": 0.425252,
+     "value": 0.38228,
      "qualifier": "=",
      "unit": "fraction (0.10 is 10% above the price)",
-     "period": "snapshot of 2026-11-23",
-     "as_of": "2026-11-23",
+     "period": "snapshot of 2026-11-30",
+     "as_of": "2026-11-30",
      "source_url": "https://finance.yahoo.com/"
     }
    },
@@ -1530,11 +1529,11 @@
     "n": 3,
     "n_thin": 0,
     "median_upside": {
-     "value": 0.086672,
+     "value": 0.070333,
      "qualifier": "=",
      "unit": "fraction (0.10 is 10% above the price)",
-     "period": "snapshot of 2026-11-23",
-     "as_of": "2026-11-23",
+     "period": "snapshot of 2026-11-30",
+     "as_of": "2026-11-30",
      "source_url": "https://finance.yahoo.com/"
     }
    },
@@ -1542,11 +1541,11 @@
     "n": 5,
     "n_thin": 1,
     "median_upside": {
-     "value": 0.014866,
+     "value": -0.056911,
      "qualifier": "=",
      "unit": "fraction (0.10 is 10% above the price)",
-     "period": "snapshot of 2026-11-23",
-     "as_of": "2026-11-23",
+     "period": "snapshot of 2026-11-30",
+     "as_of": "2026-11-30",
      "source_url": "https://finance.yahoo.com/"
     }
    },
@@ -1554,11 +1553,11 @@
     "n": 1,
     "n_thin": 1,
     "median_upside": {
-     "value": 0.338028,
+     "value": 0.312608,
      "qualifier": "=",
      "unit": "fraction (0.10 is 10% above the price)",
-     "period": "snapshot of 2026-11-23",
-     "as_of": "2026-11-23",
+     "period": "snapshot of 2026-11-30",
+     "as_of": "2026-11-30",
      "source_url": "https://finance.yahoo.com/"
     }
    },
@@ -1569,8 +1568,8 @@
      "value": null,
      "qualifier": null,
      "unit": "fraction (0.10 is 10% above the price)",
-     "period": "snapshot of 2026-11-23",
-     "as_of": "2026-11-23",
+     "period": "snapshot of 2026-11-30",
+     "as_of": "2026-11-30",
      "source_url": "https://finance.yahoo.com/"
     }
    },
@@ -1581,8 +1580,8 @@
      "value": null,
      "qualifier": null,
      "unit": "fraction (0.10 is 10% above the price)",
-     "period": "snapshot of 2026-11-23",
-     "as_of": "2026-11-23",
+     "period": "snapshot of 2026-11-30",
+     "as_of": "2026-11-30",
      "source_url": "https://finance.yahoo.com/"
     }
    },
@@ -1590,11 +1589,11 @@
     "n": 9,
     "n_thin": 7,
     "median_upside": {
-     "value": 0.322931,
+     "value": 0.262953,
      "qualifier": "=",
      "unit": "fraction (0.10 is 10% above the price)",
-     "period": "snapshot of 2026-11-23",
-     "as_of": "2026-11-23",
+     "period": "snapshot of 2026-11-30",
+     "as_of": "2026-11-30",
      "source_url": "https://finance.yahoo.com/"
     }
    },
@@ -1605,8 +1604,8 @@
      "value": null,
      "qualifier": null,
      "unit": "fraction (0.10 is 10% above the price)",
-     "period": "snapshot of 2026-11-23",
-     "as_of": "2026-11-23",
+     "period": "snapshot of 2026-11-30",
+     "as_of": "2026-11-30",
      "source_url": "https://finance.yahoo.com/"
     }
    },
@@ -1614,11 +1613,11 @@
     "n": 5,
     "n_thin": 4,
     "median_upside": {
-     "value": 1.395912,
+     "value": 1.398019,
      "qualifier": "=",
      "unit": "fraction (0.10 is 10% above the price)",
-     "period": "snapshot of 2026-11-23",
-     "as_of": "2026-11-23",
+     "period": "snapshot of 2026-11-30",
+     "as_of": "2026-11-30",
      "source_url": "https://finance.yahoo.com/"
     }
    }
@@ -1628,11 +1627,11 @@
     "n": 39,
     "n_thin": 10,
     "median_upside": {
-     "value": 0.227085,
+     "value": 0.072794,
      "qualifier": "=",
      "unit": "fraction (0.10 is 10% above the price)",
-     "period": "snapshot of 2026-11-23",
-     "as_of": "2026-11-23",
+     "period": "snapshot of 2026-11-30",
+     "as_of": "2026-11-30",
      "source_url": "https://finance.yahoo.com/"
     }
    },
@@ -1640,21 +1639,21 @@
     "n": 18,
     "n_thin": 12,
     "median_upside": {
-     "value": 0.291006,
+     "value": 0.192755,
      "qualifier": "=",
      "unit": "fraction (0.10 is 10% above the price)",
-     "period": "snapshot of 2026-11-23",
-     "as_of": "2026-11-23",
+     "period": "snapshot of 2026-11-30",
+     "as_of": "2026-11-30",
      "source_url": "https://finance.yahoo.com/"
     }
    }
   },
   "most_upside": {
-   "value": 1.753198,
+   "value": 1.828285,
    "qualifier": "=",
    "unit": "fraction (0.10 is 10% above the price)",
-   "period": "snapshot of 2026-11-23",
-   "as_of": "2026-11-23",
+   "period": "snapshot of 2026-11-30",
+   "as_of": "2026-11-30",
    "source_url": "https://finance.yahoo.com/",
    "ticker": "IDN",
    "name": "Intellicheck",
@@ -1662,11 +1661,11 @@
    "currency": "USD"
   },
   "least_upside": {
-   "value": -0.247881,
+   "value": -0.254593,
    "qualifier": "=",
    "unit": "fraction (0.10 is 10% above the price)",
-   "period": "snapshot of 2026-11-23",
-   "as_of": "2026-11-23",
+   "period": "snapshot of 2026-11-30",
+   "as_of": "2026-11-30",
    "source_url": "https://finance.yahoo.com/",
    "ticker": "YUBICO.ST",
    "name": "Yubico",
@@ -1679,8 +1678,8 @@
     "value": 34.856574,
     "qualifier": "=",
     "unit": "fraction (0.10 is 10% above the price)",
-    "period": "snapshot of 2026-11-23",
-    "as_of": "2026-11-23",
+    "period": "snapshot of 2026-11-30",
+    "as_of": "2026-11-30",
     "source_url": "https://finance.yahoo.com/",
     "ticker": "INTZ",
     "name": "Intrusion",
@@ -1689,28 +1688,28 @@
     "thin": true
    },
    {
-    "value": 9.10101,
+    "value": 34.0,
     "qualifier": "=",
     "unit": "fraction (0.10 is 10% above the price)",
-    "period": "snapshot of 2026-11-23",
-    "as_of": "2026-11-23",
+    "period": "snapshot of 2026-11-30",
+    "as_of": "2026-11-30",
     "source_url": "https://finance.yahoo.com/",
-    "ticker": "BKYI",
-    "name": "BIO-key International",
+    "ticker": "CYCU",
+    "name": "Cycurion",
     "n_opinions": 1,
     "currency": "USD",
     "thin": true
    },
    {
-    "value": 4.62201,
+    "value": 9.126582,
     "qualifier": "=",
     "unit": "fraction (0.10 is 10% above the price)",
-    "period": "snapshot of 2026-11-23",
-    "as_of": "2026-11-23",
+    "period": "snapshot of 2026-11-30",
+    "as_of": "2026-11-30",
     "source_url": "https://finance.yahoo.com/",
-    "ticker": "LAES",
-    "name": "SEALSQ",
-    "n_opinions": 2,
+    "ticker": "BKYI",
+    "name": "BIO-key International",
+    "n_opinions": 1,
     "currency": "USD",
     "thin": true
    }
@@ -1718,35 +1717,35 @@
   "covered": {
    "n": 35,
    "median_upside": {
-    "value": 0.119808,
+    "value": 0.038735,
     "qualifier": "=",
     "unit": "fraction (0.10 is 10% above the price)",
-    "period": "snapshot of 2026-11-23",
-    "as_of": "2026-11-23",
+    "period": "snapshot of 2026-11-30",
+    "as_of": "2026-11-30",
     "source_url": "https://finance.yahoo.com/"
    },
    "p25_upside": {
-    "value": 0.025853,
+    "value": -0.032477,
     "qualifier": "=",
     "unit": "fraction (0.10 is 10% above the price)",
-    "period": "snapshot of 2026-11-23",
-    "as_of": "2026-11-23",
+    "period": "snapshot of 2026-11-30",
+    "as_of": "2026-11-30",
     "source_url": "https://finance.yahoo.com/"
    },
    "p75_upside": {
-    "value": 0.309221,
+    "value": 0.260124,
     "qualifier": "=",
     "unit": "fraction (0.10 is 10% above the price)",
-    "period": "snapshot of 2026-11-23",
-    "as_of": "2026-11-23",
+    "period": "snapshot of 2026-11-30",
+    "as_of": "2026-11-30",
     "source_url": "https://finance.yahoo.com/"
    },
    "most_upside": {
-    "value": 1.753198,
+    "value": 1.828285,
     "qualifier": "=",
     "unit": "fraction (0.10 is 10% above the price)",
-    "period": "snapshot of 2026-11-23",
-    "as_of": "2026-11-23",
+    "period": "snapshot of 2026-11-30",
+    "as_of": "2026-11-30",
     "source_url": "https://finance.yahoo.com/",
     "ticker": "IDN",
     "name": "Intellicheck",
@@ -1754,11 +1753,11 @@
     "currency": "USD"
    },
    "least_upside": {
-    "value": -0.247881,
+    "value": -0.254593,
     "qualifier": "=",
     "unit": "fraction (0.10 is 10% above the price)",
-    "period": "snapshot of 2026-11-23",
-    "as_of": "2026-11-23",
+    "period": "snapshot of 2026-11-30",
+    "as_of": "2026-11-30",
     "source_url": "https://finance.yahoo.com/",
     "ticker": "YUBICO.ST",
     "name": "Yubico",
@@ -1770,35 +1769,35 @@
    "n_registered": 34,
    "n": 34,
    "median_upside": {
-    "value": 0.14013,
+    "value": 0.042126,
     "qualifier": "=",
     "unit": "fraction (0.10 is 10% above the price)",
-    "period": "snapshot of 2026-11-23",
-    "as_of": "2026-11-23",
+    "period": "snapshot of 2026-11-30",
+    "as_of": "2026-11-30",
     "source_url": "https://finance.yahoo.com/"
    },
    "p25_upside": {
-    "value": 0.032407,
+    "value": -0.032699,
     "qualifier": "=",
     "unit": "fraction (0.10 is 10% above the price)",
-    "period": "snapshot of 2026-11-23",
-    "as_of": "2026-11-23",
+    "period": "snapshot of 2026-11-30",
+    "as_of": "2026-11-30",
     "source_url": "https://finance.yahoo.com/"
    },
    "p75_upside": {
-    "value": 0.316076,
+    "value": 0.261538,
     "qualifier": "=",
     "unit": "fraction (0.10 is 10% above the price)",
-    "period": "snapshot of 2026-11-23",
-    "as_of": "2026-11-23",
+    "period": "snapshot of 2026-11-30",
+    "as_of": "2026-11-30",
     "source_url": "https://finance.yahoo.com/"
    },
    "most_upside": {
-    "value": 1.753198,
+    "value": 1.828285,
     "qualifier": "=",
     "unit": "fraction (0.10 is 10% above the price)",
-    "period": "snapshot of 2026-11-23",
-    "as_of": "2026-11-23",
+    "period": "snapshot of 2026-11-30",
+    "as_of": "2026-11-30",
     "source_url": "https://finance.yahoo.com/",
     "ticker": "IDN",
     "name": "Intellicheck",
@@ -1806,11 +1805,11 @@
     "currency": "USD"
    },
    "least_upside": {
-    "value": -0.247881,
+    "value": -0.254593,
     "qualifier": "=",
     "unit": "fraction (0.10 is 10% above the price)",
-    "period": "snapshot of 2026-11-23",
-    "as_of": "2026-11-23",
+    "period": "snapshot of 2026-11-30",
+    "as_of": "2026-11-30",
     "source_url": "https://finance.yahoo.com/",
     "ticker": "YUBICO.ST",
     "name": "Yubico",
@@ -1819,11 +1818,11 @@
    }
   },
   "median_dispersion": {
-   "value": 0.544138,
+   "value": 0.531183,
    "qualifier": "=",
    "unit": "fraction of the target mean (high minus low over mean)",
-   "period": "snapshot of 2026-11-23",
-   "as_of": "2026-11-23",
+   "period": "snapshot of 2026-11-30",
+   "as_of": "2026-11-30",
    "source_url": "https://finance.yahoo.com/",
    "n": 35
   },
@@ -1834,60 +1833,60 @@
   "a_shares": "left out by design: East Money's report-list target is empty for cybersecurity and Yahoo's rests on very few analysts (see cn.n_opinions_min and cn.n_opinions_max), so the two sources are not comparable"
  },
  "recommendations": {
-  "as_of": "2026-11-23",
+  "as_of": "2026-11-30",
   "yahoo": {
    "window": "current distribution",
    "scope": "ring A outside China",
    "n_listings": 58,
    "n_listings_printing": 57,
    "n_listings_with_ratings": 54,
-   "n_ratings": 769,
+   "n_ratings": 763,
    "counts": {
-    "strong_buy": 110,
-    "buy": 360,
-    "hold": 272,
+    "strong_buy": 105,
+    "buy": 349,
+    "hold": 283,
     "sell": 15,
-    "strong_sell": 12
+    "strong_sell": 11
    },
    "shares": {
     "strong_buy": {
-     "value": 0.143043,
+     "value": 0.137615,
      "qualifier": "=",
      "unit": "share of ratings",
-     "period": "snapshot of 2026-11-23",
-     "as_of": "2026-11-23",
+     "period": "snapshot of 2026-11-30",
+     "as_of": "2026-11-30",
      "source_url": "https://finance.yahoo.com/"
     },
     "buy": {
-     "value": 0.46814,
+     "value": 0.457405,
      "qualifier": "=",
      "unit": "share of ratings",
-     "period": "snapshot of 2026-11-23",
-     "as_of": "2026-11-23",
+     "period": "snapshot of 2026-11-30",
+     "as_of": "2026-11-30",
      "source_url": "https://finance.yahoo.com/"
     },
     "hold": {
-     "value": 0.353706,
+     "value": 0.370904,
      "qualifier": "=",
      "unit": "share of ratings",
-     "period": "snapshot of 2026-11-23",
-     "as_of": "2026-11-23",
+     "period": "snapshot of 2026-11-30",
+     "as_of": "2026-11-30",
      "source_url": "https://finance.yahoo.com/"
     },
     "sell": {
-     "value": 0.019506,
+     "value": 0.019659,
      "qualifier": "=",
      "unit": "share of ratings",
-     "period": "snapshot of 2026-11-23",
-     "as_of": "2026-11-23",
+     "period": "snapshot of 2026-11-30",
+     "as_of": "2026-11-30",
      "source_url": "https://finance.yahoo.com/"
     },
     "strong_sell": {
-     "value": 0.015605,
+     "value": 0.014417,
      "qualifier": "=",
      "unit": "share of ratings",
-     "period": "snapshot of 2026-11-23",
-     "as_of": "2026-11-23",
+     "period": "snapshot of 2026-11-30",
+     "as_of": "2026-11-30",
      "source_url": "https://finance.yahoo.com/"
     }
    },
@@ -1898,21 +1897,21 @@
    "window": "6 months",
    "scope": "A-share ring A",
    "n_listings": 15,
-   "n_covered": 10,
-   "n_wholly_null": 5,
-   "n_org_company_pairs": 35,
+   "n_covered": 11,
+   "n_wholly_null": 4,
+   "n_org_company_pairs": 36,
    "n_org_company_pairs_note": "an institution that rates several companies is counted once for each",
-   "n_ratings": 35,
+   "n_ratings": 36,
    "counts": {
     "buy": 21,
-    "add": 14,
+    "add": 15,
     "neutral": null,
     "reduce": null,
     "sell": null
    },
    "n_listings_printing": {
     "buy": 9,
-    "add": 8,
+    "add": 9,
     "neutral": 0,
     "reduce": 0,
     "sell": 0
@@ -1920,7 +1919,7 @@
    "null_means": "East Money printed none: a null count is read as zero only where the page says so",
    "vocabulary": "buy, add, neutral, reduce, sell",
    "source_url": "https://emweb.securities.eastmoney.com/",
-   "as_of": "2026-11-23"
+   "as_of": "2026-11-30"
   },
   "note": "the two vocabularies are shown side by side and never merged or added"
  },
@@ -1930,26 +1929,29 @@
   "n_with_percentile": 31,
   "n_with_revenue_yoy": 31,
   "n_flag_assessable": 31,
-  "n_flagged": 1,
-  "n_top_quartile": 2,
+  "n_flagged": 4,
+  "n_top_quartile": 7,
   "n_revenue_falling": 18,
   "flagged": [
-   "300229.SZ"
+   "688168.SS",
+   "300229.SZ",
+   "688027.SS",
+   "688244.SS"
   ],
   "median_ps_ttm": {
-   "value": 5.555417,
+   "value": 7.240269,
    "qualifier": "=",
    "unit": "times trailing-12-month revenue",
    "period": "latest day",
-   "as_of": "2026-11-26",
+   "as_of": "2026-12-03",
    "source_url": "https://data.eastmoney.com/gzfx/"
   },
   "median_ps_percentile": {
-   "value": 0.140909,
+   "value": 0.453317,
    "qualifier": "=",
    "unit": "share of days since 2018 at or below the latest",
    "period": "since 2018-01-01",
-   "as_of": "2026-11-26",
+   "as_of": "2026-12-03",
    "source_url": "https://data.eastmoney.com/gzfx/"
   },
   "median_revenue_yoy": {
@@ -1957,30 +1959,30 @@
    "qualifier": "=",
    "unit": "fraction, cumulative year on year",
    "period": "latest report of each listing",
-   "as_of": "2026-11-26",
+   "as_of": "2026-12-03",
    "source_url": "https://data.eastmoney.com/bbsj/"
   },
-  "as_of": "2026-11-26",
+  "as_of": "2026-12-03",
   "n_ring_a": 15,
   "n_ring_b": 16,
   "n_panel_rows": 31,
   "ps_percentile": {
    "002212.SZ": {
-    "value": 0.177397,
+    "value": 0.555915,
     "qualifier": "=",
     "unit": "share of days since 2018 at or below the latest",
     "period": "since 2018-01-02",
-    "as_of": "2026-11-26",
+    "as_of": "2026-12-03",
     "source_url": "https://data.eastmoney.com/gzfx/",
     "name": "Topsec Technologies",
     "ring": "A",
-    "n_days": 2159,
+    "n_days": 2164,
     "ps_ttm": {
-     "value": 2.608721,
+     "value": 3.496005,
      "qualifier": "=",
      "unit": "times trailing-12-month revenue",
      "period": "latest day",
-     "as_of": "2026-11-26",
+     "as_of": "2026-12-03",
      "source_url": "https://data.eastmoney.com/gzfx/"
     },
     "revenue_yoy": {
@@ -1988,27 +1990,27 @@
      "qualifier": "=",
      "unit": "fraction, cumulative year on year",
      "period": "2026Q1-Q3",
-     "as_of": "2026-11-26",
+     "as_of": "2026-12-03",
      "source_url": "https://data.eastmoney.com/bbsj/"
     },
     "flagged": false
    },
    "002268.SZ": {
-    "value": 0.03057,
+    "value": 0.213031,
     "qualifier": "=",
     "unit": "share of days since 2018 at or below the latest",
     "period": "since 2018-01-02",
-    "as_of": "2026-11-26",
+    "as_of": "2026-12-03",
     "source_url": "https://data.eastmoney.com/gzfx/",
     "name": "CETC Cyberspace Security (ex-Westone)",
     "ring": "A",
-    "n_days": 2159,
+    "n_days": 2164,
     "ps_ttm": {
-     "value": 4.407636,
+     "value": 6.027168,
      "qualifier": "=",
      "unit": "times trailing-12-month revenue",
      "period": "latest day",
-     "as_of": "2026-11-26",
+     "as_of": "2026-12-03",
      "source_url": "https://data.eastmoney.com/gzfx/"
     },
     "revenue_yoy": {
@@ -2016,27 +2018,27 @@
      "qualifier": "=",
      "unit": "fraction, cumulative year on year",
      "period": "2026Q1-Q3",
-     "as_of": "2026-11-26",
+     "as_of": "2026-12-03",
      "source_url": "https://data.eastmoney.com/bbsj/"
     },
     "flagged": false
    },
    "002439.SZ": {
-    "value": 0.275591,
+    "value": 0.629852,
     "qualifier": "=",
     "unit": "share of days since 2018 at or below the latest",
     "period": "since 2018-01-02",
-    "as_of": "2026-11-26",
+    "as_of": "2026-12-03",
     "source_url": "https://data.eastmoney.com/gzfx/",
     "name": "Venustech",
     "ring": "A",
-    "n_days": 2159,
+    "n_days": 2164,
     "ps_ttm": {
-     "value": 5.667213,
+     "value": 7.508337,
      "qualifier": "=",
      "unit": "times trailing-12-month revenue",
      "period": "latest day",
-     "as_of": "2026-11-26",
+     "as_of": "2026-12-03",
      "source_url": "https://data.eastmoney.com/gzfx/"
     },
     "revenue_yoy": {
@@ -2044,27 +2046,27 @@
      "qualifier": "=",
      "unit": "fraction, cumulative year on year",
      "period": "2026Q1-Q3",
-     "as_of": "2026-11-26",
+     "as_of": "2026-12-03",
      "source_url": "https://data.eastmoney.com/bbsj/"
     },
     "flagged": false
    },
    "002912.SZ": {
-    "value": 0.0088,
+    "value": 0.068854,
     "qualifier": "=",
     "unit": "share of days since 2018 at or below the latest",
     "period": "since 2018-01-02",
-    "as_of": "2026-11-26",
+    "as_of": "2026-12-03",
     "source_url": "https://data.eastmoney.com/gzfx/",
     "name": "Sinovatio",
     "ring": "A",
-    "n_days": 2159,
+    "n_days": 2164,
     "ps_ttm": {
-     "value": 4.089856,
+     "value": 5.319973,
      "qualifier": "=",
      "unit": "times trailing-12-month revenue",
      "period": "latest day",
-     "as_of": "2026-11-26",
+     "as_of": "2026-12-03",
      "source_url": "https://data.eastmoney.com/gzfx/"
     },
     "revenue_yoy": {
@@ -2072,27 +2074,27 @@
      "qualifier": "=",
      "unit": "fraction, cumulative year on year",
      "period": "2026Q1-Q3",
-     "as_of": "2026-11-26",
+     "as_of": "2026-12-03",
      "source_url": "https://data.eastmoney.com/bbsj/"
     },
     "flagged": false
    },
    "300188.SZ": {
-    "value": 0.201945,
+    "value": 0.439002,
     "qualifier": "=",
     "unit": "share of days since 2018 at or below the latest",
     "period": "since 2018-01-02",
-    "as_of": "2026-11-26",
+    "as_of": "2026-12-03",
     "source_url": "https://data.eastmoney.com/gzfx/",
     "name": "SDIC Intelligence (ex-Meiya Pico)",
     "ring": "A",
-    "n_days": 2159,
+    "n_days": 2164,
     "ps_ttm": {
-     "value": 5.394918,
+     "value": 6.661815,
      "qualifier": "=",
      "unit": "times trailing-12-month revenue",
      "period": "latest day",
-     "as_of": "2026-11-26",
+     "as_of": "2026-12-03",
      "source_url": "https://data.eastmoney.com/gzfx/"
     },
     "revenue_yoy": {
@@ -2100,27 +2102,27 @@
      "qualifier": "=",
      "unit": "fraction, cumulative year on year",
      "period": "2026Q1-Q3",
-     "as_of": "2026-11-26",
+     "as_of": "2026-12-03",
      "source_url": "https://data.eastmoney.com/bbsj/"
     },
     "flagged": false
    },
    "300369.SZ": {
-    "value": 0.196387,
+    "value": 0.529113,
     "qualifier": "=",
     "unit": "share of days since 2018 at or below the latest",
     "period": "since 2018-01-02",
-    "as_of": "2026-11-26",
+    "as_of": "2026-12-03",
     "source_url": "https://data.eastmoney.com/gzfx/",
     "name": "NSFOCUS Technologies",
     "ring": "A",
-    "n_days": 2159,
+    "n_days": 2164,
     "ps_ttm": {
-     "value": 2.757631,
+     "value": 4.651697,
      "qualifier": "=",
      "unit": "times trailing-12-month revenue",
      "period": "latest day",
-     "as_of": "2026-11-26",
+     "as_of": "2026-12-03",
      "source_url": "https://data.eastmoney.com/gzfx/"
     },
     "revenue_yoy": {
@@ -2128,27 +2130,27 @@
      "qualifier": "=",
      "unit": "fraction, cumulative year on year",
      "period": "2026Q1-Q3",
-     "as_of": "2026-11-26",
+     "as_of": "2026-12-03",
      "source_url": "https://data.eastmoney.com/bbsj/"
     },
     "flagged": false
    },
    "300454.SZ": {
-    "value": 0.13417,
+    "value": 0.352913,
     "qualifier": "=",
     "unit": "share of days since 2018 at or below the latest",
     "period": "since 2018-05-16",
-    "as_of": "2026-11-26",
+    "as_of": "2026-12-03",
     "source_url": "https://data.eastmoney.com/gzfx/",
     "name": "Sangfor Technologies",
     "ring": "A",
-    "n_days": 2072,
+    "n_days": 2077,
     "ps_ttm": {
-     "value": 4.540348,
+     "value": 6.14251,
      "qualifier": "=",
      "unit": "times trailing-12-month revenue",
      "period": "latest day",
-     "as_of": "2026-11-26",
+     "as_of": "2026-12-03",
      "source_url": "https://data.eastmoney.com/gzfx/"
     },
     "revenue_yoy": {
@@ -2156,27 +2158,27 @@
      "qualifier": "=",
      "unit": "fraction, cumulative year on year",
      "period": "2026Q1-Q3",
-     "as_of": "2026-11-26",
+     "as_of": "2026-12-03",
      "source_url": "https://data.eastmoney.com/bbsj/"
     },
     "flagged": false
    },
    "300768.SZ": {
-    "value": 0.001081,
+    "value": 0.17628,
     "qualifier": "=",
     "unit": "share of days since 2018 at or below the latest",
     "period": "since 2019-04-12",
-    "as_of": "2026-11-26",
+    "as_of": "2026-12-03",
     "source_url": "https://data.eastmoney.com/gzfx/",
     "name": "DPtech",
     "ring": "A",
-    "n_days": 1850,
+    "n_days": 1855,
     "ps_ttm": {
-     "value": 6.350047,
+     "value": 8.59189,
      "qualifier": "=",
      "unit": "times trailing-12-month revenue",
      "period": "latest day",
-     "as_of": "2026-11-26",
+     "as_of": "2026-12-03",
      "source_url": "https://data.eastmoney.com/gzfx/"
     },
     "revenue_yoy": {
@@ -2184,27 +2186,27 @@
      "qualifier": "=",
      "unit": "fraction, cumulative year on year",
      "period": "2026Q1-Q3",
-     "as_of": "2026-11-26",
+     "as_of": "2026-12-03",
      "source_url": "https://data.eastmoney.com/bbsj/"
     },
     "flagged": false
    },
    "603232.SS": {
-    "value": 0.527096,
+    "value": 0.772181,
     "qualifier": "=",
     "unit": "share of days since 2018 at or below the latest",
     "period": "since 2018-01-02",
-    "as_of": "2026-11-26",
+    "as_of": "2026-12-03",
     "source_url": "https://data.eastmoney.com/gzfx/",
     "name": "Koal Software",
     "ring": "A",
-    "n_days": 2159,
+    "n_days": 2164,
     "ps_ttm": {
-     "value": 7.694276,
+     "value": 11.405404,
      "qualifier": "=",
      "unit": "times trailing-12-month revenue",
      "period": "latest day",
-     "as_of": "2026-11-26",
+     "as_of": "2026-12-03",
      "source_url": "https://data.eastmoney.com/gzfx/"
     },
     "revenue_yoy": {
@@ -2212,27 +2214,27 @@
      "qualifier": "=",
      "unit": "fraction, cumulative year on year",
      "period": "2026Q1-Q3",
-     "as_of": "2026-11-26",
+     "as_of": "2026-12-03",
      "source_url": "https://data.eastmoney.com/bbsj/"
     },
     "flagged": false
    },
    "688023.SS": {
-    "value": 0.042032,
+    "value": 0.220023,
     "qualifier": "=",
     "unit": "share of days since 2018 at or below the latest",
     "period": "since 2019-11-05",
-    "as_of": "2026-11-26",
+    "as_of": "2026-12-03",
     "source_url": "https://data.eastmoney.com/gzfx/",
     "name": "DBAPPSecurity",
     "ring": "A",
-    "n_days": 1713,
+    "n_days": 1718,
     "ps_ttm": {
-     "value": 1.616644,
+     "value": 2.380473,
      "qualifier": "=",
      "unit": "times trailing-12-month revenue",
      "period": "latest day",
-     "as_of": "2026-11-26",
+     "as_of": "2026-12-03",
      "source_url": "https://data.eastmoney.com/gzfx/"
     },
     "revenue_yoy": {
@@ -2240,27 +2242,27 @@
      "qualifier": "=",
      "unit": "fraction, cumulative year on year",
      "period": "2026Q1-Q3",
-     "as_of": "2026-11-26",
+     "as_of": "2026-12-03",
      "source_url": "https://data.eastmoney.com/bbsj/"
     },
     "flagged": false
    },
    "688168.SS": {
-    "value": 0.72327,
+    "value": 0.7748,
     "qualifier": "=",
     "unit": "share of days since 2018 at or below the latest",
     "period": "since 2019-09-06",
-    "as_of": "2026-11-26",
+    "as_of": "2026-12-03",
     "source_url": "https://data.eastmoney.com/gzfx/",
     "name": "ABT Networks",
     "ring": "A",
-    "n_days": 1749,
+    "n_days": 1754,
     "ps_ttm": {
-     "value": 10.893719,
+     "value": 14.968864,
      "qualifier": "=",
      "unit": "times trailing-12-month revenue",
      "period": "latest day",
-     "as_of": "2026-11-26",
+     "as_of": "2026-12-03",
      "source_url": "https://data.eastmoney.com/gzfx/"
     },
     "revenue_yoy": {
@@ -2268,27 +2270,27 @@
      "qualifier": "=",
      "unit": "fraction, cumulative year on year",
      "period": "2026Q1-Q3",
-     "as_of": "2026-11-26",
+     "as_of": "2026-12-03",
      "source_url": "https://data.eastmoney.com/bbsj/"
     },
-    "flagged": false
+    "flagged": true
    },
    "688201.SS": {
-    "value": 0.005891,
+    "value": 0.187087,
     "qualifier": "=",
     "unit": "share of days since 2018 at or below the latest",
     "period": "since 2021-04-21",
-    "as_of": "2026-11-26",
+    "as_of": "2026-12-03",
     "source_url": "https://data.eastmoney.com/gzfx/",
     "name": "Infosec Technologies",
     "ring": "A",
-    "n_days": 1358,
+    "n_days": 1363,
     "ps_ttm": {
-     "value": 3.624136,
+     "value": 5.05219,
      "qualifier": "=",
      "unit": "times trailing-12-month revenue",
      "period": "latest day",
-     "as_of": "2026-11-26",
+     "as_of": "2026-12-03",
      "source_url": "https://data.eastmoney.com/gzfx/"
     },
     "revenue_yoy": {
@@ -2296,27 +2298,27 @@
      "qualifier": "=",
      "unit": "fraction, cumulative year on year",
      "period": "2026Q1-Q3",
-     "as_of": "2026-11-26",
+     "as_of": "2026-12-03",
      "source_url": "https://data.eastmoney.com/bbsj/"
     },
     "flagged": false
    },
    "688489.SS": {
-    "value": 0.002073,
+    "value": 0.660825,
     "qualifier": "=",
     "unit": "share of days since 2018 at or below the latest",
     "period": "since 2022-12-02",
-    "as_of": "2026-11-26",
+    "as_of": "2026-12-03",
     "source_url": "https://data.eastmoney.com/gzfx/",
     "name": "Sansec Technology",
     "ring": "A",
-    "n_days": 965,
+    "n_days": 970,
     "ps_ttm": {
-     "value": 5.555417,
+     "value": 11.569822,
      "qualifier": "=",
      "unit": "times trailing-12-month revenue",
      "period": "latest day",
-     "as_of": "2026-11-26",
+     "as_of": "2026-12-03",
      "source_url": "https://data.eastmoney.com/gzfx/"
     },
     "revenue_yoy": {
@@ -2324,27 +2326,27 @@
      "qualifier": "=",
      "unit": "fraction, cumulative year on year",
      "period": "2026Q1-Q3",
-     "as_of": "2026-11-26",
+     "as_of": "2026-12-03",
      "source_url": "https://data.eastmoney.com/bbsj/"
     },
     "flagged": false
    },
    "688561.SS": {
-    "value": 0.140909,
+    "value": 0.396764,
     "qualifier": "=",
     "unit": "share of days since 2018 at or below the latest",
     "period": "since 2020-07-22",
-    "as_of": "2026-11-26",
+    "as_of": "2026-12-03",
     "source_url": "https://data.eastmoney.com/gzfx/",
     "name": "QI-ANXIN Technology Group",
     "ring": "A",
-    "n_days": 1540,
+    "n_days": 1545,
     "ps_ttm": {
-     "value": 3.749661,
+     "value": 5.252026,
      "qualifier": "=",
      "unit": "times trailing-12-month revenue",
      "period": "latest day",
-     "as_of": "2026-11-26",
+     "as_of": "2026-12-03",
      "source_url": "https://data.eastmoney.com/gzfx/"
     },
     "revenue_yoy": {
@@ -2352,27 +2354,27 @@
      "qualifier": "=",
      "unit": "fraction, cumulative year on year",
      "period": "2026Q1-Q3",
-     "as_of": "2026-11-26",
+     "as_of": "2026-12-03",
      "source_url": "https://data.eastmoney.com/bbsj/"
     },
     "flagged": false
    },
    "688651.SS": {
-    "value": 0.001236,
+    "value": 0.453317,
     "qualifier": "=",
     "unit": "share of days since 2018 at or below the latest",
     "period": "since 2023-07-26",
-    "as_of": "2026-11-26",
+    "as_of": "2026-12-03",
     "source_url": "https://data.eastmoney.com/gzfx/",
     "name": "WebRAY",
     "ring": "A",
-    "n_days": 809,
+    "n_days": 814,
     "ps_ttm": {
-     "value": 5.556389,
+     "value": 8.850634,
      "qualifier": "=",
      "unit": "times trailing-12-month revenue",
      "period": "latest day",
-     "as_of": "2026-11-26",
+     "as_of": "2026-12-03",
      "source_url": "https://data.eastmoney.com/gzfx/"
     },
     "revenue_yoy": {
@@ -2380,27 +2382,27 @@
      "qualifier": "=",
      "unit": "fraction, cumulative year on year",
      "period": "2026Q1-Q3",
-     "as_of": "2026-11-26",
+     "as_of": "2026-12-03",
      "source_url": "https://data.eastmoney.com/bbsj/"
     },
     "flagged": false
    },
    "002368.SZ": {
-    "value": 0.100046,
+    "value": 0.274954,
     "qualifier": "=",
     "unit": "share of days since 2018 at or below the latest",
     "period": "since 2018-01-02",
-    "as_of": "2026-11-26",
+    "as_of": "2026-12-03",
     "source_url": "https://data.eastmoney.com/gzfx/",
     "name": "Taiji Computer",
     "ring": "B",
-    "n_days": 2159,
+    "n_days": 2164,
     "ps_ttm": {
-     "value": 1.183838,
+     "value": 1.549558,
      "qualifier": "=",
      "unit": "times trailing-12-month revenue",
      "period": "latest day",
-     "as_of": "2026-11-26",
+     "as_of": "2026-12-03",
      "source_url": "https://data.eastmoney.com/gzfx/"
     },
     "revenue_yoy": {
@@ -2408,27 +2410,27 @@
      "qualifier": "=",
      "unit": "fraction, cumulative year on year",
      "period": "2026Q1-Q3",
-     "as_of": "2026-11-26",
+     "as_of": "2026-12-03",
      "source_url": "https://data.eastmoney.com/bbsj/"
     },
     "flagged": false
    },
    "003029.SZ": {
-    "value": 0.291289,
+    "value": 0.652778,
     "qualifier": "=",
     "unit": "share of days since 2018 at or below the latest",
     "period": "since 2020-12-24",
-    "as_of": "2026-11-26",
+    "as_of": "2026-12-03",
     "source_url": "https://data.eastmoney.com/gzfx/",
     "name": "JIT",
     "ring": "B",
-    "n_days": 1435,
+    "n_days": 1440,
     "ps_ttm": {
-     "value": 6.847939,
+     "value": 10.051166,
      "qualifier": "=",
      "unit": "times trailing-12-month revenue",
      "period": "latest day",
-     "as_of": "2026-11-26",
+     "as_of": "2026-12-03",
      "source_url": "https://data.eastmoney.com/gzfx/"
     },
     "revenue_yoy": {
@@ -2436,27 +2438,27 @@
      "qualifier": "=",
      "unit": "fraction, cumulative year on year",
      "period": "2026Q1-Q3",
-     "as_of": "2026-11-26",
+     "as_of": "2026-12-03",
      "source_url": "https://data.eastmoney.com/bbsj/"
     },
     "flagged": false
    },
    "300017.SZ": {
-    "value": 0.908754,
+    "value": 0.975046,
     "qualifier": "=",
     "unit": "share of days since 2018 at or below the latest",
     "period": "since 2018-01-02",
-    "as_of": "2026-11-26",
+    "as_of": "2026-12-03",
     "source_url": "https://data.eastmoney.com/gzfx/",
     "name": "Wangsu Science & Technology",
     "ring": "B",
-    "n_days": 2159,
+    "n_days": 2164,
     "ps_ttm": {
-     "value": 7.024786,
+     "value": 9.089678,
      "qualifier": "=",
      "unit": "times trailing-12-month revenue",
      "period": "latest day",
-     "as_of": "2026-11-26",
+     "as_of": "2026-12-03",
      "source_url": "https://data.eastmoney.com/gzfx/"
     },
     "revenue_yoy": {
@@ -2464,27 +2466,27 @@
      "qualifier": "=",
      "unit": "fraction, cumulative year on year",
      "period": "2026Q1-Q3",
-     "as_of": "2026-11-26",
+     "as_of": "2026-12-03",
      "source_url": "https://data.eastmoney.com/bbsj/"
     },
     "flagged": false
    },
    "300229.SZ": {
-    "value": 0.817508,
+    "value": 0.897412,
     "qualifier": "=",
     "unit": "share of days since 2018 at or below the latest",
     "period": "since 2018-01-02",
-    "as_of": "2026-11-26",
+    "as_of": "2026-12-03",
     "source_url": "https://data.eastmoney.com/gzfx/",
     "name": "TRS Information Technology",
     "ring": "B",
-    "n_days": 2159,
+    "n_days": 2164,
     "ps_ttm": {
-     "value": 24.240395,
+     "value": 29.829025,
      "qualifier": "=",
      "unit": "times trailing-12-month revenue",
      "period": "latest day",
-     "as_of": "2026-11-26",
+     "as_of": "2026-12-03",
      "source_url": "https://data.eastmoney.com/gzfx/"
     },
     "revenue_yoy": {
@@ -2492,27 +2494,27 @@
      "qualifier": "=",
      "unit": "fraction, cumulative year on year",
      "period": "2026Q1-Q3",
-     "as_of": "2026-11-26",
+     "as_of": "2026-12-03",
      "source_url": "https://data.eastmoney.com/bbsj/"
     },
     "flagged": true
    },
    "300311.SZ": {
-    "value": 0.347846,
+    "value": 0.743993,
     "qualifier": "=",
     "unit": "share of days since 2018 at or below the latest",
     "period": "since 2018-01-02",
-    "as_of": "2026-11-26",
+    "as_of": "2026-12-03",
     "source_url": "https://data.eastmoney.com/gzfx/",
     "name": "Surfilter",
     "ring": "B",
-    "n_days": 2159,
+    "n_days": 2164,
     "ps_ttm": {
-     "value": 5.631036,
+     "value": 7.164239,
      "qualifier": "=",
      "unit": "times trailing-12-month revenue",
      "period": "latest day",
-     "as_of": "2026-11-26",
+     "as_of": "2026-12-03",
      "source_url": "https://data.eastmoney.com/gzfx/"
     },
     "revenue_yoy": {
@@ -2520,27 +2522,27 @@
      "qualifier": "=",
      "unit": "fraction, cumulative year on year",
      "period": "2026Q1-Q3",
-     "as_of": "2026-11-26",
+     "as_of": "2026-12-03",
      "source_url": "https://data.eastmoney.com/bbsj/"
     },
     "flagged": false
    },
    "300352.SZ": {
-    "value": 0.037981,
+    "value": 0.180684,
     "qualifier": "=",
     "unit": "share of days since 2018 at or below the latest",
     "period": "since 2018-01-02",
-    "as_of": "2026-11-26",
+    "as_of": "2026-12-03",
     "source_url": "https://data.eastmoney.com/gzfx/",
     "name": "VRV Software",
     "ring": "B",
-    "n_days": 2159,
+    "n_days": 2164,
     "ps_ttm": {
-     "value": 8.545311,
+     "value": 10.227808,
      "qualifier": "=",
      "unit": "times trailing-12-month revenue",
      "period": "latest day",
-     "as_of": "2026-11-26",
+     "as_of": "2026-12-03",
      "source_url": "https://data.eastmoney.com/gzfx/"
     },
     "revenue_yoy": {
@@ -2548,27 +2550,27 @@
      "qualifier": "=",
      "unit": "fraction, cumulative year on year",
      "period": "2026Q1-Q3",
-     "as_of": "2026-11-26",
+     "as_of": "2026-12-03",
      "source_url": "https://data.eastmoney.com/bbsj/"
     },
     "flagged": false
    },
    "300386.SZ": {
-    "value": 0.474757,
+    "value": 0.731516,
     "qualifier": "=",
     "unit": "share of days since 2018 at or below the latest",
     "period": "since 2018-01-02",
-    "as_of": "2026-11-26",
+    "as_of": "2026-12-03",
     "source_url": "https://data.eastmoney.com/gzfx/",
     "name": "Feitian Technologies",
     "ring": "B",
-    "n_days": 2159,
+    "n_days": 2164,
     "ps_ttm": {
-     "value": 6.351112,
+     "value": 8.299748,
      "qualifier": "=",
      "unit": "times trailing-12-month revenue",
      "period": "latest day",
-     "as_of": "2026-11-26",
+     "as_of": "2026-12-03",
      "source_url": "https://data.eastmoney.com/gzfx/"
     },
     "revenue_yoy": {
@@ -2576,27 +2578,27 @@
      "qualifier": "=",
      "unit": "fraction, cumulative year on year",
      "period": "2026Q1-Q3",
-     "as_of": "2026-11-26",
+     "as_of": "2026-12-03",
      "source_url": "https://data.eastmoney.com/bbsj/"
     },
     "flagged": false
    },
    "300579.SZ": {
-    "value": 0.163965,
+    "value": 0.874769,
     "qualifier": "=",
     "unit": "share of days since 2018 at or below the latest",
     "period": "since 2018-01-02",
-    "as_of": "2026-11-26",
+    "as_of": "2026-12-03",
     "source_url": "https://data.eastmoney.com/gzfx/",
     "name": "BJCA",
     "ring": "B",
-    "n_days": 2159,
+    "n_days": 2164,
     "ps_ttm": {
-     "value": 5.951778,
+     "value": 9.642902,
      "qualifier": "=",
      "unit": "times trailing-12-month revenue",
      "period": "latest day",
-     "as_of": "2026-11-26",
+     "as_of": "2026-12-03",
      "source_url": "https://data.eastmoney.com/gzfx/"
     },
     "revenue_yoy": {
@@ -2604,27 +2606,27 @@
      "qualifier": "=",
      "unit": "fraction, cumulative year on year",
      "period": "2026Q1-Q3",
-     "as_of": "2026-11-26",
+     "as_of": "2026-12-03",
      "source_url": "https://data.eastmoney.com/bbsj/"
     },
     "flagged": false
    },
    "300659.SZ": {
-    "value": 0.047707,
+    "value": 0.276802,
     "qualifier": "=",
     "unit": "share of days since 2018 at or below the latest",
     "period": "since 2018-01-02",
-    "as_of": "2026-11-26",
+    "as_of": "2026-12-03",
     "source_url": "https://data.eastmoney.com/gzfx/",
     "name": "Zhongfu Information",
     "ring": "B",
-    "n_days": 2159,
+    "n_days": 2164,
     "ps_ttm": {
-     "value": 3.510272,
+     "value": 4.933711,
      "qualifier": "=",
      "unit": "times trailing-12-month revenue",
      "period": "latest day",
-     "as_of": "2026-11-26",
+     "as_of": "2026-12-03",
      "source_url": "https://data.eastmoney.com/gzfx/"
     },
     "revenue_yoy": {
@@ -2632,27 +2634,27 @@
      "qualifier": "=",
      "unit": "fraction, cumulative year on year",
      "period": "2026Q1-Q3",
-     "as_of": "2026-11-26",
+     "as_of": "2026-12-03",
      "source_url": "https://data.eastmoney.com/bbsj/"
     },
     "flagged": false
    },
    "601360.SS": {
-    "value": 0.100509,
+    "value": 0.207948,
     "qualifier": "=",
     "unit": "share of days since 2018 at or below the latest",
     "period": "since 2018-01-02",
-    "as_of": "2026-11-26",
+    "as_of": "2026-12-03",
     "source_url": "https://data.eastmoney.com/gzfx/",
     "name": "360 Security Technology",
     "ring": "B",
-    "n_days": 2159,
+    "n_days": 2164,
     "ps_ttm": {
-     "value": 5.592223,
+     "value": 6.72631,
      "qualifier": "=",
      "unit": "times trailing-12-month revenue",
      "period": "latest day",
-     "as_of": "2026-11-26",
+     "as_of": "2026-12-03",
      "source_url": "https://data.eastmoney.com/gzfx/"
     },
     "revenue_yoy": {
@@ -2660,27 +2662,27 @@
      "qualifier": "=",
      "unit": "fraction, cumulative year on year",
      "period": "2026Q1-Q3",
-     "as_of": "2026-11-26",
+     "as_of": "2026-12-03",
      "source_url": "https://data.eastmoney.com/bbsj/"
     },
     "flagged": false
    },
    "603496.SS": {
-    "value": 0.182955,
+    "value": 0.36183,
     "qualifier": "=",
     "unit": "share of days since 2018 at or below the latest",
     "period": "since 2018-01-02",
-    "as_of": "2026-11-26",
+    "as_of": "2026-12-03",
     "source_url": "https://data.eastmoney.com/gzfx/",
     "name": "Embedway Technologies",
     "ring": "B",
-    "n_days": 2159,
+    "n_days": 2164,
     "ps_ttm": {
-     "value": 5.458049,
+     "value": 7.240269,
      "qualifier": "=",
      "unit": "times trailing-12-month revenue",
      "period": "latest day",
-     "as_of": "2026-11-26",
+     "as_of": "2026-12-03",
      "source_url": "https://data.eastmoney.com/gzfx/"
     },
     "revenue_yoy": {
@@ -2688,27 +2690,27 @@
      "qualifier": "=",
      "unit": "fraction, cumulative year on year",
      "period": "2026Q1-Q3",
-     "as_of": "2026-11-26",
+     "as_of": "2026-12-03",
      "source_url": "https://data.eastmoney.com/bbsj/"
     },
     "flagged": false
    },
    "688027.SS": {
-    "value": 0.556488,
+    "value": 0.903475,
     "qualifier": "=",
     "unit": "share of days since 2018 at or below the latest",
     "period": "since 2020-07-09",
-    "as_of": "2026-11-26",
+    "as_of": "2026-12-03",
     "source_url": "https://data.eastmoney.com/gzfx/",
     "name": "QuantumCTek",
     "ring": "B",
-    "n_days": 1549,
+    "n_days": 1554,
     "ps_ttm": {
-     "value": 97.165558,
+     "value": 152.437257,
      "qualifier": "=",
      "unit": "times trailing-12-month revenue",
      "period": "latest day",
-     "as_of": "2026-11-26",
+     "as_of": "2026-12-03",
      "source_url": "https://data.eastmoney.com/gzfx/"
     },
     "revenue_yoy": {
@@ -2716,27 +2718,27 @@
      "qualifier": "=",
      "unit": "fraction, cumulative year on year",
      "period": "2026Q1-Q3",
-     "as_of": "2026-11-26",
+     "as_of": "2026-12-03",
      "source_url": "https://data.eastmoney.com/bbsj/"
     },
-    "flagged": false
+    "flagged": true
    },
    "688030.SS": {
-    "value": 0.042676,
+    "value": 0.525014,
     "qualifier": "=",
     "unit": "share of days since 2018 at or below the latest",
     "period": "since 2019-09-30",
-    "as_of": "2026-11-26",
+    "as_of": "2026-12-03",
     "source_url": "https://data.eastmoney.com/gzfx/",
     "name": "Hillstone Networks",
     "ring": "B",
-    "n_days": 1734,
+    "n_days": 1739,
     "ps_ttm": {
-     "value": 2.172253,
+     "value": 3.949551,
      "qualifier": "=",
      "unit": "times trailing-12-month revenue",
      "period": "latest day",
-     "as_of": "2026-11-26",
+     "as_of": "2026-12-03",
      "source_url": "https://data.eastmoney.com/gzfx/"
     },
     "revenue_yoy": {
@@ -2744,27 +2746,27 @@
      "qualifier": "=",
      "unit": "fraction, cumulative year on year",
      "period": "2026Q1-Q3",
-     "as_of": "2026-11-26",
+     "as_of": "2026-12-03",
      "source_url": "https://data.eastmoney.com/bbsj/"
     },
     "flagged": false
    },
    "688225.SS": {
-    "value": 0.0103,
+    "value": 0.125641,
     "qualifier": "=",
     "unit": "share of days since 2018 at or below the latest",
     "period": "since 2022-02-09",
-    "as_of": "2026-11-26",
+    "as_of": "2026-12-03",
     "source_url": "https://data.eastmoney.com/gzfx/",
     "name": "AsiaInfo Security",
     "ring": "B",
-    "n_days": 1165,
+    "n_days": 1170,
     "ps_ttm": {
-     "value": 0.622657,
+     "value": 0.86868,
      "qualifier": "=",
      "unit": "times trailing-12-month revenue",
      "period": "latest day",
-     "as_of": "2026-11-26",
+     "as_of": "2026-12-03",
      "source_url": "https://data.eastmoney.com/gzfx/"
     },
     "revenue_yoy": {
@@ -2772,27 +2774,27 @@
      "qualifier": "=",
      "unit": "fraction, cumulative year on year",
      "period": "2026Q1-Q3",
-     "as_of": "2026-11-26",
+     "as_of": "2026-12-03",
      "source_url": "https://data.eastmoney.com/bbsj/"
     },
     "flagged": false
    },
    "688244.SS": {
-    "value": 0.27683,
+    "value": 0.780439,
     "qualifier": "=",
     "unit": "share of days since 2018 at or below the latest",
     "period": "since 2022-10-19",
-    "as_of": "2026-11-26",
+    "as_of": "2026-12-03",
     "source_url": "https://data.eastmoney.com/gzfx/",
     "name": "Integrity Technology",
     "ring": "B",
-    "n_days": 997,
+    "n_days": 1002,
     "ps_ttm": {
-     "value": 8.368014,
+     "value": 11.345852,
      "qualifier": "=",
      "unit": "times trailing-12-month revenue",
      "period": "latest day",
-     "as_of": "2026-11-26",
+     "as_of": "2026-12-03",
      "source_url": "https://data.eastmoney.com/gzfx/"
     },
     "revenue_yoy": {
@@ -2800,27 +2802,27 @@
      "qualifier": "=",
      "unit": "fraction, cumulative year on year",
      "period": "2026Q1-Q3",
-     "as_of": "2026-11-26",
+     "as_of": "2026-12-03",
      "source_url": "https://data.eastmoney.com/bbsj/"
     },
-    "flagged": false
+    "flagged": true
    },
    "688292.SS": {
-    "value": 0.11401,
+    "value": 0.411538,
     "qualifier": "=",
     "unit": "share of days since 2018 at or below the latest",
     "period": "since 2022-08-18",
-    "as_of": "2026-11-26",
+    "as_of": "2026-12-03",
     "source_url": "https://data.eastmoney.com/gzfx/",
     "name": "Haohan Data Technology",
     "ring": "B",
-    "n_days": 1035,
+    "n_days": 1040,
     "ps_ttm": {
-     "value": 5.36493,
+     "value": 7.358762,
      "qualifier": "=",
      "unit": "times trailing-12-month revenue",
      "period": "latest day",
-     "as_of": "2026-11-26",
+     "as_of": "2026-12-03",
      "source_url": "https://data.eastmoney.com/gzfx/"
     },
     "revenue_yoy": {
@@ -2828,13 +2830,13 @@
      "qualifier": "=",
      "unit": "fraction, cumulative year on year",
      "period": "2026Q1-Q3",
-     "as_of": "2026-11-26",
+     "as_of": "2026-12-03",
      "source_url": "https://data.eastmoney.com/bbsj/"
     },
     "flagged": false
    }
   },
-  "n_with_em_consensus": 10,
+  "n_with_em_consensus": 11,
   "n_with_yahoo_target": 11,
   "n_opinions_min": 1,
   "n_opinions_max": 9,
@@ -2904,7 +2906,7 @@
     "caveat": "Valuation as NinjaOne announces it for Series C extensions that its release summary calls secondary funding, with no pre- or post-money label."
    }
   },
-  "multiples_as_of": "2026-11-23",
+  "multiples_as_of": "2026-11-30",
   "n_china_rows": 38,
   "n_china_headline_rounds": 0,
   "n_comparable_layers": 4,
@@ -2957,7 +2959,7 @@
      "n_comparables": 3,
      "thin": false,
      "arr_as_of": "2026-07-27",
-     "arr_months_old": 3,
+     "arr_months_old": 4,
      "arr_old": false
     },
     {
@@ -2979,7 +2981,7 @@
      "n_comparables": 2,
      "thin": true,
      "arr_as_of": "2022-06-30",
-     "arr_months_old": 52,
+     "arr_months_old": 53,
      "arr_old": true
     },
     {
@@ -2990,7 +2992,7 @@
      "n_comparables": 2,
      "thin": true,
      "arr_as_of": "2026-07-30",
-     "arr_months_old": 3,
+     "arr_months_old": 4,
      "arr_old": false
     },
     {
@@ -3012,7 +3014,7 @@
      "n_comparables": 2,
      "thin": true,
      "arr_as_of": "2022-06-30",
-     "arr_months_old": 52,
+     "arr_months_old": 53,
      "arr_old": true
     },
     {
@@ -3023,7 +3025,7 @@
      "n_comparables": 2,
      "thin": true,
      "arr_as_of": "2026-07-28",
-     "arr_months_old": 3,
+     "arr_months_old": 4,
      "arr_old": false
     },
     {
@@ -3034,7 +3036,7 @@
      "n_comparables": 2,
      "thin": true,
      "arr_as_of": "2026-06-30",
-     "arr_months_old": 4,
+     "arr_months_old": 5,
      "arr_old": false
     }
    ],
@@ -3067,12 +3069,12 @@
    "other": 3,
    "none": 47
   },
-  "acquisitions_12m": 63,
-  "acquisitions_announced_12m": 41,
+  "acquisitions_12m": 62,
+  "acquisitions_announced_12m": 40,
   "acquisitions_first_recorded_at_completion_12m": 22,
   "acquisitions_12m_by_buyer_type": {
    "platform_security": 39,
-   "non_security_software": 9,
+   "non_security_software": 8,
    "pe": 3,
    "insurance": 1,
    "state": 0,
@@ -3082,13 +3084,13 @@
   },
   "acquisitions_not_charted_12m": 6,
   "acquisitions_closed_12m": 49,
-  "acquisitions_closed_12m_announced_earlier": 7,
+  "acquisitions_closed_12m_announced_earlier": 8,
   "n_sec_priced": 23,
   "n_sec_priced_deals": 23,
-  "n_sec_priced_deals_12m": 11,
-  "window_from": "2025-11-26",
-  "window_to": "2026-11-26",
-  "window_end": "2026-11-26",
+  "n_sec_priced_deals_12m": 10,
+  "window_from": "2025-12-04",
+  "window_to": "2026-12-04",
+  "window_end": "2026-12-04",
   "latest": {
    "company": "Varonis Systems",
    "event_kind": "take_private",
@@ -3117,24 +3119,24 @@
   {
    "id": "pure_play_ev_ntm",
    "label": "Median EV / next-twelve-month revenue, the 19 US-listed pure-play companies in the registered group",
-   "value": 7.295248,
+   "value": 8.449214,
    "qualifier": "=",
    "unit": "times next-twelve-month revenue",
-   "period": "snapshot of 2026-11-23",
+   "period": "snapshot of 2026-11-30",
    "source_url": "https://finance.yahoo.com/",
-   "as_of": "2026-11-23",
+   "as_of": "2026-11-30",
    "tag": "C",
    "note": "US-listed companies whose whole business is security and that at least 3 revenue analysts cover, the group the registered claims are about; enterprise value over next-twelve-month revenue. The median over every US-listed pure play with a multiple is lower and is given with the valuation figures"
   },
   {
    "id": "median_target_upside",
    "label": "Median analyst target upside, companies outside China with three or more analysts",
-   "value": 0.119808,
+   "value": 0.038735,
    "qualifier": "=",
    "unit": "fraction (0.10 is 10% above the price)",
-   "period": "snapshot of 2026-11-23",
+   "period": "snapshot of 2026-11-30",
    "source_url": "https://finance.yahoo.com/",
-   "as_of": "2026-11-23",
+   "as_of": "2026-11-30",
    "tag": "C",
    "note": "ring A outside China, 35 companies with 3 or more target-price analysts"
   },
@@ -3156,21 +3158,21 @@
    "id": "Q1",
    "title": "Layer explains the multiple beyond growth",
    "status": "collecting",
-   "reason": "Collecting: 5 of 12 Monday snapshots (2026-10-26 to 2027-01-11) so far. Graded 2027-01-15; no reading is made before then (section I, Q1).",
+   "reason": "Collecting: 6 of 12 Monday snapshots (2026-10-26 to 2027-01-11) so far. Graded 2027-01-15; no reading is made before then (section I, Q1).",
    "graded": "2027-01-15",
    "next_grading": "2027-01-15",
    "already_seen": "17 companies in the groups network_edge 6, other 4, identity 4, secops 3; other is CRWD, RBRK, S, TLS. Growth alone has an adjusted R² of 0.75. Adding the layers changes it by -0.05, the permutation p is 0.94, and the 90% bootstrap interval for the uplift is -0.06 to +0.12. Applied to the baseline, the rule reads undecidable.",
    "evidence": [
     {
      "label": "Monday snapshots collected",
-     "value": 5.0,
+     "value": 6.0,
      "lo": null,
      "hi": null,
      "level": null,
      "qualifier": "=",
      "unit": "snapshots",
      "period": null,
-     "as_of": "2026-11-23",
+     "as_of": "2026-11-30",
      "ref": "Section I, Q1",
      "note": "of 12 in the window; a reading needs at least 10",
      "source_url": "https://github.com/srx7703/srx7703.github.io/blob/main/docs/EVALUATION_PLAN.md"
@@ -3184,7 +3186,7 @@
      "qualifier": "=",
      "unit": "companies",
      "period": null,
-     "as_of": "2026-11-23",
+     "as_of": "2026-11-30",
      "ref": "Section I, Q1",
      "note": null,
      "source_url": "https://github.com/srx7703/srx7703.github.io/blob/main/docs/EVALUATION_PLAN.md"
@@ -3195,21 +3197,21 @@
    "id": "Q2",
    "title": "Growth explains more of the multiple than free cash flow does",
    "status": "collecting",
-   "reason": "Collecting: 5 of 12 Monday snapshots (2026-10-26 to 2027-01-11) so far. Graded 2027-01-15; no reading is made before then (section I, Q2).",
+   "reason": "Collecting: 6 of 12 Monday snapshots (2026-10-26 to 2027-01-11) so far. Graded 2027-01-15; no reading is made before then (section I, Q2).",
    "graded": "2027-01-15",
    "next_grading": "2027-01-15",
    "already_seen": "R² 0.84. The interval for b is 1.1 to 6.1. The standardised coefficients are 0.60 for growth and 0.39 for FCF margin, a difference of +0.21 with an interval of -0.65 to +0.67. The first two parts of Holds are met and the third is not, so the rule reads undecidable on the baseline.",
    "evidence": [
     {
      "label": "Monday snapshots collected",
-     "value": 5.0,
+     "value": 6.0,
      "lo": null,
      "hi": null,
      "level": null,
      "qualifier": "=",
      "unit": "snapshots",
      "period": null,
-     "as_of": "2026-11-23",
+     "as_of": "2026-11-30",
      "ref": "Section I, Q2",
      "note": "of 12 in the window; a reading needs at least 10",
      "source_url": "https://github.com/srx7703/srx7703.github.io/blob/main/docs/EVALUATION_PLAN.md"
@@ -3223,7 +3225,7 @@
      "qualifier": "=",
      "unit": "companies",
      "period": null,
-     "as_of": "2026-11-23",
+     "as_of": "2026-11-30",
      "ref": "Section I, Q2",
      "note": null,
      "source_url": "https://github.com/srx7703/srx7703.github.io/blob/main/docs/EVALUATION_PLAN.md"
@@ -3234,21 +3236,21 @@
    "id": "Q3",
    "title": "The market pays for Rule of 40",
    "status": "collecting",
-   "reason": "Collecting: 5 of 12 Monday snapshots (2026-10-26 to 2027-01-11) so far. Graded 2027-01-15; no reading is made before then (section I, Q3).",
+   "reason": "Collecting: 6 of 12 Monday snapshots (2026-10-26 to 2027-01-11) so far. Graded 2027-01-15; no reading is made before then (section I, Q3).",
    "graded": "2027-01-15",
    "next_grading": "2027-01-15",
    "already_seen": "11 companies at or above 40 with a median of 8.8x and 6 below with a median of 2.8x, a ratio of 3.2. The 95% interval is 2.0 to 10.2. The group below 40 is CHKP, MITK, OSPN, RPD, TENB, TLS. The rule reads holds on the baseline.",
    "evidence": [
     {
      "label": "Monday snapshots collected",
-     "value": 5.0,
+     "value": 6.0,
      "lo": null,
      "hi": null,
      "level": null,
      "qualifier": "=",
      "unit": "snapshots",
      "period": null,
-     "as_of": "2026-11-23",
+     "as_of": "2026-11-30",
      "ref": "Section I, Q3",
      "note": "of 12 in the window; a reading needs at least 10",
      "source_url": "https://github.com/srx7703/srx7703.github.io/blob/main/docs/EVALUATION_PLAN.md"
@@ -3262,7 +3264,7 @@
      "qualifier": "=",
      "unit": "companies",
      "period": null,
-     "as_of": "2026-11-23",
+     "as_of": "2026-11-30",
      "ref": "Section I, Q3",
      "note": null,
      "source_url": "https://github.com/srx7703/srx7703.github.io/blob/main/docs/EVALUATION_PLAN.md"
@@ -3393,7 +3395,7 @@
      "qualifier": "=",
      "unit": "companies",
      "period": null,
-     "as_of": "2026-11-26",
+     "as_of": "2026-12-04",
      "ref": "Section I, Q6",
      "note": "not the scored set: that is fixed by the ledger frozen on 2026-12-31",
      "source_url": "https://github.com/srx7703/srx7703.github.io/blob/main/docs/EVALUATION_PLAN.md"
@@ -3404,21 +3406,21 @@
    "id": "Q7",
    "title": "China's discount is not explained by growth",
    "status": "collecting",
-   "reason": "Collecting: 5 of 12 Monday snapshots (2026-10-26 to 2027-01-11) so far. Graded 2027-01-15; no reading is made before then (section I, Q7).",
+   "reason": "Collecting: 6 of 12 Monday snapshots (2026-10-26 to 2027-01-11) so far. Graded 2027-01-15; no reading is made before then (section I, Q7).",
    "graded": "2027-01-15",
    "next_grading": "2027-01-15",
    "already_seen": "The 6 A-share companies have EV/NTM revenue of 2.8x to 5.2x and a median of 4.4x, against 7.3x for the 17, a ratio of 0.60 with a 95% interval of 0.35 to 1.10. Their growth is 18% to 31% against a median of 17% for the 17. The China coefficient is -0.98 with an interval of -1.34 to -0.67, so the rule reads holds on the baseline.",
    "evidence": [
     {
      "label": "Monday snapshots collected",
-     "value": 5.0,
+     "value": 6.0,
      "lo": null,
      "hi": null,
      "level": null,
      "qualifier": "=",
      "unit": "snapshots",
      "period": null,
-     "as_of": "2026-11-23",
+     "as_of": "2026-11-30",
      "ref": "Section I, Q7",
      "note": "of 12 in the window; a reading needs at least 10",
      "source_url": "https://github.com/srx7703/srx7703.github.io/blob/main/docs/EVALUATION_PLAN.md"
@@ -3432,7 +3434,7 @@
      "qualifier": "=",
      "unit": "companies",
      "period": null,
-     "as_of": "2026-11-23",
+     "as_of": "2026-11-30",
      "ref": "Section I, Q7",
      "note": null,
      "source_url": "https://github.com/srx7703/srx7703.github.io/blob/main/docs/EVALUATION_PLAN.md"
@@ -3446,7 +3448,7 @@
      "qualifier": "=",
      "unit": "companies",
      "period": null,
-     "as_of": "2026-11-23",
+     "as_of": "2026-11-30",
      "ref": "Section I, Q7",
      "note": null,
      "source_url": "https://github.com/srx7703/srx7703.github.io/blob/main/docs/EVALUATION_PLAN.md"
@@ -3545,14 +3547,14 @@
     },
     {
      "label": "Premium on the latest Monday snapshot",
-     "value": 4.816613443875527,
+     "value": 4.706188216142494,
      "lo": null,
      "hi": null,
      "level": null,
      "qualifier": "=",
      "unit": "ratio",
      "period": null,
-     "as_of": "2026-11-23",
+     "as_of": "2026-11-30",
      "ref": "Section I, Q9",
      "note": "a weekly reading, not the end value",
      "source_url": "https://github.com/srx7703/srx7703.github.io/blob/main/docs/EVALUATION_PLAN.md"
@@ -3563,49 +3565,49 @@
    "id": "Q10",
    "title": "A revision in revenue consensus tends to be followed by another in the same direction",
    "status": "collecting",
-   "reason": "Collecting: 0 tested pairs so far. Graded on the first Monday snapshot on or after 2027-01-15 with at least 30 tested pairs; the direction counts are not shown before then (section I, Q10).",
+   "reason": "Collecting: 1 tested pairs so far. Graded on the first Monday snapshot on or after 2027-01-15 with at least 30 tested pairs; the direction counts are not shown before then (section I, Q10).",
    "graded": "the first Monday snapshot on or after 2027-01-15 with at least 30 tested pairs, and not later than 2027-10-15",
    "next_grading": "2027-01-15",
    "already_seen": "Nothing; the 2026-10-26 snapshot is t-1 of the first pair.",
    "evidence": [
     {
      "label": "Monday snapshots collected",
-     "value": 5.0,
+     "value": 6.0,
      "lo": null,
      "hi": null,
      "level": null,
      "qualifier": "=",
      "unit": "snapshots",
      "period": null,
-     "as_of": "2026-11-23",
+     "as_of": "2026-11-30",
      "ref": "Section I, Q10",
      "note": null,
      "source_url": "https://github.com/srx7703/srx7703.github.io/blob/main/docs/EVALUATION_PLAN.md"
     },
     {
      "label": "Pairs formed so far",
-     "value": 0.0,
+     "value": 39.0,
      "lo": null,
      "hi": null,
      "level": null,
      "qualifier": "=",
      "unit": "pairs",
      "period": null,
-     "as_of": "2026-11-23",
+     "as_of": "2026-11-30",
      "ref": "Section I, Q10",
      "note": "US-listed ring A companies",
      "source_url": "https://github.com/srx7703/srx7703.github.io/blob/main/docs/EVALUATION_PLAN.md"
     },
     {
      "label": "Tested pairs so far",
-     "value": 0.0,
+     "value": 1.0,
      "lo": null,
      "hi": null,
      "level": null,
      "qualifier": "=",
      "unit": "pairs",
      "period": null,
-     "as_of": "2026-11-23",
+     "as_of": "2026-11-30",
      "ref": "Section I, Q10",
      "note": "both moves of at least 0.5%; 30 are needed",
      "source_url": "https://github.com/srx7703/srx7703.github.io/blob/main/docs/EVALUATION_PLAN.md"
@@ -3632,7 +3634,7 @@
    "metric_dictionary": 15,
    "kpis": 3
   },
-  "regression_series_points": 5,
+  "regression_series_points": 6,
   "scoreboard": {
    "collecting": 10,
    "holds": 0,
@@ -3641,14 +3643,13 @@
   },
   "checks": {
    "n": 53,
-   "n_pass": 47,
-   "n_warn": 6,
+   "n_pass": 48,
+   "n_warn": 5,
    "n_fail": 0,
-   "n_warn_waiting": 3,
+   "n_warn_waiting": 2,
    "n_warn_data": 3,
    "warn_waiting": [
     "Target mean week on week",
-    "Analyst count week on week",
     "Q6 inputs"
    ],
    "warn_data": [
@@ -3662,19 +3663,19 @@
   "n_listings": 186,
   "n_ring_a": 73,
   "n_priced": 73,
-  "n_with_multiple": 63,
+  "n_with_multiple": 64,
   "n_with_enterprise_value_usd": 73,
-  "fx_as_of": "2026-11-20",
+  "fx_as_of": "2026-11-23",
   "fx_rate_dates": {
-   "AUD": "2026-11-20",
-   "CHF": "2026-11-20",
-   "CNY": "2026-11-20",
-   "EUR": "2026-11-20",
-   "GBP": "2026-11-20",
-   "JPY": "2026-11-20",
-   "SEK": "2026-11-20",
-   "TWD": "2026-11-20",
-   "USD": "2026-11-20"
+   "AUD": "2026-11-23",
+   "CHF": "2026-11-23",
+   "CNY": "2026-11-23",
+   "EUR": "2026-11-23",
+   "GBP": "2026-11-23",
+   "JPY": "2026-11-23",
+   "SEK": "2026-11-23",
+   "TWD": "2026-11-23",
+   "USD": "2026-11-23"
   },
   "priced": [
    "002212.SZ",
@@ -3801,7 +3802,7 @@
    "url": "https://github.com/srx7703/srx7703.github.io/blob/main/docs/EVALUATION_PLAN.md"
   },
   {
-   "name": "FRED daily exchange rates (units of a currency per US dollar), the newest rate on file per currency, newest 2026-11-20: enterprise value in dollars",
+   "name": "FRED daily exchange rates (units of a currency per US dollar), the newest rate on file per currency, newest 2026-11-23: enterprise value in dollars",
    "url": "https://fred.stlouisfed.org/"
   }
  ],
@@ -3869,22 +3870,22 @@
   {
    "name": "Consensus freshness",
    "status": "pass",
-   "detail": "newest usable run 2026-11-23, 3 days before 2026-11-26 (weekly capture; limit 9)"
+   "detail": "newest usable run 2026-11-30, 4 days before 2026-12-04 (weekly capture; limit 9)"
   },
   {
    "name": "Consensus coverage",
    "status": "pass",
-   "detail": "63 of 73 ring A listings have a multiple (86%; the capture needs 80% priced to count a run); 68 have a target price"
+   "detail": "64 of 73 ring A listings have a multiple (88%; the capture needs 80% priced to count a run); 68 have a target price"
   },
   {
    "name": "Missing multiples have a reason",
    "status": "pass",
-   "detail": "every ring A listing without a multiple says why (currency_mismatch 3, no_enterprise_value 1, no_revenue_consensus 6)"
+   "detail": "every ring A listing without a multiple says why (currency_mismatch 3, no_enterprise_value 1, no_revenue_consensus 5)"
   },
   {
    "name": "Target price and quote currency agree",
    "status": "warn",
-   "detail": "57 targets against prices; 5 quoted in pence (GBp), where the ratio cancels the unit; no ratio near 100 or 1/100; target more than 10x or under 0.1x the price: BKYI (10.1x), INTZ (35.9x)"
+   "detail": "57 targets against prices; 5 quoted in pence (GBp), where the ratio cancels the unit; no ratio near 100 or 1/100; target more than 10x or under 0.1x the price: BKYI (10.1x), CYCU (35x), INTZ (35.9x)"
   },
   {
    "name": "Target analyst count",
@@ -3894,22 +3895,22 @@
   {
    "name": "Target mean week on week",
    "status": "warn",
-   "detail": "2026-11-16 to 2026-11-23: target mean moved more than 30% for CYCU (-88%)"
+   "detail": "2026-11-23 to 2026-11-30: target mean moved more than 30% for CYCU (+700%)"
   },
   {
    "name": "Analyst count week on week",
-   "status": "warn",
-   "detail": "2026-11-16 to 2026-11-23: analyst count at least halved for BTQ (2 to 1)"
+   "status": "pass",
+   "detail": "2026-11-23 to 2026-11-30: analyst count at least halved for no listing"
   },
   {
    "name": "East Money rating rows",
    "status": "warn",
-   "detail": "10 of 15 A-share ring A listings have an East Money rating count; wholly null (East Money printed none): 002912.SZ, 688651.SS, 688201.SS, 688023.SS, 002268.SZ"
+   "detail": "11 of 15 A-share ring A listings have an East Money rating count; wholly null (East Money printed none): 002912.SZ, 688651.SS, 688201.SS, 002268.SZ"
   },
   {
    "name": "Exchange rates",
    "status": "pass",
-   "detail": "73 of 73 listings with an enterprise value have it in dollars, at the newest rate on file for each of 9 currencies (rate day 2026-11-20)"
+   "detail": "73 of 73 listings with an enterprise value have it in dollars, at the newest rate on file for each of 9 currencies (rate day 2026-11-23)"
   },
   {
    "name": "Listing values are parsed capture fields",
@@ -3919,12 +3920,12 @@
   {
    "name": "Weekly series",
    "status": "pass",
-   "detail": "5 Monday snapshot(s) since 2026-10-26, the start of the formal series"
+   "detail": "6 Monday snapshot(s) since 2026-10-26, the start of the formal series"
   },
   {
    "name": "Regression point",
    "status": "pass",
-   "detail": "2026-11-23: 25 companies (19 US, 6 A-share), 8 parameters, 9982 bootstrap draws"
+   "detail": "2026-11-30: 25 companies (19 US, 6 A-share), 8 parameters, 9982 bootstrap draws"
   },
   {
    "name": "Regression population equals the registered population",
@@ -3949,7 +3950,7 @@
   {
    "name": "China panel freshness",
    "status": "pass",
-   "detail": "newest trading day 2026-11-26, 0 days before 2026-11-26 (limit 10)"
+   "detail": "newest trading day 2026-12-03, 1 days before 2026-12-04 (limit 10)"
   },
   {
    "name": "China panel revenue growth",
@@ -4049,7 +4050,7 @@
   {
    "name": "Deal count matches the events mart",
    "status": "pass",
-   "detail": "63 deal-opening events in the events mart between 2025-11-26 (not included) and 2026-11-26; acquisitions_12m is 63"
+   "detail": "62 deal-opening events in the events mart between 2025-12-04 (not included) and 2026-12-04; acquisitions_12m is 62"
   },
   {
    "name": "Qualifiers on every published number",
