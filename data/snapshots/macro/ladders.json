@@ -5335,6 +5335,166 @@
    }
   ]
  },
+ "KXPAYROLLS-26NOV": {
+  "series": "KXPAYROLLS",
+  "event": "KXPAYROLLS-26NOV",
+  "close_ts": 1796390940,
+  "source": "live",
+  "markets": [
+   {
+    "ticker": "KXPAYROLLS-26NOV-T-100000",
+    "floor_strike": -100000,
+    "strike_type": "greater",
+    "result": "yes",
+    "expiration_value": "-6000",
+    "close_time": "2026-12-04T13:29:00Z"
+   },
+   {
+    "ticker": "KXPAYROLLS-26NOV-T-75000",
+    "floor_strike": -75000,
+    "strike_type": "greater",
+    "result": "yes",
+    "expiration_value": "-6000",
+    "close_time": "2026-12-04T13:29:00Z"
+   },
+   {
+    "ticker": "KXPAYROLLS-26NOV-T-50000",
+    "floor_strike": -50000,
+    "strike_type": "greater",
+    "result": "yes",
+    "expiration_value": "-6000",
+    "close_time": "2026-12-04T13:29:00Z"
+   },
+   {
+    "ticker": "KXPAYROLLS-26NOV-T-25000",
+    "floor_strike": -25000,
+    "strike_type": "greater",
+    "result": "yes",
+    "expiration_value": "-6000",
+    "close_time": "2026-12-04T13:29:00Z"
+   },
+   {
+    "ticker": "KXPAYROLLS-26NOV-T0",
+    "floor_strike": 0,
+    "strike_type": "greater",
+    "result": "no",
+    "expiration_value": "-6000",
+    "close_time": "2026-12-04T13:29:00Z"
+   },
+   {
+    "ticker": "KXPAYROLLS-26NOV-T10000",
+    "floor_strike": 10000,
+    "strike_type": "greater",
+    "result": "no",
+    "expiration_value": "-6000",
+    "close_time": "2026-12-04T13:29:00Z"
+   },
+   {
+    "ticker": "KXPAYROLLS-26NOV-T20000",
+    "floor_strike": 20000,
+    "strike_type": "greater",
+    "result": "no",
+    "expiration_value": "-6000",
+    "close_time": "2026-12-04T13:29:00Z"
+   },
+   {
+    "ticker": "KXPAYROLLS-26NOV-T30000",
+    "floor_strike": 30000,
+    "strike_type": "greater",
+    "result": "no",
+    "expiration_value": "-6000",
+    "close_time": "2026-12-04T13:29:00Z"
+   },
+   {
+    "ticker": "KXPAYROLLS-26NOV-T40000",
+    "floor_strike": 40000,
+    "strike_type": "greater",
+    "result": "no",
+    "expiration_value": "-6000",
+    "close_time": "2026-12-04T13:29:00Z"
+   },
+   {
+    "ticker": "KXPAYROLLS-26NOV-T50000",
+    "floor_strike": 50000,
+    "strike_type": "greater",
+    "result": "no",
+    "expiration_value": "-6000",
+    "close_time": "2026-12-04T13:29:00Z"
+   },
+   {
+    "ticker": "KXPAYROLLS-26NOV-T60000",
+    "floor_strike": 60000,
+    "strike_type": "greater",
+    "result": "no",
+    "expiration_value": "-6000",
+    "close_time": "2026-12-04T13:29:00Z"
+   },
+   {
+    "ticker": "KXPAYROLLS-26NOV-T70000",
+    "floor_strike": 70000,
+    "strike_type": "greater",
+    "result": "no",
+    "expiration_value": "-6000",
+    "close_time": "2026-12-04T13:29:00Z"
+   },
+   {
+    "ticker": "KXPAYROLLS-26NOV-T80000",
+    "floor_strike": 80000,
+    "strike_type": "greater",
+    "result": "no",
+    "expiration_value": "-6000",
+    "close_time": "2026-12-04T13:29:00Z"
+   },
+   {
+    "ticker": "KXPAYROLLS-26NOV-T90000",
+    "floor_strike": 90000,
+    "strike_type": "greater",
+    "result": "no",
+    "expiration_value": "-6000",
+    "close_time": "2026-12-04T13:29:00Z"
+   },
+   {
+    "ticker": "KXPAYROLLS-26NOV-T100000",
+    "floor_strike": 100000,
+    "strike_type": "greater",
+    "result": "no",
+    "expiration_value": "-6000",
+    "close_time": "2026-12-04T13:29:00Z"
+   },
+   {
+    "ticker": "KXPAYROLLS-26NOV-T125000",
+    "floor_strike": 125000,
+    "strike_type": "greater",
+    "result": "no",
+    "expiration_value": "-6000",
+    "close_time": "2026-12-04T13:29:00Z"
+   },
+   {
+    "ticker": "KXPAYROLLS-26NOV-T150000",
+    "floor_strike": 150000,
+    "strike_type": "greater",
+    "result": "no",
+    "expiration_value": "-6000",
+    "close_time": "2026-12-04T13:29:00Z"
+   },
+   {
+    "ticker": "KXPAYROLLS-26NOV-T175000",
+    "floor_strike": 175000,
+    "strike_type": "greater",
+    "result": "no",
+    "expiration_value": "-6000",
+    "close_time": "2026-12-04T13:29:00Z"
+   },
+   {
+    "ticker": "KXPAYROLLS-26NOV-T200000",
+    "floor_strike": 200000,
+    "strike_type": "greater",
+    "result": "no",
+    "expiration_value": "-6000",
+    "close_time": "2026-12-04T13:29:00Z"
+   }
+  ]
+ },
  "KXPAYROLLS-26OCT": {
   "series": "KXPAYROLLS",
   "event": "KXPAYROLLS-26OCT",
@@ -8308,6 +8468,126 @@
     "result": "yes",
     "expiration_value": "4.3",
     "close_time": "2026-06-05T12:29:00Z"
+   }
+  ]
+ },
+ "KXU3-26NOV": {
+  "series": "KXU3",
+  "event": "KXU3-26NOV",
+  "close_ts": 1796390940,
+  "source": "live",
+  "markets": [
+   {
+    "ticker": "KXU3-26NOV-T3.7",
+    "floor_strike": 3.7,
+    "strike_type": "greater",
+    "result": "yes",
+    "expiration_value": "4.0%",
+    "close_time": "2026-12-04T13:29:00Z"
+   },
+   {
+    "ticker": "KXU3-26NOV-T3.8",
+    "floor_strike": 3.8,
+    "strike_type": "greater",
+    "result": "yes",
+    "expiration_value": "4.0%",
+    "close_time": "2026-12-04T13:29:00Z"
+   },
+   {
+    "ticker": "KXU3-26NOV-T3.9",
+    "floor_strike": 3.9,
+    "strike_type": "greater",
+    "result": "yes",
+    "expiration_value": "4.0%",
+    "close_time": "2026-12-04T13:29:00Z"
+   },
+   {
+    "ticker": "KXU3-26NOV-T4.0",
+    "floor_strike": 4,
+    "strike_type": "greater",
+    "result": "no",
+    "expiration_value": "4.0%",
+    "close_time": "2026-12-04T13:29:00Z"
+   },
+   {
+    "ticker": "KXU3-26NOV-T4.1",
+    "floor_strike": 4.1,
+    "strike_type": "greater",
+    "result": "no",
+    "expiration_value": "4.0%",
+    "close_time": "2026-12-04T13:29:00Z"
+   },
+   {
+    "ticker": "KXU3-26NOV-T4.2",
+    "floor_strike": 4.2,
+    "strike_type": "greater",
+    "result": "no",
+    "expiration_value": "4.0%",
+    "close_time": "2026-12-04T13:29:00Z"
+   },
+   {
+    "ticker": "KXU3-26NOV-T4.3",
+    "floor_strike": 4.3,
+    "strike_type": "greater",
+    "result": "no",
+    "expiration_value": "4.0%",
+    "close_time": "2026-12-04T13:29:00Z"
+   },
+   {
+    "ticker": "KXU3-26NOV-T4.4",
+    "floor_strike": 4.4,
+    "strike_type": "greater",
+    "result": "no",
+    "expiration_value": "4.0%",
+    "close_time": "2026-12-04T13:29:00Z"
+   },
+   {
+    "ticker": "KXU3-26NOV-T4.5",
+    "floor_strike": 4.5,
+    "strike_type": "greater",
+    "result": "no",
+    "expiration_value": "4.0%",
+    "close_time": "2026-12-04T13:29:00Z"
+   },
+   {
+    "ticker": "KXU3-26NOV-T4.6",
+    "floor_strike": 4.6,
+    "strike_type": "greater",
+    "result": "no",
+    "expiration_value": "4.0%",
+    "close_time": "2026-12-04T13:29:00Z"
+   },
+   {
+    "ticker": "KXU3-26NOV-T4.7",
+    "floor_strike": 4.7,
+    "strike_type": "greater",
+    "result": "no",
+    "expiration_value": "4.0%",
+    "close_time": "2026-12-04T13:29:00Z"
+   },
+   {
+    "ticker": "KXU3-26NOV-T4.8",
+    "floor_strike": 4.8,
+    "strike_type": "greater",
+    "result": "no",
+    "expiration_value": "4.0%",
+    "close_time": "2026-12-04T13:29:00Z"
+   },
+   {
+    "ticker": "KXU3-26NOV-T4.9",
+    "floor_strike": 4.9,
+    "strike_type": "greater",
+    "result": "no",
+    "expiration_value": "4.0%",
+    "close_time": "2026-12-04T13:29:00Z"
+   },
+   {
+    "ticker": "KXU3-26NOV-T5.0",
+    "floor_strike": 5,
+    "strike_type": "greater",
+    "result": "no",
+    "expiration_value": "4.0%",
+    "close_time": "2026-12-04T13:29:00Z"
    }
   ]
  },
