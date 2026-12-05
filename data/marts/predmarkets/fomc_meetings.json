@@ -5,31 +5,31 @@
   "platforms": {
    "polymarket": {
     "buckets": {
-     "cut50": 0.0005,
-     "cut25": 0.0015,
+     "cut50": 0.0015,
+     "cut25": 0.002,
      "hold": 0.0185,
      "hike25": 0.9655,
-     "hike50": 0.0145
+     "hike50": 0.0125
     },
-    "expected_bps": 24.8,
-    "sum_prob": 1.0005,
+    "expected_bps": 24.6,
+    "sum_prob": 1.0,
     "rollup": {
-     "cut": 0.002,
+     "cut": 0.0035,
      "hold": 0.0185,
-     "hike": 0.98
+     "hike": 0.978
     },
     "modal_side": "hike",
-    "modal_prob": 0.98
+    "modal_prob": 0.978
    },
    "kalshi": {
     "buckets": {
      "cut50": 0.005,
      "cut25": 0.005,
      "hold": 0.025,
-     "hike25": 0.955,
-     "hike50": 0.025
+     "hike25": 0.965,
+     "hike50": 0.015
     },
-    "expected_bps": 24.8,
+    "expected_bps": 24.5,
     "sum_prob": 1.015,
     "rollup": {
      "cut": 0.01,
@@ -41,7 +41,7 @@
    }
   },
   "agree": true,
-  "gap_hike_pt": 0.0
+  "gap_hike_pt": -0.2
  },
  {
   "meeting": "2027-01",
@@ -49,34 +49,34 @@
   "platforms": {
    "polymarket": {
     "buckets": {
-     "cut50": 0.0085,
-     "cut25": 0.014,
+     "cut50": 0.0105,
+     "cut25": 0.018,
      "hold": 0.425,
-     "hike25": 0.545,
-     "hike50": 0.0155
+     "hike25": 0.535,
+     "hike50": 0.014
     },
-    "expected_bps": 13.6,
-    "sum_prob": 1.008,
+    "expected_bps": 13.1,
+    "sum_prob": 1.0025,
     "rollup": {
-     "cut": 0.0225,
+     "cut": 0.0285,
      "hold": 0.425,
-     "hike": 0.5605
+     "hike": 0.549
     },
     "modal_side": "hike",
-    "modal_prob": 0.5605
+    "modal_prob": 0.549
    },
    "kalshi": {
     "buckets": {
-     "cut50": 0.005,
+     "cut50": 0.015,
      "cut25": 0.015,
      "hold": 0.405,
      "hike25": 0.565,
      "hike50": 0.025
     },
-    "expected_bps": 14.7,
-    "sum_prob": 1.015,
+    "expected_bps": 14.2,
+    "sum_prob": 1.025,
     "rollup": {
-     "cut": 0.02,
+     "cut": 0.03,
      "hold": 0.405,
      "hike": 0.59
     },
@@ -85,7 +85,7 @@
    }
   },
   "agree": true,
-  "gap_hike_pt": -2.9
+  "gap_hike_pt": -4.1
  },
  {
   "meeting": "2027-03",
@@ -94,42 +94,42 @@
    "polymarket": {
     "buckets": {
      "cut50": 0.0115,
-     "cut25": 0.041,
-     "hold": 0.38,
-     "hike25": 0.545,
-     "hike50": 0.0105
+     "cut25": 0.043,
+     "hold": 0.405,
+     "hike25": 0.515,
+     "hike50": 0.0125
     },
-    "expected_bps": 12.6,
-    "sum_prob": 0.988,
+    "expected_bps": 11.8,
+    "sum_prob": 0.987,
     "rollup": {
-     "cut": 0.0525,
-     "hold": 0.38,
-     "hike": 0.5555
+     "cut": 0.0545,
+     "hold": 0.405,
+     "hike": 0.5275
     },
     "modal_side": "hike",
-    "modal_prob": 0.5555
+    "modal_prob": 0.5275
    },
    "kalshi": {
     "buckets": {
      "cut50": 0.015,
      "cut25": 0.05,
-     "hold": 0.375,
-     "hike25": 0.56,
-     "hike50": 0.025
+     "hold": 0.39,
+     "hike25": 0.54,
+     "hike50": 0.015
     },
-    "expected_bps": 13.3,
-    "sum_prob": 1.025,
+    "expected_bps": 12.2,
+    "sum_prob": 1.01,
     "rollup": {
      "cut": 0.065,
-     "hold": 0.375,
-     "hike": 0.585
+     "hold": 0.39,
+     "hike": 0.555
     },
     "modal_side": "hike",
-    "modal_prob": 0.585
+    "modal_prob": 0.555
    }
   },
   "agree": true,
-  "gap_hike_pt": -2.9
+  "gap_hike_pt": -2.8
  },
  {
   "meeting": "2027-04",
@@ -137,21 +137,21 @@
   "platforms": {
    "polymarket": {
     "buckets": {
-     "cut50": 0.0335,
+     "cut50": 0.0325,
      "cut25": 0.1,
-     "hold": 0.655,
-     "hike25": 0.195,
-     "hike50": 0.0245
+     "hold": 0.635,
+     "hike25": 0.2,
+     "hike50": 0.0255
     },
-    "expected_bps": 1.9,
-    "sum_prob": 1.008,
+    "expected_bps": 2.1,
+    "sum_prob": 0.993,
     "rollup": {
-     "cut": 0.1335,
-     "hold": 0.655,
-     "hike": 0.2195
+     "cut": 0.1325,
+     "hold": 0.635,
+     "hike": 0.2255
     },
     "modal_side": "hold",
-    "modal_prob": 0.655
+    "modal_prob": 0.635
    },
    "kalshi": {
     "buckets": {
@@ -173,6 +173,6 @@
    }
   },
   "agree": true,
-  "gap_hike_pt": -1.5
+  "gap_hike_pt": -0.9
  }
 ]

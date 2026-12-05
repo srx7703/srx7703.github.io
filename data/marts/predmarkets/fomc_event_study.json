@@ -1680,6 +1680,46 @@
   }
  },
  {
+  "key": "jobs_2026-12-04",
+  "release": "jobs",
+  "date": "2026-12-04",
+  "t0_utc": "2026-12-04T13:30:00Z",
+  "title": "Employment Situation",
+  "meetings": [
+   "2026-12",
+   "2027-01"
+  ],
+  "primary": "KXPAYROLLS",
+  "consensus": 105.5,
+  "actual": -6.0,
+  "surprise": -111.5,
+  "hawkish_surprise": -111.5,
+  "secondary": {
+   "KXU3": {
+    "consensus": 4.106,
+    "actual": 4.0,
+    "surprise": -0.106,
+    "hawkish_surprise": 0.106
+   }
+  },
+  "n_strikes": 19,
+  "actual_from": "expiration_value",
+  "kalshi": {
+   "d_post": -1.75,
+   "d_close": -1.5,
+   "d_post_next1": -1.25,
+   "level_pre": 41.2,
+   "coverage": "10/10"
+  },
+  "polymarket": {
+   "d_post": -2.28,
+   "d_close": -2.8,
+   "d_post_next1": -1.17,
+   "level_pre": 41.4,
+   "coverage": "10/10"
+  }
+ },
+ {
   "key": "pce_2025-01-31",
   "release": "pce",
   "date": "2025-01-31",
