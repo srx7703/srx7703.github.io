@@ -1,15 +1,15 @@
 {
  "project": "fomc-markets",
- "generated_at": "2026-12-05T15:48:40+00:00",
+ "generated_at": "2026-12-06T15:50:10+00:00",
  "window": {
   "from": "2025-01-01",
-  "to": "2026-12-05"
+  "to": "2026-12-06"
  },
  "forward_from": "2026-09-24",
  "series": {
   "DFEDTARU": {
    "label": "Federal funds target range, upper bound",
-   "last": "2026-12-05"
+   "last": "2026-12-06"
   },
   "DGS2": {
    "label": "2-year Treasury yield",
@@ -40,13 +40,13 @@
  "overlay": {
   "coverage": {
    "polymarket": {
-    "days": 704,
-    "with_next2": 703,
+    "days": 705,
+    "with_next2": 704,
     "first_next2": "2025-01-01"
    },
    "kalshi": {
-    "days": 704,
-    "with_next2": 485,
+    "days": 705,
+    "with_next2": 486,
     "first_next2": "2025-08-05"
    }
   },
@@ -89,14 +89,14 @@
   },
   "forward": {
    "from": "2026-09-24",
-   "to": "2026-12-05",
+   "to": "2026-12-06",
    "n_days_2y": 46,
    "corr_daily_change_vs_2y": 0.737,
    "n_days_oil": 44,
    "corr_daily_change_vs_wti": 0.055,
    "wti_5pct_days": 7,
    "wti_5pct_same_direction": 4,
-   "n_days_both_platforms": 73,
+   "n_days_both_platforms": 74,
    "mean_abs_platform_gap_bps": 0.74,
    "share_days_gap_over_5bps": 0.0
   }
@@ -640,7 +640,7 @@
     "label": "Polymarket and Kalshi two-meeting expectations stay within 5 bps",
     "threshold": "share of days over 5 bps < 0.1",
     "min_n": 60,
-    "n": 73,
+    "n": 74,
     "value": 0.0,
     "status": "holding"
    }
@@ -655,7 +655,7 @@
   {
    "name": "Market data current",
    "status": "pass",
-   "detail": "DFEDTARU 2026-12-05, DGS2 2026-12-03, T5YIE 2026-12-04, T5YIFR 2026-12-04, DCOILWTICO 2026-12-01, DCOILBRENTEU 2026-12-01"
+   "detail": "DFEDTARU 2026-12-06, DGS2 2026-12-03, T5YIE 2026-12-04, T5YIFR 2026-12-04, DCOILWTICO 2026-12-01, DCOILBRENTEU 2026-12-01"
   },
   {
    "name": "Claims as first printed",
@@ -665,7 +665,7 @@
   {
    "name": "Rolling expectation coverage",
    "status": "pass",
-   "detail": "polymarket: 703/704 days; kalshi: 485/704 days"
+   "detail": "polymarket: 704/705 days; kalshi: 486/705 days"
   },
   {
    "name": "Release calendar ahead",
