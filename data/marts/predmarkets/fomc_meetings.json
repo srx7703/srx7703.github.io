@@ -5,17 +5,17 @@
   "platforms": {
    "polymarket": {
     "buckets": {
-     "cut50": 0.0015,
-     "cut25": 0.002,
-     "hold": 0.0185,
-     "hike25": 0.9655,
-     "hike50": 0.0125
+     "cut50": 0.0005,
+     "cut25": 0.0025,
+     "hold": 0.0155,
+     "hike25": 0.9665,
+     "hike50": 0.0115
     },
-    "expected_bps": 24.6,
-    "sum_prob": 1.0,
+    "expected_bps": 24.7,
+    "sum_prob": 0.9965,
     "rollup": {
-     "cut": 0.0035,
-     "hold": 0.0185,
+     "cut": 0.003,
+     "hold": 0.0155,
      "hike": 0.978
     },
     "modal_side": "hike",
@@ -50,16 +50,16 @@
    "polymarket": {
     "buckets": {
      "cut50": 0.0105,
-     "cut25": 0.018,
-     "hold": 0.425,
+     "cut25": 0.0165,
+     "hold": 0.405,
      "hike25": 0.535,
      "hike50": 0.014
     },
     "expected_bps": 13.1,
-    "sum_prob": 1.0025,
+    "sum_prob": 0.981,
     "rollup": {
-     "cut": 0.0285,
-     "hold": 0.425,
+     "cut": 0.027,
+     "hold": 0.405,
      "hike": 0.549
     },
     "modal_side": "hike",
@@ -69,15 +69,15 @@
     "buckets": {
      "cut50": 0.015,
      "cut25": 0.015,
-     "hold": 0.405,
+     "hold": 0.395,
      "hike25": 0.565,
      "hike50": 0.025
     },
     "expected_bps": 14.2,
-    "sum_prob": 1.025,
+    "sum_prob": 1.015,
     "rollup": {
      "cut": 0.03,
-     "hold": 0.405,
+     "hold": 0.395,
      "hike": 0.59
     },
     "modal_side": "hike",
@@ -94,16 +94,16 @@
    "polymarket": {
     "buckets": {
      "cut50": 0.0115,
-     "cut25": 0.043,
-     "hold": 0.405,
+     "cut25": 0.045,
+     "hold": 0.41,
      "hike25": 0.515,
      "hike50": 0.0125
     },
     "expected_bps": 11.8,
-    "sum_prob": 0.987,
+    "sum_prob": 0.994,
     "rollup": {
-     "cut": 0.0545,
-     "hold": 0.405,
+     "cut": 0.0565,
+     "hold": 0.41,
      "hike": 0.5275
     },
     "modal_side": "hike",
@@ -112,15 +112,15 @@
    "kalshi": {
     "buckets": {
      "cut50": 0.015,
-     "cut25": 0.05,
+     "cut25": 0.045,
      "hold": 0.39,
      "hike25": 0.54,
      "hike50": 0.015
     },
-    "expected_bps": 12.2,
-    "sum_prob": 1.01,
+    "expected_bps": 12.4,
+    "sum_prob": 1.005,
     "rollup": {
-     "cut": 0.065,
+     "cut": 0.06,
      "hold": 0.39,
      "hike": 0.555
     },
@@ -141,14 +141,14 @@
      "cut25": 0.1,
      "hold": 0.635,
      "hike25": 0.2,
-     "hike50": 0.0255
+     "hike50": 0.0245
     },
     "expected_bps": 2.1,
-    "sum_prob": 0.993,
+    "sum_prob": 0.992,
     "rollup": {
      "cut": 0.1325,
      "hold": 0.635,
-     "hike": 0.2255
+     "hike": 0.2245
     },
     "modal_side": "hold",
     "modal_prob": 0.635
@@ -173,6 +173,6 @@
    }
   },
   "agree": true,
-  "gap_hike_pt": -0.9
+  "gap_hike_pt": -1.0
  }
 ]
