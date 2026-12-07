@@ -1,12 +1,12 @@
 {
- "generated_at": "2026-12-04T15:25:17.390763+00:00",
+ "generated_at": "2026-12-07T20:16:39.289978+00:00",
  "track": "power",
  "label": "Data-center power",
  "years": [
   2026,
   2027
  ],
- "as_of_price": "2026-12-04T15:23:16+00:00",
+ "as_of_price": "2026-12-07T20:14:38+00:00",
  "as_of_estimates": "2026-11-30T20:34:05+00:00",
  "as_of_fx": "2026-11-23",
  "n_listings": 30,
@@ -16,24 +16,24 @@
  "n_thin": 0,
  "n_nm": 3,
  "n_stale_prices": 0,
- "median_fwd_pe_this": 21.846493394591043,
- "median_fwd_pe_next": 18.957958355079132,
- "p25_fwd_pe_this": 19.43961429397396,
- "p75_fwd_pe_this": 24.921620051997138,
- "iqr_fwd_pe_this": 5.482005758023178,
+ "median_fwd_pe_this": 21.544050899536828,
+ "median_fwd_pe_next": 18.535718787991197,
+ "p25_fwd_pe_this": 19.070045012620632,
+ "p75_fwd_pe_this": 24.02541254434864,
+ "iqr_fwd_pe_this": 4.955367531728008,
  "median_growth": 0.1907059482094251,
- "median_trailing_pe": 29.121825903251388,
+ "median_trailing_pe": 28.474075389902193,
  "cheapest": {
   "ticker": "EOSE",
   "name": "Eos Energy",
-  "fwd_pe_2026": 2.694712204736534,
+  "fwd_pe_2026": 2.4252409842628806,
   "growth": null,
   "coverage": "covered"
  },
  "priciest": {
   "ticker": "TSLA",
   "name": "Tesla",
-  "fwd_pe_2026": 237.10851179526338,
+  "fwd_pe_2026": 213.64235882128352,
   "growth": 0.25170941654229284,
   "coverage": "covered"
  },
