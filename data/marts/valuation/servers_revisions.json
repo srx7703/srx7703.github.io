@@ -23,6 +23,13 @@
  {
   "ticker": "DELL",
   "name": "Dell Technologies",
+  "as_of": "2026-09-08",
+  "year": 2027,
+  "eps": 24.767964999999997
+ },
+ {
+  "ticker": "DELL",
+  "name": "Dell Technologies",
   "as_of": "2026-09-17",
   "year": 2027,
   "eps": 24.765325833333332
@@ -38,6 +45,13 @@
   "ticker": "DELL",
   "name": "Dell Technologies",
   "as_of": "2026-10-01",
+  "year": 2027,
+  "eps": 24.76892333333333
+ },
+ {
+  "ticker": "DELL",
+  "name": "Dell Technologies",
+  "as_of": "2026-10-08",
   "year": 2027,
   "eps": 24.76892333333333
  },
@@ -61,6 +75,13 @@
   "as_of": "2026-10-31",
   "year": 2027,
   "eps": 28.00960583333333
+ },
+ {
+  "ticker": "DELL",
+  "name": "Dell Technologies",
+  "as_of": "2026-11-07",
+  "year": 2027,
+  "eps": 28.01068583333333
  },
  {
   "ticker": "DELL",
@@ -102,14 +123,21 @@
   "name": "Dell Technologies",
   "as_of": "2026-11-30",
   "year": 2026,
-  "eps": 28.235756666666667
+  "eps": 28.23516083333333
  },
  {
   "ticker": "DELL",
   "name": "Dell Technologies",
   "as_of": "2026-11-30",
   "year": 2027,
-  "eps": 30.4376475
+  "eps": 28.57884083333333
+ },
+ {
+  "ticker": "DELL",
+  "name": "Dell Technologies",
+  "as_of": "2026-12-07",
+  "year": 2027,
+  "eps": 30.438376666666667
  },
  {
   "ticker": "HPE",
@@ -135,6 +163,13 @@
  {
   "ticker": "HPE",
   "name": "Hewlett Packard Enterprise",
+  "as_of": "2026-09-08",
+  "year": 2027,
+  "eps": 4.659431666666667
+ },
+ {
+  "ticker": "HPE",
+  "name": "Hewlett Packard Enterprise",
   "as_of": "2026-09-17",
   "year": 2026,
   "eps": 3.951443333333333
@@ -156,6 +191,13 @@
  {
   "ticker": "HPE",
   "name": "Hewlett Packard Enterprise",
+  "as_of": "2026-10-08",
+  "year": 2027,
+  "eps": 4.805198333333333
+ },
+ {
+  "ticker": "HPE",
+  "name": "Hewlett Packard Enterprise",
   "as_of": "2026-10-17",
   "year": 2026,
   "eps": 3.9732216666666664
@@ -173,6 +215,13 @@
   "as_of": "2026-10-31",
   "year": 2027,
   "eps": 4.805198333333333
+ },
+ {
+  "ticker": "HPE",
+  "name": "Hewlett Packard Enterprise",
+  "as_of": "2026-11-07",
+  "year": 2027,
+  "eps": 4.858795000000001
  },
  {
   "ticker": "HPE",
@@ -207,14 +256,21 @@
   "name": "Hewlett Packard Enterprise",
   "as_of": "2026-11-30",
   "year": 2026,
-  "eps": 4.189963333333334
+  "eps": 4.175050000000001
  },
  {
   "ticker": "HPE",
   "name": "Hewlett Packard Enterprise",
   "as_of": "2026-11-30",
   "year": 2027,
-  "eps": 5.403410000000001
+  "eps": 5.328843333333334
+ },
+ {
+  "ticker": "HPE",
+  "name": "Hewlett Packard Enterprise",
+  "as_of": "2026-12-07",
+  "year": 2027,
+  "eps": 5.363431666666667
  },
  {
   "ticker": "SMCI",
@@ -234,6 +290,13 @@
   "ticker": "SMCI",
   "name": "Super Micro Computer",
   "as_of": "2026-09-01",
+  "year": 2027,
+  "eps": 4.81848
+ },
+ {
+  "ticker": "SMCI",
+  "name": "Super Micro Computer",
+  "as_of": "2026-09-08",
   "year": 2027,
   "eps": 4.81848
  },
@@ -261,6 +324,13 @@
  {
   "ticker": "SMCI",
   "name": "Super Micro Computer",
+  "as_of": "2026-10-08",
+  "year": 2027,
+  "eps": 4.818185
+ },
+ {
+  "ticker": "SMCI",
+  "name": "Super Micro Computer",
   "as_of": "2026-10-17",
   "year": 2027,
   "eps": 4.818185
@@ -276,6 +346,13 @@
   "ticker": "SMCI",
   "name": "Super Micro Computer",
   "as_of": "2026-10-31",
+  "year": 2027,
+  "eps": 5.124065
+ },
+ {
+  "ticker": "SMCI",
+  "name": "Super Micro Computer",
+  "as_of": "2026-11-07",
   "year": 2027,
   "eps": 5.124065
  },
@@ -329,6 +406,13 @@
   "eps": 6.73368
  },
  {
+  "ticker": "SMCI",
+  "name": "Super Micro Computer",
+  "as_of": "2026-12-07",
+  "year": 2027,
+  "eps": 6.73368
+ },
+ {
   "ticker": "0992.HK",
   "name": "Lenovo Group",
   "as_of": "2026-08-18",
@@ -346,6 +430,13 @@
   "ticker": "0992.HK",
   "name": "Lenovo Group",
   "as_of": "2026-09-01",
+  "year": 2027,
+  "eps": 0.3596825
+ },
+ {
+  "ticker": "0992.HK",
+  "name": "Lenovo Group",
+  "as_of": "2026-09-08",
   "year": 2027,
   "eps": 0.3596825
  },
@@ -373,6 +464,13 @@
  {
   "ticker": "0992.HK",
   "name": "Lenovo Group",
+  "as_of": "2026-10-08",
+  "year": 2027,
+  "eps": 0.3596825
+ },
+ {
+  "ticker": "0992.HK",
+  "name": "Lenovo Group",
   "as_of": "2026-10-17",
   "year": 2027,
   "eps": 0.3596825
@@ -388,6 +486,13 @@
   "ticker": "0992.HK",
   "name": "Lenovo Group",
   "as_of": "2026-10-31",
+  "year": 2027,
+  "eps": 0.33609000000000006
+ },
+ {
+  "ticker": "0992.HK",
+  "name": "Lenovo Group",
+  "as_of": "2026-11-07",
   "year": 2027,
   "eps": 0.33609000000000006
  },
@@ -431,12 +536,19 @@
   "name": "Lenovo Group",
   "as_of": "2026-11-30",
   "year": 2026,
-  "eps": 0.29253
+  "eps": 0.21387
  },
  {
   "ticker": "0992.HK",
   "name": "Lenovo Group",
   "as_of": "2026-11-30",
+  "year": 2027,
+  "eps": 0.33609000000000006
+ },
+ {
+  "ticker": "0992.HK",
+  "name": "Lenovo Group",
+  "as_of": "2026-12-07",
   "year": 2027,
   "eps": 0.3736425
  },
@@ -464,6 +576,13 @@
  {
   "ticker": "PENG",
   "name": "Penguin Solutions",
+  "as_of": "2026-09-08",
+  "year": 2027,
+  "eps": 3.5412799999999995
+ },
+ {
+  "ticker": "PENG",
+  "name": "Penguin Solutions",
   "as_of": "2026-09-17",
   "year": 2027,
   "eps": 3.5412799999999995
@@ -485,6 +604,13 @@
  {
   "ticker": "PENG",
   "name": "Penguin Solutions",
+  "as_of": "2026-10-08",
+  "year": 2027,
+  "eps": 3.5412799999999995
+ },
+ {
+  "ticker": "PENG",
+  "name": "Penguin Solutions",
   "as_of": "2026-10-17",
   "year": 2027,
   "eps": 4.791
@@ -500,6 +626,13 @@
   "ticker": "PENG",
   "name": "Penguin Solutions",
   "as_of": "2026-10-31",
+  "year": 2027,
+  "eps": 4.791
+ },
+ {
+  "ticker": "PENG",
+  "name": "Penguin Solutions",
+  "as_of": "2026-11-07",
   "year": 2027,
   "eps": 4.791
  },
@@ -549,6 +682,13 @@
   "ticker": "PENG",
   "name": "Penguin Solutions",
   "as_of": "2026-11-30",
+  "year": 2027,
+  "eps": 4.791
+ },
+ {
+  "ticker": "PENG",
+  "name": "Penguin Solutions",
+  "as_of": "2026-12-07",
   "year": 2027,
   "eps": 4.791
  },
@@ -597,6 +737,20 @@
  {
   "ticker": "2382.TW",
   "name": "Quanta Computer",
+  "as_of": "2026-09-08",
+  "year": 2026,
+  "eps": 26.63546
+ },
+ {
+  "ticker": "2382.TW",
+  "name": "Quanta Computer",
+  "as_of": "2026-09-08",
+  "year": 2027,
+  "eps": 31.93112
+ },
+ {
+  "ticker": "2382.TW",
+  "name": "Quanta Computer",
   "as_of": "2026-09-17",
   "year": 2026,
   "eps": 26.63546
@@ -633,6 +787,20 @@
   "ticker": "2382.TW",
   "name": "Quanta Computer",
   "as_of": "2026-10-01",
+  "year": 2027,
+  "eps": 31.98112
+ },
+ {
+  "ticker": "2382.TW",
+  "name": "Quanta Computer",
+  "as_of": "2026-10-08",
+  "year": 2026,
+  "eps": 26.72768
+ },
+ {
+  "ticker": "2382.TW",
+  "name": "Quanta Computer",
+  "as_of": "2026-10-08",
   "year": 2027,
   "eps": 31.98112
  },
@@ -675,6 +843,20 @@
   "ticker": "2382.TW",
   "name": "Quanta Computer",
   "as_of": "2026-10-31",
+  "year": 2027,
+  "eps": 32.1789
+ },
+ {
+  "ticker": "2382.TW",
+  "name": "Quanta Computer",
+  "as_of": "2026-11-07",
+  "year": 2026,
+  "eps": 26.89157
+ },
+ {
+  "ticker": "2382.TW",
+  "name": "Quanta Computer",
+  "as_of": "2026-11-07",
   "year": 2027,
   "eps": 32.1789
  },
@@ -735,6 +917,20 @@
   "eps": 31.70253
  },
  {
+  "ticker": "2382.TW",
+  "name": "Quanta Computer",
+  "as_of": "2026-12-07",
+  "year": 2026,
+  "eps": 26.3747
+ },
+ {
+  "ticker": "2382.TW",
+  "name": "Quanta Computer",
+  "as_of": "2026-12-07",
+  "year": 2027,
+  "eps": 31.70253
+ },
+ {
   "ticker": "6669.TW",
   "name": "Wiwynn",
   "as_of": "2026-08-18",
@@ -773,6 +969,20 @@
   "ticker": "6669.TW",
   "name": "Wiwynn",
   "as_of": "2026-09-01",
+  "year": 2027,
+  "eps": 178.55547
+ },
+ {
+  "ticker": "6669.TW",
+  "name": "Wiwynn",
+  "as_of": "2026-09-08",
+  "year": 2026,
+  "eps": 120.34276
+ },
+ {
+  "ticker": "6669.TW",
+  "name": "Wiwynn",
+  "as_of": "2026-09-08",
   "year": 2027,
   "eps": 178.55547
  },
@@ -821,6 +1031,20 @@
  {
   "ticker": "6669.TW",
   "name": "Wiwynn",
+  "as_of": "2026-10-08",
+  "year": 2026,
+  "eps": 121.12488
+ },
+ {
+  "ticker": "6669.TW",
+  "name": "Wiwynn",
+  "as_of": "2026-10-08",
+  "year": 2027,
+  "eps": 178.55545
+ },
+ {
+  "ticker": "6669.TW",
+  "name": "Wiwynn",
   "as_of": "2026-10-17",
   "year": 2026,
   "eps": 122.09263
@@ -857,6 +1081,20 @@
   "ticker": "6669.TW",
   "name": "Wiwynn",
   "as_of": "2026-10-31",
+  "year": 2027,
+  "eps": 187.02715
+ },
+ {
+  "ticker": "6669.TW",
+  "name": "Wiwynn",
+  "as_of": "2026-11-07",
+  "year": 2026,
+  "eps": 132.75237
+ },
+ {
+  "ticker": "6669.TW",
+  "name": "Wiwynn",
+  "as_of": "2026-11-07",
   "year": 2027,
   "eps": 187.02715
  },
@@ -914,6 +1152,20 @@
   "name": "Wiwynn",
   "as_of": "2026-11-30",
   "year": 2027,
+  "eps": 195.01456
+ },
+ {
+  "ticker": "6669.TW",
+  "name": "Wiwynn",
+  "as_of": "2026-12-07",
+  "year": 2026,
+  "eps": 134.37013
+ },
+ {
+  "ticker": "6669.TW",
+  "name": "Wiwynn",
+  "as_of": "2026-12-07",
+  "year": 2027,
   "eps": 195.66345
  },
  {
@@ -961,6 +1213,20 @@
  {
   "ticker": "3231.TW",
   "name": "Wistron",
+  "as_of": "2026-09-08",
+  "year": 2026,
+  "eps": 17.42424
+ },
+ {
+  "ticker": "3231.TW",
+  "name": "Wistron",
+  "as_of": "2026-09-08",
+  "year": 2027,
+  "eps": 23.46078
+ },
+ {
+  "ticker": "3231.TW",
+  "name": "Wistron",
   "as_of": "2026-09-17",
   "year": 2026,
   "eps": 17.08918
@@ -1003,6 +1269,20 @@
  {
   "ticker": "3231.TW",
   "name": "Wistron",
+  "as_of": "2026-10-08",
+  "year": 2026,
+  "eps": 17.2788
+ },
+ {
+  "ticker": "3231.TW",
+  "name": "Wistron",
+  "as_of": "2026-10-08",
+  "year": 2027,
+  "eps": 24.22992
+ },
+ {
+  "ticker": "3231.TW",
+  "name": "Wistron",
   "as_of": "2026-10-17",
   "year": 2026,
   "eps": 17.2788
@@ -1041,6 +1321,20 @@
   "as_of": "2026-10-31",
   "year": 2027,
   "eps": 24.66192
+ },
+ {
+  "ticker": "3231.TW",
+  "name": "Wistron",
+  "as_of": "2026-11-07",
+  "year": 2026,
+  "eps": 17.32803
+ },
+ {
+  "ticker": "3231.TW",
+  "name": "Wistron",
+  "as_of": "2026-11-07",
+  "year": 2027,
+  "eps": 24.71525
  },
  {
   "ticker": "3231.TW",
@@ -1099,6 +1393,20 @@
   "eps": 28.41102
  },
  {
+  "ticker": "3231.TW",
+  "name": "Wistron",
+  "as_of": "2026-12-07",
+  "year": 2026,
+  "eps": 18.92521
+ },
+ {
+  "ticker": "3231.TW",
+  "name": "Wistron",
+  "as_of": "2026-12-07",
+  "year": 2027,
+  "eps": 28.52968
+ },
+ {
   "ticker": "2356.TW",
   "name": "Inventec",
   "as_of": "2026-08-18",
@@ -1137,6 +1445,20 @@
   "ticker": "2356.TW",
   "name": "Inventec",
   "as_of": "2026-09-01",
+  "year": 2027,
+  "eps": 4.37652
+ },
+ {
+  "ticker": "2356.TW",
+  "name": "Inventec",
+  "as_of": "2026-09-08",
+  "year": 2026,
+  "eps": 3.71581
+ },
+ {
+  "ticker": "2356.TW",
+  "name": "Inventec",
+  "as_of": "2026-09-08",
   "year": 2027,
   "eps": 4.37652
  },
@@ -1185,6 +1507,20 @@
  {
   "ticker": "2356.TW",
   "name": "Inventec",
+  "as_of": "2026-10-08",
+  "year": 2026,
+  "eps": 3.41323
+ },
+ {
+  "ticker": "2356.TW",
+  "name": "Inventec",
+  "as_of": "2026-10-08",
+  "year": 2027,
+  "eps": 4.34527
+ },
+ {
+  "ticker": "2356.TW",
+  "name": "Inventec",
   "as_of": "2026-10-17",
   "year": 2026,
   "eps": 3.62318
@@ -1221,6 +1557,20 @@
   "ticker": "2356.TW",
   "name": "Inventec",
   "as_of": "2026-10-31",
+  "year": 2027,
+  "eps": 4.36402
+ },
+ {
+  "ticker": "2356.TW",
+  "name": "Inventec",
+  "as_of": "2026-11-07",
+  "year": 2026,
+  "eps": 3.62318
+ },
+ {
+  "ticker": "2356.TW",
+  "name": "Inventec",
+  "as_of": "2026-11-07",
   "year": 2027,
   "eps": 4.36402
  },
@@ -1270,13 +1620,27 @@
   "ticker": "2356.TW",
   "name": "Inventec",
   "as_of": "2026-11-30",
+  "year": 2026,
+  "eps": 3.6645
+ },
+ {
+  "ticker": "2356.TW",
+  "name": "Inventec",
+  "as_of": "2026-11-30",
+  "year": 2027,
+  "eps": 4.39192
+ },
+ {
+  "ticker": "2356.TW",
+  "name": "Inventec",
+  "as_of": "2026-12-07",
   "year": 2026,
   "eps": 3.23684
  },
  {
   "ticker": "2356.TW",
   "name": "Inventec",
-  "as_of": "2026-11-30",
+  "as_of": "2026-12-07",
   "year": 2027,
   "eps": 4.10023
  },
@@ -1325,6 +1689,20 @@
  {
   "ticker": "2317.TW",
   "name": "Hon Hai Precision (Foxconn)",
+  "as_of": "2026-09-08",
+  "year": 2026,
+  "eps": 18.58457
+ },
+ {
+  "ticker": "2317.TW",
+  "name": "Hon Hai Precision (Foxconn)",
+  "as_of": "2026-09-08",
+  "year": 2027,
+  "eps": 23.12527
+ },
+ {
+  "ticker": "2317.TW",
+  "name": "Hon Hai Precision (Foxconn)",
   "as_of": "2026-09-17",
   "year": 2026,
   "eps": 18.58457
@@ -1367,6 +1745,20 @@
  {
   "ticker": "2317.TW",
   "name": "Hon Hai Precision (Foxconn)",
+  "as_of": "2026-10-08",
+  "year": 2026,
+  "eps": 18.60986
+ },
+ {
+  "ticker": "2317.TW",
+  "name": "Hon Hai Precision (Foxconn)",
+  "as_of": "2026-10-08",
+  "year": 2027,
+  "eps": 23.12632
+ },
+ {
+  "ticker": "2317.TW",
+  "name": "Hon Hai Precision (Foxconn)",
   "as_of": "2026-10-17",
   "year": 2026,
   "eps": 18.60986
@@ -1405,6 +1797,20 @@
   "as_of": "2026-10-31",
   "year": 2027,
   "eps": 23.12211
+ },
+ {
+  "ticker": "2317.TW",
+  "name": "Hon Hai Precision (Foxconn)",
+  "as_of": "2026-11-07",
+  "year": 2026,
+  "eps": 18.39356
+ },
+ {
+  "ticker": "2317.TW",
+  "name": "Hon Hai Precision (Foxconn)",
+  "as_of": "2026-11-07",
+  "year": 2027,
+  "eps": 23.22106
  },
  {
   "ticker": "2317.TW",
@@ -1463,6 +1869,20 @@
   "eps": 24.35922
  },
  {
+  "ticker": "2317.TW",
+  "name": "Hon Hai Precision (Foxconn)",
+  "as_of": "2026-12-07",
+  "year": 2026,
+  "eps": 19.42533
+ },
+ {
+  "ticker": "2317.TW",
+  "name": "Hon Hai Precision (Foxconn)",
+  "as_of": "2026-12-07",
+  "year": 2027,
+  "eps": 24.36448
+ },
+ {
   "ticker": "2376.TW",
   "name": "Gigabyte",
   "as_of": "2026-08-18",
@@ -1501,6 +1921,20 @@
   "ticker": "2376.TW",
   "name": "Gigabyte",
   "as_of": "2026-09-01",
+  "year": 2027,
+  "eps": 37.25418
+ },
+ {
+  "ticker": "2376.TW",
+  "name": "Gigabyte",
+  "as_of": "2026-09-08",
+  "year": 2026,
+  "eps": 33.85612
+ },
+ {
+  "ticker": "2376.TW",
+  "name": "Gigabyte",
+  "as_of": "2026-09-08",
   "year": 2027,
   "eps": 37.25418
  },
@@ -1549,6 +1983,20 @@
  {
   "ticker": "2376.TW",
   "name": "Gigabyte",
+  "as_of": "2026-10-08",
+  "year": 2026,
+  "eps": 34.42047
+ },
+ {
+  "ticker": "2376.TW",
+  "name": "Gigabyte",
+  "as_of": "2026-10-08",
+  "year": 2027,
+  "eps": 37.48218
+ },
+ {
+  "ticker": "2376.TW",
+  "name": "Gigabyte",
   "as_of": "2026-10-17",
   "year": 2026,
   "eps": 34.6216
@@ -1587,6 +2035,20 @@
   "as_of": "2026-10-31",
   "year": 2027,
   "eps": 37.33618
+ },
+ {
+  "ticker": "2376.TW",
+  "name": "Gigabyte",
+  "as_of": "2026-11-07",
+  "year": 2026,
+  "eps": 34.6841
+ },
+ {
+  "ticker": "2376.TW",
+  "name": "Gigabyte",
+  "as_of": "2026-11-07",
+  "year": 2027,
+  "eps": 37.34818
  },
  {
   "ticker": "2376.TW",
@@ -1645,6 +2107,20 @@
   "eps": 39.55
  },
  {
+  "ticker": "2376.TW",
+  "name": "Gigabyte",
+  "as_of": "2026-12-07",
+  "year": 2026,
+  "eps": 42.01432
+ },
+ {
+  "ticker": "2376.TW",
+  "name": "Gigabyte",
+  "as_of": "2026-12-07",
+  "year": 2027,
+  "eps": 39.73309
+ },
+ {
   "ticker": "2357.TW",
   "name": "ASUS",
   "as_of": "2026-08-18",
@@ -1689,6 +2165,20 @@
  {
   "ticker": "2357.TW",
   "name": "ASUS",
+  "as_of": "2026-09-08",
+  "year": 2026,
+  "eps": 78.07672
+ },
+ {
+  "ticker": "2357.TW",
+  "name": "ASUS",
+  "as_of": "2026-09-08",
+  "year": 2027,
+  "eps": 73.69217
+ },
+ {
+  "ticker": "2357.TW",
+  "name": "ASUS",
   "as_of": "2026-09-17",
   "year": 2026,
   "eps": 76.6964
@@ -1725,6 +2215,20 @@
   "ticker": "2357.TW",
   "name": "ASUS",
   "as_of": "2026-10-01",
+  "year": 2027,
+  "eps": 74.913
+ },
+ {
+  "ticker": "2357.TW",
+  "name": "ASUS",
+  "as_of": "2026-10-08",
+  "year": 2026,
+  "eps": 76.6964
+ },
+ {
+  "ticker": "2357.TW",
+  "name": "ASUS",
+  "as_of": "2026-10-08",
   "year": 2027,
   "eps": 74.913
  },
@@ -1773,6 +2277,20 @@
  {
   "ticker": "2357.TW",
   "name": "ASUS",
+  "as_of": "2026-11-07",
+  "year": 2026,
+  "eps": 77.48095
+ },
+ {
+  "ticker": "2357.TW",
+  "name": "ASUS",
+  "as_of": "2026-11-07",
+  "year": 2027,
+  "eps": 76.08717
+ },
+ {
+  "ticker": "2357.TW",
+  "name": "ASUS",
   "as_of": "2026-11-09",
   "year": 2026,
   "eps": 77.4755
@@ -1816,13 +2334,27 @@
   "ticker": "2357.TW",
   "name": "ASUS",
   "as_of": "2026-11-30",
+  "year": 2026,
+  "eps": 77.4755
+ },
+ {
+  "ticker": "2357.TW",
+  "name": "ASUS",
+  "as_of": "2026-11-30",
+  "year": 2027,
+  "eps": 76.08883
+ },
+ {
+  "ticker": "2357.TW",
+  "name": "ASUS",
+  "as_of": "2026-12-07",
   "year": 2026,
   "eps": 89.04745
  },
  {
   "ticker": "2357.TW",
   "name": "ASUS",
-  "as_of": "2026-11-30",
+  "as_of": "2026-12-07",
   "year": 2027,
   "eps": 80.62929
  },
@@ -1871,6 +2403,20 @@
  {
   "ticker": "3706.TW",
   "name": "MiTAC Holdings",
+  "as_of": "2026-09-08",
+  "year": 2026,
+  "eps": 5.90227
+ },
+ {
+  "ticker": "3706.TW",
+  "name": "MiTAC Holdings",
+  "as_of": "2026-09-08",
+  "year": 2027,
+  "eps": 7.86364
+ },
+ {
+  "ticker": "3706.TW",
+  "name": "MiTAC Holdings",
   "as_of": "2026-09-17",
   "year": 2026,
   "eps": 5.73939
@@ -1913,6 +2459,20 @@
  {
   "ticker": "3706.TW",
   "name": "MiTAC Holdings",
+  "as_of": "2026-10-08",
+  "year": 2026,
+  "eps": 5.90204
+ },
+ {
+  "ticker": "3706.TW",
+  "name": "MiTAC Holdings",
+  "as_of": "2026-10-08",
+  "year": 2027,
+  "eps": 7.86394
+ },
+ {
+  "ticker": "3706.TW",
+  "name": "MiTAC Holdings",
   "as_of": "2026-10-17",
   "year": 2026,
   "eps": 5.90227
@@ -1949,6 +2509,20 @@
   "ticker": "3706.TW",
   "name": "MiTAC Holdings",
   "as_of": "2026-10-31",
+  "year": 2027,
+  "eps": 7.86394
+ },
+ {
+  "ticker": "3706.TW",
+  "name": "MiTAC Holdings",
+  "as_of": "2026-11-07",
+  "year": 2026,
+  "eps": 5.90204
+ },
+ {
+  "ticker": "3706.TW",
+  "name": "MiTAC Holdings",
+  "as_of": "2026-11-07",
   "year": 2027,
   "eps": 7.86394
  },
@@ -1998,13 +2572,27 @@
   "ticker": "3706.TW",
   "name": "MiTAC Holdings",
   "as_of": "2026-11-30",
+  "year": 2026,
+  "eps": 5.90204
+ },
+ {
+  "ticker": "3706.TW",
+  "name": "MiTAC Holdings",
+  "as_of": "2026-11-30",
+  "year": 2027,
+  "eps": 7.86394
+ },
+ {
+  "ticker": "3706.TW",
+  "name": "MiTAC Holdings",
+  "as_of": "2026-12-07",
   "year": 2026,
   "eps": 5.88954
  },
  {
   "ticker": "3706.TW",
   "name": "MiTAC Holdings",
-  "as_of": "2026-11-30",
+  "as_of": "2026-12-07",
   "year": 2027,
   "eps": 7.84394
  },
@@ -2053,6 +2641,20 @@
  {
   "ticker": "4938.TW",
   "name": "Pegatron",
+  "as_of": "2026-09-08",
+  "year": 2026,
+  "eps": 5.57863
+ },
+ {
+  "ticker": "4938.TW",
+  "name": "Pegatron",
+  "as_of": "2026-09-08",
+  "year": 2027,
+  "eps": 7.15794
+ },
+ {
+  "ticker": "4938.TW",
+  "name": "Pegatron",
   "as_of": "2026-09-17",
   "year": 2026,
   "eps": 5.65238
@@ -2095,6 +2697,20 @@
  {
   "ticker": "4938.TW",
   "name": "Pegatron",
+  "as_of": "2026-10-08",
+  "year": 2026,
+  "eps": 5.65238
+ },
+ {
+  "ticker": "4938.TW",
+  "name": "Pegatron",
+  "as_of": "2026-10-08",
+  "year": 2027,
+  "eps": 7.22044
+ },
+ {
+  "ticker": "4938.TW",
+  "name": "Pegatron",
   "as_of": "2026-10-17",
   "year": 2026,
   "eps": 5.78988
@@ -2131,6 +2747,20 @@
   "ticker": "4938.TW",
   "name": "Pegatron",
   "as_of": "2026-10-31",
+  "year": 2027,
+  "eps": 7.43919
+ },
+ {
+  "ticker": "4938.TW",
+  "name": "Pegatron",
+  "as_of": "2026-11-07",
+  "year": 2026,
+  "eps": 5.78988
+ },
+ {
+  "ticker": "4938.TW",
+  "name": "Pegatron",
+  "as_of": "2026-11-07",
   "year": 2027,
   "eps": 7.43919
  },
@@ -2180,13 +2810,27 @@
   "ticker": "4938.TW",
   "name": "Pegatron",
   "as_of": "2026-11-30",
+  "year": 2026,
+  "eps": 5.8084
+ },
+ {
+  "ticker": "4938.TW",
+  "name": "Pegatron",
+  "as_of": "2026-11-30",
+  "year": 2027,
+  "eps": 7.63268
+ },
+ {
+  "ticker": "4938.TW",
+  "name": "Pegatron",
+  "as_of": "2026-12-07",
   "year": 2026,
   "eps": 5.38
  },
  {
   "ticker": "4938.TW",
   "name": "Pegatron",
-  "as_of": "2026-11-30",
+  "as_of": "2026-12-07",
   "year": 2027,
   "eps": 8.3558
  },
@@ -2359,6 +3003,20 @@
   "eps": 4.1915
  },
  {
+  "ticker": "601138.SS",
+  "name": "Foxconn Industrial Internet",
+  "as_of": "2026-12-07",
+  "year": 2026,
+  "eps": 3.073
+ },
+ {
+  "ticker": "601138.SS",
+  "name": "Foxconn Industrial Internet",
+  "as_of": "2026-12-07",
+  "year": 2027,
+  "eps": 4.182733333333333
+ },
+ {
   "ticker": "CLS",
   "name": "Celestica",
   "as_of": "2026-08-18",
@@ -2397,6 +3055,20 @@
   "ticker": "CLS",
   "name": "Celestica",
   "as_of": "2026-09-01",
+  "year": 2027,
+  "eps": 19.36053
+ },
+ {
+  "ticker": "CLS",
+  "name": "Celestica",
+  "as_of": "2026-09-08",
+  "year": 2026,
+  "eps": 11.21741
+ },
+ {
+  "ticker": "CLS",
+  "name": "Celestica",
+  "as_of": "2026-09-08",
   "year": 2027,
   "eps": 19.36053
  },
@@ -2445,6 +3117,20 @@
  {
   "ticker": "CLS",
   "name": "Celestica",
+  "as_of": "2026-10-08",
+  "year": 2026,
+  "eps": 11.20528
+ },
+ {
+  "ticker": "CLS",
+  "name": "Celestica",
+  "as_of": "2026-10-08",
+  "year": 2027,
+  "eps": 19.36053
+ },
+ {
+  "ticker": "CLS",
+  "name": "Celestica",
   "as_of": "2026-10-17",
   "year": 2026,
   "eps": 11.18019
@@ -2483,6 +3169,20 @@
   "as_of": "2026-10-31",
   "year": 2027,
   "eps": 19.45424
+ },
+ {
+  "ticker": "CLS",
+  "name": "Celestica",
+  "as_of": "2026-11-07",
+  "year": 2026,
+  "eps": 11.55552
+ },
+ {
+  "ticker": "CLS",
+  "name": "Celestica",
+  "as_of": "2026-11-07",
+  "year": 2027,
+  "eps": 21.75911
  },
  {
   "ticker": "CLS",
@@ -2541,6 +3241,20 @@
   "eps": 21.78264
  },
  {
+  "ticker": "CLS",
+  "name": "Celestica",
+  "as_of": "2026-12-07",
+  "year": 2026,
+  "eps": 11.57184
+ },
+ {
+  "ticker": "CLS",
+  "name": "Celestica",
+  "as_of": "2026-12-07",
+  "year": 2027,
+  "eps": 21.78264
+ },
+ {
   "ticker": "FLEX",
   "name": "Flex",
   "as_of": "2026-08-18",
@@ -2558,6 +3272,13 @@
   "ticker": "FLEX",
   "name": "Flex",
   "as_of": "2026-09-01",
+  "year": 2027,
+  "eps": 6.514415
+ },
+ {
+  "ticker": "FLEX",
+  "name": "Flex",
+  "as_of": "2026-09-08",
   "year": 2027,
   "eps": 6.514415
  },
@@ -2585,6 +3306,13 @@
  {
   "ticker": "FLEX",
   "name": "Flex",
+  "as_of": "2026-10-08",
+  "year": 2027,
+  "eps": 6.514415
+ },
+ {
+  "ticker": "FLEX",
+  "name": "Flex",
   "as_of": "2026-10-17",
   "year": 2027,
   "eps": 6.4710125000000005
@@ -2600,6 +3328,13 @@
   "ticker": "FLEX",
   "name": "Flex",
   "as_of": "2026-10-31",
+  "year": 2027,
+  "eps": 6.69125
+ },
+ {
+  "ticker": "FLEX",
+  "name": "Flex",
+  "as_of": "2026-11-07",
   "year": 2027,
   "eps": 6.69125
  },
@@ -2643,12 +3378,19 @@
   "name": "Flex",
   "as_of": "2026-11-30",
   "year": 2026,
-  "eps": 4.60524
+  "eps": 4.6186575
  },
  {
   "ticker": "FLEX",
   "name": "Flex",
   "as_of": "2026-11-30",
+  "year": 2027,
+  "eps": 7.1470199999999995
+ },
+ {
+  "ticker": "FLEX",
+  "name": "Flex",
+  "as_of": "2026-12-07",
   "year": 2027,
   "eps": 7.1908025
  },
@@ -2676,6 +3418,13 @@
  {
   "ticker": "SANM",
   "name": "Sanmina",
+  "as_of": "2026-09-08",
+  "year": 2027,
+  "eps": 14.382325
+ },
+ {
+  "ticker": "SANM",
+  "name": "Sanmina",
   "as_of": "2026-09-17",
   "year": 2026,
   "eps": 13.361267499999999
@@ -2697,6 +3446,13 @@
  {
   "ticker": "SANM",
   "name": "Sanmina",
+  "as_of": "2026-10-08",
+  "year": 2027,
+  "eps": 14.382325
+ },
+ {
+  "ticker": "SANM",
+  "name": "Sanmina",
   "as_of": "2026-10-17",
   "year": 2026,
   "eps": 13.511875
@@ -2714,6 +3470,13 @@
   "as_of": "2026-10-31",
   "year": 2026,
   "eps": 13.511875
+ },
+ {
+  "ticker": "SANM",
+  "name": "Sanmina",
+  "as_of": "2026-11-07",
+  "year": 2027,
+  "eps": 14.6660425
  },
  {
   "ticker": "SANM",
@@ -2741,7 +3504,21 @@
   "name": "Sanmina",
   "as_of": "2026-11-30",
   "year": 2026,
-  "eps": 15.58409
+  "eps": 16.1590875
+ },
+ {
+  "ticker": "SANM",
+  "name": "Sanmina",
+  "as_of": "2026-11-30",
+  "year": 2027,
+  "eps": 14.666884999999999
+ },
+ {
+  "ticker": "SANM",
+  "name": "Sanmina",
+  "as_of": "2026-12-07",
+  "year": 2027,
+  "eps": 17.5289675
  },
  {
   "ticker": "000977.SZ",
