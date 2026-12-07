@@ -8319,14 +8319,28 @@
   "date": "2026-12-06",
   "panel": "rate",
   "series": "implied_polymarket",
-  "value": 4.3798,
+  "value": 4.3797,
   "segment": "2026-12"
  },
  {
   "date": "2026-12-06",
   "panel": "rate",
   "series": "implied_kalshi",
-  "value": 4.385,
+  "value": 4.3875,
+  "segment": "2026-12"
+ },
+ {
+  "date": "2026-12-07",
+  "panel": "rate",
+  "series": "implied_polymarket",
+  "value": 4.3785,
+  "segment": "2026-12"
+ },
+ {
+  "date": "2026-12-07",
+  "panel": "rate",
+  "series": "implied_kalshi",
+  "value": 4.3875,
   "segment": "2026-12"
  },
  {
@@ -13259,6 +13273,13 @@
  },
  {
   "date": "2026-12-06",
+  "panel": "rate",
+  "series": "target",
+  "value": 4.0,
+  "segment": null
+ },
+ {
+  "date": "2026-12-07",
   "panel": "rate",
   "series": "target",
   "value": 4.0,
