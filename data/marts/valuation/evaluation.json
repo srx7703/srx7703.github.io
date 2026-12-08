@@ -1,9 +1,7 @@
 {
- "generated_at": "2026-12-07T21:11:09.763433+00:00",
+ "generated_at": "2026-12-08T19:07:46.785476+00:00",
  "plan": "docs/EVALUATION_PLAN.md",
- "snapshot_vintages_written": [
-  "/home/runner/work/srx7703.github.io/srx7703.github.io/data/snapshots/valuation/vintages/2026-12-07-snapshot.parquet"
- ],
+ "snapshot_vintages_written": [],
  "tracks": {
   "optical": {
    "consensus_accuracy": {
@@ -16,31 +14,31 @@
    },
    "valuation_dispersion": {
     "status": "partial",
-    "as_of": "2026-12-07T21:11:08.391372+00:00",
-    "iqr": 31.20738871111253,
-    "p25": 17.87838677826943,
-    "p75": 49.08577548938196,
-    "median": 30.673574828800902,
+    "as_of": "2026-12-08T19:07:45.510854+00:00",
+    "iqr": 32.157961510265054,
+    "p25": 17.398117429114432,
+    "p75": 49.55607893937949,
+    "median": 31.402098827944997,
     "n_priced": 34,
     "n_listings": 34,
     "note": "one observation so far; the series needs quarter ends to answer whether the spread narrows"
    },
    "dual_listing_premium": {
     "status": "partial",
-    "as_of": "2026-12-07T21:11:08.391372+00:00",
+    "as_of": "2026-12-08T19:07:45.510854+00:00",
     "pairs": [
      {
       "name": "YOFC",
       "primary": "601869.SS",
       "secondary": "6869.HK",
-      "primary_pe": 29.76644423260248,
-      "secondary_pe": 8.192183497028944,
+      "primary_pe": 30.816253574833176,
+      "secondary_pe": 8.506099057483699,
       "basis": "both lines on 601869.SS's consensus for calendar 2026",
       "nm": null,
-      "premium": 2.633517760362407
+      "premium": 2.6228420767944054
      }
     ],
-    "median_premium": 2.633517760362407,
+    "median_premium": 2.6228420767944054,
     "note": "the premium is the A line over the H line on identical reported earnings"
    },
    "share_bases": {
@@ -287,41 +285,41 @@
    },
    "valuation_dispersion": {
     "status": "partial",
-    "as_of": "2026-12-07T21:11:08.391372+00:00",
-    "iqr": 14.74094942910571,
-    "p25": 10.697497279651797,
-    "p75": 25.438446708757507,
-    "median": 16.58296943231441,
+    "as_of": "2026-12-08T19:07:45.510854+00:00",
+    "iqr": 14.802356255664854,
+    "p25": 10.945593035908598,
+    "p75": 25.747949291573452,
+    "median": 16.888646288209607,
     "n_priced": 25,
     "n_listings": 34,
     "note": "one observation so far; the series needs quarter ends to answer whether the spread narrows"
    },
    "dual_listing_premium": {
     "status": "partial",
-    "as_of": "2026-12-07T21:11:08.391372+00:00",
+    "as_of": "2026-12-08T19:07:45.510854+00:00",
     "pairs": [
      {
       "name": "CATL",
       "primary": "300750.SZ",
       "secondary": "3750.HK",
-      "primary_pe": 10.632768966995286,
-      "secondary_pe": 13.645788704594176,
+      "primary_pe": 10.397690741534504,
+      "secondary_pe": 12.987208168658164,
       "basis": "both lines on 300750.SZ's consensus for calendar 2026",
       "nm": null,
-      "premium": -0.22080216855362023
+      "premium": -0.19938984526119352
      },
      {
       "name": "BYD",
       "primary": "002594.SZ",
       "secondary": "1211.HK",
-      "primary_pe": 18.393704721458903,
-      "secondary_pe": 11.983811833812917,
+      "primary_pe": 18.208843367474394,
+      "secondary_pe": 11.675990272094072,
       "basis": "both lines on 002594.SZ's consensus for calendar 2026",
       "nm": null,
-      "premium": 0.5348793002206658
+      "premium": 0.5595116939240703
      }
     ],
-    "median_premium": 0.15703856583352277,
+    "median_premium": 0.1800609243314384,
     "note": "the premium is the A line over the H line on identical reported earnings"
    },
    "share_bases": {
@@ -629,11 +627,11 @@
    },
    "valuation_dispersion": {
     "status": "partial",
-    "as_of": "2026-12-07T21:11:08.391372+00:00",
-    "iqr": 99.97064107900017,
-    "p25": 19.195961284593423,
-    "p75": 119.1666023635936,
-    "median": 31.706115881153302,
+    "as_of": "2026-12-08T19:07:45.510854+00:00",
+    "iqr": 98.27053101986726,
+    "p25": 19.229644467410118,
+    "p75": 117.50017548727737,
+    "median": 31.936308465673115,
     "n_priced": 6,
     "n_listings": 8,
     "note": "one observation so far; the series needs quarter ends to answer whether the spread narrows"
@@ -705,11 +703,11 @@
    },
    "valuation_dispersion": {
     "status": "partial",
-    "as_of": "2026-12-07T21:11:08.391372+00:00",
-    "iqr": 5.152173885645055,
-    "p25": 19.18718226770794,
-    "p75": 24.339356153352995,
-    "median": 21.703642494489486,
+    "as_of": "2026-12-08T19:07:45.510854+00:00",
+    "iqr": 5.345205956529767,
+    "p25": 19.00361504622311,
+    "p75": 24.348821002752878,
+    "median": 21.55414647155444,
     "n_priced": 27,
     "n_listings": 30,
     "note": "one observation so far; the series needs quarter ends to answer whether the spread narrows"
@@ -734,11 +732,11 @@
    },
    "valuation_dispersion": {
     "status": "partial",
-    "as_of": "2026-12-07T21:11:08.391372+00:00",
-    "iqr": 5.30865974238136,
-    "p25": 9.788989487900652,
-    "p75": 15.097649230282013,
-    "median": 11.826144714530484,
+    "as_of": "2026-12-08T19:07:45.510854+00:00",
+    "iqr": 5.169109878199148,
+    "p25": 10.188414727923524,
+    "p75": 15.357524606122672,
+    "median": 11.67548672136719,
     "n_priced": 23,
     "n_listings": 23,
     "note": "one observation so far; the series needs quarter ends to answer whether the spread narrows"
