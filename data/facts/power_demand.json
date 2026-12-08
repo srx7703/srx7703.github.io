@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-02T05:55:16.253290+00:00",
+ "generated_at": "2026-12-08T20:35:35.024870+00:00",
  "inventory_vintage": "2026-10",
  "headline": {
   "commercial_share_of_us_growth": 0.6123,
@@ -998,7 +998,7 @@
   ],
   "steo": {
    "status": "ok",
-   "vintage": "2026-11",
+   "vintage": "2026-12",
    "history_through": "2025",
    "annual": [
     {
@@ -1033,14 +1033,14 @@
      "series_id": "ELCCP_US",
      "label": "Commercial sector",
      "period": "2026",
-     "value": 1557.0,
+     "value": 1561.8,
      "unit": "billion kWh"
     },
     {
      "series_id": "ELCCP_US",
      "label": "Commercial sector",
      "period": "2027",
-     "value": 1600.2,
+     "value": 1598.0,
      "unit": "billion kWh"
     },
     {
@@ -1075,14 +1075,14 @@
      "series_id": "ELICP_US",
      "label": "Industrial sector",
      "period": "2026",
-     "value": 1061.1,
+     "value": 1059.8,
      "unit": "billion kWh"
     },
     {
      "series_id": "ELICP_US",
      "label": "Industrial sector",
      "period": "2027",
-     "value": 1086.0,
+     "value": 1084.1,
      "unit": "billion kWh"
     },
     {
@@ -1117,14 +1117,14 @@
      "series_id": "ELRCP_US",
      "label": "Residential sector",
      "period": "2026",
-     "value": 1545.8,
+     "value": 1548.0,
      "unit": "billion kWh"
     },
     {
      "series_id": "ELRCP_US",
      "label": "Residential sector",
      "period": "2027",
-     "value": 1538.8,
+     "value": 1541.6,
      "unit": "billion kWh"
     }
    ],
@@ -1133,22 +1133,22 @@
      "from_year": "2025",
      "to_year": "2027",
      "from": 1503.3,
-     "to": 1600.2,
-     "change_twh": 96.9
+     "to": 1598.0,
+     "change_twh": 94.7
     },
     "ELICP_US": {
      "from_year": "2025",
      "to_year": "2027",
      "from": 1050.1,
-     "to": 1086.0,
-     "change_twh": 35.9
+     "to": 1084.1,
+     "change_twh": 34.0
     },
     "ELRCP_US": {
      "from_year": "2025",
      "to_year": "2027",
      "from": 1519.2,
-     "to": 1538.8,
-     "change_twh": 19.6
+     "to": 1541.6,
+     "change_twh": 22.4
     }
    },
    "commercial_share_of_growth": null
@@ -6022,7 +6022,7 @@
   {
    "name": "EIA forecast",
    "status": "pass",
-   "detail": "STEO 2026-11, 18 annual points"
+   "detail": "STEO 2026-12, 18 annual points"
   },
   {
    "name": "Regional attribution",
