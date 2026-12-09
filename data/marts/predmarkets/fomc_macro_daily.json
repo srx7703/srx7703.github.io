@@ -8347,15 +8347,29 @@
   "date": "2026-12-08",
   "panel": "rate",
   "series": "implied_polymarket",
-  "value": 4.3799,
+  "value": 4.3756,
   "segment": "2026-12"
  },
  {
   "date": "2026-12-08",
   "panel": "rate",
   "series": "implied_kalshi",
-  "value": 4.3925,
+  "value": 4.39,
   "segment": "2026-12"
+ },
+ {
+  "date": "2026-12-09",
+  "panel": "rate",
+  "series": "implied_polymarket",
+  "value": 4.32,
+  "segment": "2027-01"
+ },
+ {
+  "date": "2026-12-09",
+  "panel": "rate",
+  "series": "implied_kalshi",
+  "value": 4.3275,
+  "segment": "2027-01"
  },
  {
   "date": "2025-01-01",
@@ -13307,6 +13321,13 @@
   "segment": null
  },
  {
+  "date": "2026-12-09",
+  "panel": "rate",
+  "series": "target",
+  "value": 4.0,
+  "segment": null
+ },
+ {
   "date": "2025-01-02",
   "panel": "rate",
   "series": "dgs2",
@@ -16668,6 +16689,13 @@
  },
  {
   "date": "2026-12-04",
+  "panel": "rate",
+  "series": "dgs2",
+  "value": 4.79,
+  "segment": null
+ },
+ {
+  "date": "2026-12-07",
   "panel": "rate",
   "series": "dgs2",
   "value": 4.79,
@@ -20048,6 +20076,13 @@
   "segment": null
  },
  {
+  "date": "2026-12-08",
+  "panel": "inflation",
+  "series": "t5yie",
+  "value": 2.13,
+  "segment": null
+ },
+ {
   "date": "2025-01-02",
   "panel": "inflation",
   "series": "t5yifr",
@@ -23422,6 +23457,13 @@
   "segment": null
  },
  {
+  "date": "2026-12-08",
+  "panel": "inflation",
+  "series": "t5yifr",
+  "value": 2.13,
+  "segment": null
+ },
+ {
   "date": "2025-01-02",
   "panel": "oil",
   "series": "wti",
@@ -26765,6 +26807,41 @@
   "panel": "oil",
   "series": "wti",
   "value": 86.72,
+  "segment": null
+ },
+ {
+  "date": "2026-12-02",
+  "panel": "oil",
+  "series": "wti",
+  "value": 87.39,
+  "segment": null
+ },
+ {
+  "date": "2026-12-03",
+  "panel": "oil",
+  "series": "wti",
+  "value": 84.71,
+  "segment": null
+ },
+ {
+  "date": "2026-12-04",
+  "panel": "oil",
+  "series": "wti",
+  "value": 85.15,
+  "segment": null
+ },
+ {
+  "date": "2026-12-07",
+  "panel": "oil",
+  "series": "wti",
+  "value": 83.58,
+  "segment": null
+ },
+ {
+  "date": "2026-12-08",
+  "panel": "oil",
+  "series": "wti",
+  "value": 84.21,
   "segment": null
  },
  {
@@ -30167,6 +30244,41 @@
   "panel": "oil",
   "series": "brent",
   "value": 98.28,
+  "segment": null
+ },
+ {
+  "date": "2026-12-02",
+  "panel": "oil",
+  "series": "brent",
+  "value": 101.81,
+  "segment": null
+ },
+ {
+  "date": "2026-12-03",
+  "panel": "oil",
+  "series": "brent",
+  "value": 99.52,
+  "segment": null
+ },
+ {
+  "date": "2026-12-04",
+  "panel": "oil",
+  "series": "brent",
+  "value": 96.89,
+  "segment": null
+ },
+ {
+  "date": "2026-12-07",
+  "panel": "oil",
+  "series": "brent",
+  "value": 95.19,
+  "segment": null
+ },
+ {
+  "date": "2026-12-08",
+  "panel": "oil",
+  "series": "brent",
+  "value": 101.36,
   "segment": null
  },
  {
