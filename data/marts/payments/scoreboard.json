@@ -14,10 +14,10 @@
  {
   "id": "Q2",
   "title": "The top of the web is changing hands",
-  "status": "collecting",
-  "reason": "2 of 6 graded crawls in; no refutation so far",
+  "status": "falsified",
+  "reason": "PayPal retook the top-10k lead on the rolling mean in the 2026-11 crawl",
   "graded": "2027-03",
-  "next_grading": "2027-03",
+  "next_grading": null,
   "already_seen": "Stripe 522, PayPal 478 (2026-08 crawl)",
   "inputs": "webtech (HTTP Archive Tech Report, US, top-10k origins, mobile; CI only)",
   "ci_only": true,

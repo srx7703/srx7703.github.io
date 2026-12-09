@@ -62,40 +62,40 @@
  {
   "id": "Q2",
   "label": "Stripe, top-10k US mobile (3-crawl mean)",
-  "value": 508.333333,
+  "value": 499.0,
   "qualifier": "=",
   "unit": "origins",
-  "period": "2026-10",
+  "period": "2026-11",
   "source_url": null,
   "note": null
  },
  {
   "id": "Q2",
   "label": "PayPal, top-10k US mobile (3-crawl mean)",
-  "value": 468.0,
+  "value": 535.333333,
   "qualifier": "=",
   "unit": "origins",
-  "period": "2026-10",
+  "period": "2026-11",
   "source_url": null,
   "note": null
  },
  {
   "id": "Q2",
   "label": "Graded crawls observed",
-  "value": 2.0,
+  "value": 3.0,
   "qualifier": "=",
   "unit": "crawls",
-  "period": "2026-10",
+  "period": "2026-11",
   "source_url": null,
   "note": "of 6"
  },
  {
   "id": "Q2",
   "label": "PayPal minus Stripe, all US origins (context, not graded)",
-  "value": 60355.666667,
+  "value": 66443.333333,
   "qualifier": "=",
   "unit": "origins",
-  "period": "2026-10",
+  "period": "2026-11",
   "source_url": null,
   "note": "section H also says PayPal still leads across all US origins; its refutation clause grades only the top-10k slice"
  },
@@ -235,7 +235,7 @@
   "value": 0.0,
   "qualifier": "=",
   "unit": "companies",
-  "period": "to 2026-12-03",
+  "period": "to 2026-12-09",
   "source_url": null,
   "note": null
  }

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-03T09:29:45+00:00",
+ "generated_at": "2026-12-09T22:49:00+00:00",
  "slug": "payments-landscape",
  "registered": "2026-10-03",
  "kpis": [
@@ -1169,9 +1169,9 @@
   "share_rows": 304,
   "share_refusals": 78,
   "scoreboard": {
-   "collecting": 8,
+   "collecting": 7,
    "holds": 0,
-   "falsified": 0,
+   "falsified": 1,
    "undecidable": 1
   }
  },
@@ -1277,10 +1277,10 @@
   {
    "id": "Q2",
    "title": "The top of the web is changing hands",
-   "status": "collecting",
-   "reason": "2 of 6 graded crawls in; no refutation so far",
+   "status": "falsified",
+   "reason": "PayPal retook the top-10k lead on the rolling mean in the 2026-11 crawl",
    "graded": "2027-03",
-   "next_grading": "2027-03",
+   "next_grading": null,
    "already_seen": "Stripe 522, PayPal 478 (2026-08 crawl)",
    "inputs": "webtech (HTTP Archive Tech Report, US, top-10k origins, mobile; CI only)",
    "ci_only": true,
@@ -1297,37 +1297,37 @@
     },
     {
      "label": "Stripe, top-10k US mobile (3-crawl mean)",
-     "value": 508.333333,
+     "value": 499.0,
      "qualifier": "=",
      "unit": "origins",
-     "period": "2026-10",
+     "period": "2026-11",
      "source_url": null,
      "note": null
     },
     {
      "label": "PayPal, top-10k US mobile (3-crawl mean)",
-     "value": 468.0,
+     "value": 535.333333,
      "qualifier": "=",
      "unit": "origins",
-     "period": "2026-10",
+     "period": "2026-11",
      "source_url": null,
      "note": null
     },
     {
      "label": "Graded crawls observed",
-     "value": 2.0,
+     "value": 3.0,
      "qualifier": "=",
      "unit": "crawls",
-     "period": "2026-10",
+     "period": "2026-11",
      "source_url": null,
      "note": "of 6"
     },
     {
      "label": "PayPal minus Stripe, all US origins (context, not graded)",
-     "value": 60355.666667,
+     "value": 66443.333333,
      "qualifier": "=",
      "unit": "origins",
-     "period": "2026-10",
+     "period": "2026-11",
      "source_url": null,
      "note": "section H also says PayPal still leads across all US origins; its refutation clause grades only the top-10k slice"
     }
@@ -1551,7 +1551,7 @@
      "value": 0.0,
      "qualifier": "=",
      "unit": "companies",
-     "period": "to 2026-12-03",
+     "period": "to 2026-12-09",
      "source_url": null,
      "note": null
     }
@@ -1868,27 +1868,27 @@
   {
    "name": "CI source: npm downloads (devstats)",
    "status": "pass",
-   "detail": "devstats_client_monthly, devstats_server_monthly read; latest period 2026-11-01, 32 days old (limit 45)"
+   "detail": "devstats_client_monthly, devstats_server_monthly read; latest period 2026-11-01, 38 days old (limit 45)"
   },
   {
    "name": "CI source: HTTP Archive coverage (webtech)",
    "status": "pass",
-   "detail": "webtech_adoption, webtech_coverage read; latest period 2026-10-01, 63 days old (limit 75)"
+   "detail": "webtech_adoption, webtech_coverage read; latest period 2026-11-01, 38 days old (limit 75)"
   },
   {
    "name": "CI source: job-board counts (jobs)",
    "status": "pass",
-   "detail": "jobs_counts read; latest period 2026-12-03, 0 days old (limit 14)"
+   "detail": "jobs_counts read; latest period 2026-12-09, 0 days old (limit 14)"
   },
   {
    "name": "CI source: SEC Form D (formd)",
    "status": "warn",
-   "detail": "formd read; latest period 2026-05-20, 197 days old (limit 120)"
+   "detail": "formd read; latest period 2026-05-20, 203 days old (limit 120)"
   },
   {
    "name": "CI source: SEC financials (sec)",
    "status": "pass",
-   "detail": "sec_latest read; latest period 2026-09-30, 64 days old (limit 200)"
+   "detail": "sec_latest read; latest period 2026-09-30, 70 days old (limit 200)"
   },
   {
    "name": "Curator notes never published",

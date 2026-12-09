@@ -739,6 +739,15 @@
  },
  {
   "slice": "US / ALL / mobile",
+  "technology": "PayPal",
+  "date": "2026-11-01",
+  "origins": 121751,
+  "total_origins": 1228340,
+  "share": 0.09911832228861715,
+  "rolling_mean_3m": 115348.0
+ },
+ {
+  "slice": "US / ALL / mobile",
   "technology": "Stripe",
   "date": "2020-01-01",
   "origins": 7654,
@@ -1476,6 +1485,15 @@
   "rolling_mean_3m": 52476.333333333336
  },
  {
+  "slice": "US / ALL / mobile",
+  "technology": "Stripe",
+  "date": "2026-11-01",
+  "origins": 46706,
+  "total_origins": 1228340,
+  "share": 0.038023674227005554,
+  "rolling_mean_3m": 48904.666666666664
+ },
+ {
   "slice": "US / Top 10k / mobile",
   "technology": "PayPal",
   "date": "2021-04-01",
@@ -2080,6 +2098,15 @@
  },
  {
   "slice": "US / Top 10k / mobile",
+  "technology": "PayPal",
+  "date": "2026-11-01",
+  "origins": 680,
+  "total_origins": 6986,
+  "share": 0.09733753220727169,
+  "rolling_mean_3m": 535.3333333333334
+ },
+ {
+  "slice": "US / Top 10k / mobile",
   "technology": "Stripe",
   "date": "2021-04-01",
   "origins": 86,
@@ -2680,5 +2707,14 @@
   "total_origins": 6873,
   "share": 0.07274843590862796,
   "rolling_mean_3m": 508.3333333333333
+ },
+ {
+  "slice": "US / Top 10k / mobile",
+  "technology": "Stripe",
+  "date": "2026-11-01",
+  "origins": 494,
+  "total_origins": 6986,
+  "share": 0.07071285427998855,
+  "rolling_mean_3m": 499.0
  }
 ]
