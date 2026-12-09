@@ -1,11 +1,11 @@
 {
  "project": "midterms-2026",
- "generated_at": "2026-12-08T18:46:00+00:00",
+ "generated_at": "2026-12-09T03:44:03+00:00",
  "election_day": "2026-11-03",
  "first_snapshot_ts": "2026-09-16T02:26:10+00:00",
- "last_snapshot_ts": "2026-12-08T18:44:21+00:00",
- "n_snapshots": 169,
- "n_days": 84,
+ "last_snapshot_ts": "2026-12-09T03:43:11+00:00",
+ "n_snapshots": 170,
+ "n_days": 85,
  "markets_tracked": {
   "kalshi": 6744,
   "polymarket": 2299
@@ -16,13 +16,13 @@
  },
  "quoted_definition": "both sides quoted, spread <= 10 cents, any volume",
  "last_full_snapshot_ts": "2026-12-08T18:44:21+00:00",
- "order_books_captured": 49918,
- "tier1_books_latest": 21,
+ "order_books_captured": 49922,
+ "tier1_books_latest": 4,
  "checks": [
   {
    "name": "Schema",
    "status": "pass",
-   "detail": "pandera schemas validated before every write (169 runs)"
+   "detail": "pandera schemas validated before every write (170 runs)"
   },
   {
    "name": "Probability range",
