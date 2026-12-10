@@ -2280,6 +2280,132 @@
    }
   ]
  },
+ "cpi_2026-12-10:KXCPI": {
+  "series": "KXCPI",
+  "event": "KXCPI-26NOV",
+  "n_strikes": 9,
+  "n_markets": 9,
+  "consensus": -0.087,
+  "actual": -0.1,
+  "actual_from": "expiration_value",
+  "surprise": -0.013,
+  "hawkish_surprise": -0.013,
+  "quotes": [
+   {
+    "ticker": "KXCPI-26NOV-T-0.3",
+    "strike": -0.3,
+    "p": 0.96
+   },
+   {
+    "ticker": "KXCPI-26NOV-T-0.2",
+    "strike": -0.2,
+    "p": 0.775
+   },
+   {
+    "ticker": "KXCPI-26NOV-T-0.1",
+    "strike": -0.1,
+    "p": 0.28500000000000003
+   },
+   {
+    "ticker": "KXCPI-26NOV-T0.0",
+    "strike": 0.0,
+    "p": 0.065
+   },
+   {
+    "ticker": "KXCPI-26NOV-T0.1",
+    "strike": 0.1,
+    "p": 0.01
+   },
+   {
+    "ticker": "KXCPI-26NOV-T0.2",
+    "strike": 0.2,
+    "p": 0.01
+   },
+   {
+    "ticker": "KXCPI-26NOV-T0.3",
+    "strike": 0.3,
+    "p": 0.01
+   },
+   {
+    "ticker": "KXCPI-26NOV-T0.4",
+    "strike": 0.4,
+    "p": 0.005
+   },
+   {
+    "ticker": "KXCPI-26NOV-T0.5",
+    "strike": 0.5,
+    "p": 0.01
+   }
+  ]
+ },
+ "cpi_2026-12-10:KXCPICORE": {
+  "series": "KXCPICORE",
+  "event": "KXCPICORE-26NOV",
+  "n_strikes": 11,
+  "n_markets": 11,
+  "consensus": 0.238,
+  "actual": 0.2,
+  "actual_from": "expiration_value",
+  "surprise": -0.038,
+  "hawkish_surprise": -0.038,
+  "quotes": [
+   {
+    "ticker": "KXCPICORE-26NOV-T0.0",
+    "strike": 0.0,
+    "p": 0.98
+   },
+   {
+    "ticker": "KXCPICORE-26NOV-T0.1",
+    "strike": 0.1,
+    "p": 0.835
+   },
+   {
+    "ticker": "KXCPICORE-26NOV-T0.2",
+    "strike": 0.2,
+    "p": 0.435
+   },
+   {
+    "ticker": "KXCPICORE-26NOV-T0.3",
+    "strike": 0.3,
+    "p": 0.08
+   },
+   {
+    "ticker": "KXCPICORE-26NOV-T0.4",
+    "strike": 0.4,
+    "p": 0.015
+   },
+   {
+    "ticker": "KXCPICORE-26NOV-T0.5",
+    "strike": 0.5,
+    "p": 0.005
+   },
+   {
+    "ticker": "KXCPICORE-26NOV-T0.6",
+    "strike": 0.6,
+    "p": 0.005
+   },
+   {
+    "ticker": "KXCPICORE-26NOV-T0.7",
+    "strike": 0.7,
+    "p": 0.005
+   },
+   {
+    "ticker": "KXCPICORE-26NOV-T0.8",
+    "strike": 0.8,
+    "p": 0.005
+   },
+   {
+    "ticker": "KXCPICORE-26NOV-T0.9",
+    "strike": 0.9,
+    "p": 0.005
+   },
+   {
+    "ticker": "KXCPICORE-26NOV-T1.0",
+    "strike": 1.0,
+    "p": 0.01
+   }
+  ]
+ },
  "jobs_2025-01-10:KXPAYROLLS": {
   "series": "KXPAYROLLS",
   "event": "KXPAYROLLS-24DEC",

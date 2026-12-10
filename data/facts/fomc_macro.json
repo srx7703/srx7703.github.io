@@ -1,9 +1,9 @@
 {
  "project": "fomc-markets",
- "generated_at": "2026-12-09T21:21:06+00:00",
+ "generated_at": "2026-12-10T23:07:28+00:00",
  "window": {
   "from": "2025-01-01",
-  "to": "2026-12-09"
+  "to": "2026-12-10"
  },
  "forward_from": "2026-09-24",
  "series": {
@@ -13,15 +13,15 @@
   },
   "DGS2": {
    "label": "2-year Treasury yield",
-   "last": "2026-12-07"
+   "last": "2026-12-09"
   },
   "T5YIE": {
    "label": "5-year breakeven inflation",
-   "last": "2026-12-08"
+   "last": "2026-12-10"
   },
   "T5YIFR": {
    "label": "5-year, 5-year forward inflation expectation",
-   "last": "2026-12-08"
+   "last": "2026-12-10"
   },
   "DCOILWTICO": {
    "label": "WTI crude oil, Cushing",
@@ -34,19 +34,19 @@
  },
  "claims": {
   "series": "IC4WSA",
-  "n_first_prints": 103,
-  "last_release": "2026-12-03"
+  "n_first_prints": 104,
+  "last_release": "2026-12-10"
  },
  "overlay": {
   "coverage": {
    "polymarket": {
-    "days": 708,
-    "with_next2": 707,
+    "days": 709,
+    "with_next2": 708,
     "first_next2": "2025-01-01"
    },
    "kalshi": {
-    "days": 708,
-    "with_next2": 489,
+    "days": 709,
+    "with_next2": 490,
     "first_next2": "2025-08-05"
    }
   },
@@ -55,7 +55,7 @@
   "endpoints": {
    "implied_polymarket": [
     4.37,
-    4.32
+    4.31
    ],
    "implied_polymarket_low": {
     "value": 3.55,
@@ -67,7 +67,7 @@
    ],
    "dgs2": [
     4.25,
-    4.79
+    4.78
    ],
    "wti": [
     73.79,
@@ -89,14 +89,14 @@
   },
   "forward": {
    "from": "2026-09-24",
-   "to": "2026-12-09",
-   "n_days_2y": 48,
-   "corr_daily_change_vs_2y": 0.737,
-   "n_days_oil": 48,
+   "to": "2026-12-10",
+   "n_days_2y": 49,
+   "corr_daily_change_vs_2y": 0.733,
+   "n_days_oil": 49,
    "corr_daily_change_vs_wti": 0.061,
    "wti_5pct_days": 7,
    "wti_5pct_same_direction": 4,
-   "n_days_both_platforms": 77,
+   "n_days_both_platforms": 78,
    "mean_abs_platform_gap_bps": 0.75,
    "share_days_gap_over_5bps": 0.0
   }
@@ -347,6 +347,10 @@
   {
    "release": "jobs",
    "date": "2026-12-04"
+  },
+  {
+   "release": "cpi",
+   "date": "2026-12-10"
   }
  ],
  "archive_from": "2025-01",
@@ -354,7 +358,7 @@
   "platform": "polymarket",
   "complete_quotes": {
    "polymarket": 61,
-   "kalshi": 27
+   "kalshi": 28
   },
   "window_min": {
    "pre": 10,
@@ -374,9 +378,9 @@
    "KXU3": "Unemployment rate",
    "KXPCECORE": "Core PCE prices, month on month"
   },
-  "n_events": 61,
+  "n_events": 62,
   "official_releases": {
-   "cpi": 22,
+   "cpi": 23,
    "jobs": 23,
    "pce": 22
   },
@@ -440,24 +444,24 @@
    },
    "by_release": {
     "cpi": {
-     "n_events": 21,
+     "n_events": 22,
      "sign": {
       "n": 21,
       "same": 14,
       "share": 0.667
      },
      "sign_other_platform": {
-      "n": 18,
+      "n": 19,
       "same": 15,
-      "share": 0.833
+      "share": 0.789
      },
-     "median_abs_bps": 1.03,
-     "share_above_placebo_p90": 0.667,
+     "median_abs_bps": 0.93,
+     "share_above_placebo_p90": 0.636,
      "slope": {
-      "n": 21,
+      "n": 22,
       "slope": 23.962,
-      "se": 5.032,
-      "t": 4.762,
+      "se": 4.905,
+      "t": 4.886,
       "r2": 0.544
      },
      "platform_corr": 0.976,
@@ -539,19 +543,19 @@
      }
     },
     "all": {
-     "n_events": 61,
+     "n_events": 62,
      "sign": {
       "n": 60,
       "same": 40,
       "share": 0.667
      },
      "sign_other_platform": {
-      "n": 54,
+      "n": 55,
       "same": 40,
-      "share": 0.741
+      "share": 0.727
      },
-     "median_abs_bps": 0.83,
-     "share_above_placebo_p90": 0.607,
+     "median_abs_bps": 0.82,
+     "share_above_placebo_p90": 0.597,
      "slope": null,
      "platform_corr": 0.945,
      "platform_same_sign": {
@@ -626,8 +630,8 @@
     "label": "Daily changes in the implied rate and the 2-year yield correlate",
     "threshold": "correlation > 0.3",
     "min_n": 60,
-    "n": 48,
-    "value": 0.737,
+    "n": 49,
+    "value": 0.733,
     "status": "collecting"
    },
    {
@@ -644,7 +648,7 @@
     "label": "Polymarket and Kalshi two-meeting expectations stay within 5 bps",
     "threshold": "share of days over 5 bps < 0.1",
     "min_n": 60,
-    "n": 77,
+    "n": 78,
     "value": 0.0,
     "status": "holding"
    }
@@ -659,17 +663,17 @@
   {
    "name": "Market data current",
    "status": "pass",
-   "detail": "DFEDTARU 2026-12-09, DGS2 2026-12-07, T5YIE 2026-12-08, T5YIFR 2026-12-08, DCOILWTICO 2026-12-08, DCOILBRENTEU 2026-12-08"
+   "detail": "DFEDTARU 2026-12-09, DGS2 2026-12-09, T5YIE 2026-12-10, T5YIFR 2026-12-10, DCOILWTICO 2026-12-08, DCOILBRENTEU 2026-12-08"
   },
   {
    "name": "Claims as first printed",
    "status": "pass",
-   "detail": "103 weekly first prints from ALFRED vintages, each dated by its release day"
+   "detail": "104 weekly first prints from ALFRED vintages, each dated by its release day"
   },
   {
    "name": "Rolling expectation coverage",
    "status": "pass",
-   "detail": "polymarket: 707/708 days; kalshi: 489/708 days"
+   "detail": "polymarket: 708/709 days; kalshi: 490/709 days"
   },
   {
    "name": "Release calendar ahead",
@@ -679,17 +683,17 @@
   {
    "name": "Release matching",
    "status": "pass",
-   "detail": "61 of 67 releases matched to a Kalshi ladder still trading ten minutes before; dropped: cpi 2025-10-24 (no ladder trading at T0 - 10 min; KXCPI-25SEP closed 9 days earlier); jobs 2025-11-20 (no ladder trading at T0 - 10 min; KXPAYROLLS-25OCT closed 13 days earlier); pce 2025-04-30 (no ladder trading at T0 - 10 min; KXPCECORE-25MAR closed 1.6 hours earlier); pce 2025-12-05 (no ladder trading at T0 - 10 min; KXPCECORE-25OCT closed 9 days earlier); pce 2026-01-22 (no ladder trading at T0 - 10 min; KXPCECORE-25NOV closed 34 days earlier); pce 2026-02-20 (no ladder trading at T0 - 10 min; KXPCECORE-25DEC closed 22 days earlier)"
+   "detail": "62 of 68 releases matched to a Kalshi ladder still trading ten minutes before; dropped: cpi 2025-10-24 (no ladder trading at T0 - 10 min; KXCPI-25SEP closed 9 days earlier); jobs 2025-11-20 (no ladder trading at T0 - 10 min; KXPAYROLLS-25OCT closed 13 days earlier); pce 2025-04-30 (no ladder trading at T0 - 10 min; KXPCECORE-25MAR closed 1.6 hours earlier); pce 2025-12-05 (no ladder trading at T0 - 10 min; KXPCECORE-25OCT closed 9 days earlier); pce 2026-01-22 (no ladder trading at T0 - 10 min; KXPCECORE-25NOV closed 34 days earlier); pce 2026-02-20 (no ladder trading at T0 - 10 min; KXPCECORE-25DEC closed 22 days earlier)"
   },
   {
    "name": "Consensus and print",
    "status": "pass",
-   "detail": "61/61 events have a ladder mean and a print"
+   "detail": "62/62 events have a ladder mean and a print"
   },
   {
    "name": "Quote coverage",
    "status": "pass",
-   "detail": "events with a minute price for every outcome of the next two meetings: polymarket 61/61, kalshi 27/61 (statistics use polymarket)"
+   "detail": "events with a minute price for every outcome of the next two meetings: polymarket 61/62, kalshi 28/62 (statistics use polymarket)"
   },
   {
    "name": "Placebo windows",
