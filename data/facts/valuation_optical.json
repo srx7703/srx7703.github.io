@@ -1,12 +1,12 @@
 {
- "generated_at": "2026-12-09T21:47:08.589573+00:00",
+ "generated_at": "2026-12-10T23:38:06.921574+00:00",
  "track": "optical",
  "label": "Optical modules",
  "years": [
   2026,
   2027
  ],
- "as_of_price": "2026-12-09T21:45:07+00:00",
+ "as_of_price": "2026-12-10T23:36:06+00:00",
  "as_of_estimates": "2026-12-07T21:04:11+00:00",
  "as_of_fx": "2026-12-04",
  "n_listings": 34,
@@ -16,24 +16,24 @@
  "n_thin": 2,
  "n_nm": 0,
  "n_stale_prices": 0,
- "median_fwd_pe_this": 30.76139771570329,
- "median_fwd_pe_next": 18.554511363000362,
- "p25_fwd_pe_this": 18.127908474711624,
- "p75_fwd_pe_this": 49.657682966631334,
- "iqr_fwd_pe_this": 31.52977449191971,
+ "median_fwd_pe_this": 30.718460840594,
+ "median_fwd_pe_next": 18.31176392454656,
+ "p25_fwd_pe_this": 16.92777827618054,
+ "p75_fwd_pe_this": 48.93412417304096,
+ "iqr_fwd_pe_this": 32.006345896860424,
  "median_growth": 0.7153511087645195,
- "median_trailing_pe": 49.33050283945336,
+ "median_trailing_pe": 48.5128080837396,
  "cheapest": {
   "ticker": "6869.HK",
   "name": "YOFC (H)",
-  "fwd_pe_2026": 6.574175105696429,
+  "fwd_pe_2026": 6.582276368919714,
   "growth": 0.32667749489275,
   "coverage": "covered"
  },
  "priciest": {
   "ticker": "688048.SS",
   "name": "Everbright Photonics",
-  "fwd_pe_2026": 265.6400384985563,
+  "fwd_pe_2026": 272.95476419634264,
   "growth": 1.434071222329162,
   "coverage": "covered"
  },
@@ -709,11 +709,11 @@
    "name": "YOFC",
    "primary": "601869.SS",
    "secondary": "6869.HK",
-   "primary_pe": 30.01668255481411,
-   "secondary_pe": 8.23304974565944,
+   "primary_pe": 31.09509056244042,
+   "secondary_pe": 8.243195216695373,
    "basis": "both lines on 601869.SS's consensus for calendar 2026",
    "nm": null,
-   "premium": 2.645876495601069
+   "premium": 2.7722132916932396
   }
  ],
  "share_base_artefacts": [
@@ -721,9 +721,9 @@
    "ticker": "6869.HK",
    "name": "YOFC (H)",
    "primary": "601869.SS",
-   "implied_shares": 1423658758.151571,
-   "primary_implied_shares": 821905083.604605,
-   "gap": 0.7321449721516171
+   "implied_shares": 1423658793.7476923,
+   "primary_implied_shares": 821905133.7037747,
+   "gap": 0.7321449098781241
   }
  ],
  "excluded_from_pool": [

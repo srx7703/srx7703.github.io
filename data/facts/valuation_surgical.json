@@ -1,12 +1,12 @@
 {
- "generated_at": "2026-12-09T21:47:08.589573+00:00",
+ "generated_at": "2026-12-10T23:38:06.921574+00:00",
  "track": "surgical",
  "label": "Surgical robots",
  "years": [
   2026,
   2027
  ],
- "as_of_price": "2026-12-09T21:45:07+00:00",
+ "as_of_price": "2026-12-10T23:36:06+00:00",
  "as_of_estimates": "2026-12-07T21:04:11+00:00",
  "as_of_fx": "2026-12-04",
  "n_listings": 8,
@@ -16,17 +16,17 @@
  "n_thin": 0,
  "n_nm": 2,
  "n_stale_prices": 0,
- "median_fwd_pe_this": 31.34547976363276,
- "median_fwd_pe_next": 28.199365484915866,
- "p25_fwd_pe_this": 19.177400477719882,
- "p75_fwd_pe_this": 108.71876476302725,
- "iqr_fwd_pe_this": 89.54136428530737,
+ "median_fwd_pe_this": 30.132274991030542,
+ "median_fwd_pe_next": 27.518104843977515,
+ "p25_fwd_pe_this": 18.948208385945414,
+ "p75_fwd_pe_this": 113.33212493046301,
+ "iqr_fwd_pe_this": 94.3839165445176,
  "median_growth": 0.11839914192820111,
  "median_trailing_pe": 30.570590850179425,
  "cheapest": {
   "ticker": "MDT",
   "name": "Medtronic",
-  "fwd_pe_2026": 15.980809281928968,
+  "fwd_pe_2026": 15.441242172840184,
   "growth": 0.06420963155929149,
   "coverage": "covered"
  },
