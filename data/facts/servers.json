@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-04T07:02:45+00:00",
+ "generated_at": "2026-12-11T02:45:47+00:00",
  "groups": {
   "oem": "Brand makers (OEM)",
   "odm": "Taiwan makers building to the customer's design (ODM)",
@@ -208,7 +208,7 @@
    "comparator": true
   }
  ],
- "latest_month": "2026-10",
+ "latest_month": "2026-11",
  "scorecard": [
   {
    "key": "DELL",
@@ -216,17 +216,17 @@
    "name_cn": "戴尔",
    "group": "oem",
    "comparator": false,
-   "ttm_end": "2026Q2",
+   "ttm_end": "2026Q3",
    "currency": "USD",
-   "revenue": 151197000000.0,
-   "growth": 0.4903450927048525,
-   "gross_margin": 0.19798673254098956,
-   "operating_margin": 0.0942611295197656,
+   "revenue": 179129000000.0,
+   "growth": 0.7209049860697474,
+   "gross_margin": 0.20041980918779204,
+   "operating_margin": 0.10927878791262163,
    "gross_margin_2023": 0.23456460434113827,
    "operating_margin_2023": 0.05635788754059135,
-   "inventory_days": 64.08314228694893,
+   "inventory_days": 75.03463010025973,
    "inventory_days_2023": 18.255857766861578,
-   "receivable_days": 55.32563476788561
+   "receivable_days": 58.98553556375573
   },
   {
    "key": "HPE",
@@ -664,7 +664,6 @@
  "q1": {
   "g_oem": null,
   "oem_missing": [
-   "DELL",
    "HPE",
    "0992.HK"
   ],
@@ -692,7 +691,7 @@
   },
   "verdict": "pending",
   "qualifying": {
-   "DELL": null,
+   "DELL": "2026Q3",
    "HPE": null,
    "SMCI": "2026Q3",
    "0992.HK": null
@@ -700,7 +699,6 @@
   "prior_year": {
    "g_oem": null,
    "oem_missing": [
-    "DELL",
     "HPE",
     "0992.HK"
    ],
@@ -729,7 +727,7 @@
    "verdict": "pending"
   },
   "provisional": {
-   "g_oem": 0.9853548936534386,
+   "g_oem": 1.2214026911523326,
    "oem_missing": [],
    "groups": {
     "primary": {
@@ -739,7 +737,7 @@
       "2356"
      ],
      "g_odm": 0.8330170286331273,
-     "R": 0.9232692021425046,
+     "R": 0.8251619735286565,
      "verdict": "refuted"
     },
     "robustness": {
@@ -749,13 +747,13 @@
       "6669"
      ],
      "g_odm": 0.6921300447137202,
-     "R": 0.8523060789398071,
+     "R": 0.7617394412338373,
      "verdict": "refuted"
     }
    },
    "verdict": "refuted",
    "quarters": {
-    "DELL": "2026Q2",
+    "DELL": "2026Q3",
     "HPE": "2026Q2",
     "SMCI": "2026Q3",
     "0992.HK": "2026Q2"
@@ -773,9 +771,14 @@
      "operating_margin": 0.05635788754059135,
      "operating_income": 5276000000.0
     },
-    "after": null,
-    "pattern": null,
-    "weak_pattern": null
+    "after": {
+     "revenue": 179129000000.0,
+     "gross_margin": 0.20041980918779204,
+     "operating_margin": 0.10927878791262163,
+     "operating_income": 19575000000.0
+    },
+    "pattern": true,
+    "weak_pattern": true
    },
    "SMCI": {
     "before": {
@@ -982,23 +985,22 @@
     "weak_pattern": true
    }
   },
-  "n": 7,
-  "shows": 2,
+  "n": 8,
+  "shows": 3,
   "placebo_shows": 1,
   "verdict": "pending",
   "missing": [
-   "DELL",
    "CLS"
   ],
   "without_wistron": {
-   "n": 6,
-   "shows": 1
+   "n": 7,
+   "shows": 2
   },
-  "weak_shows": 7,
+  "weak_shows": 8,
   "grading_date": "2026-12-31",
   "provisional_verdict": "refuted",
   "latest_quarters": {
-   "DELL": "2026Q2",
+   "DELL": "2026Q3",
    "SMCI": "2026Q3",
    "CLS": "2026Q3",
    "2382": "2026Q3",
@@ -1518,8 +1520,11 @@
     "lo80_k": 316753764.0,
     "hi80_k": 557613014.0,
     "name": "Quanta Computer",
-    "actual_k": null,
-    "naive_k": null
+    "actual_k": 370243708.0,
+    "naive_k": 353250414.0,
+    "inside": true,
+    "error": 0.143200507812546,
+    "naive_error": -0.04589759024345119
    },
    {
     "code": "6669",
@@ -1533,8 +1538,11 @@
     "lo80_k": 118339509.0,
     "hi80_k": 234938892.0,
     "name": "Wiwynn",
-    "actual_k": null,
-    "naive_k": null
+    "actual_k": 171565687.0,
+    "naive_k": 165131828.0,
+    "inside": true,
+    "error": 7.300410833321891e-05,
+    "naive_error": -0.037500849455987084
    },
    {
     "code": "3231",
@@ -1548,8 +1556,11 @@
     "lo80_k": 532724212.0,
     "hi80_k": 780993776.0,
     "name": "Wistron",
-    "actual_k": null,
-    "naive_k": null
+    "actual_k": 560866508.0,
+    "naive_k": 402614772.0,
+    "inside": true,
+    "error": 0.11947547597190455,
+    "naive_error": -0.28215579597418217
    },
    {
     "code": "2356",
@@ -1563,8 +1574,11 @@
     "lo80_k": 62168581.0,
     "hi80_k": 97797821.0,
     "name": "Inventec",
-    "actual_k": null,
-    "naive_k": null
+    "actual_k": 85136298.0,
+    "naive_k": 79966204.0,
+    "inside": true,
+    "error": -0.09186375475240893,
+    "naive_error": -0.06072725877744889
    },
    {
     "code": "2317",
@@ -1578,8 +1592,11 @@
     "lo80_k": 1017541605.0,
     "hi80_k": 1489634639.0,
     "name": "Hon Hai (Foxconn)",
-    "actual_k": null,
-    "naive_k": null
+    "actual_k": 1260797140.0,
+    "naive_k": 1305319612.0,
+    "inside": true,
+    "error": -0.026517507804625917,
+    "naive_error": 0.03531295446942395
    },
    {
     "code": "2376",
@@ -1593,8 +1610,11 @@
     "lo80_k": 48662665.0,
     "hi80_k": 94356227.0,
     "name": "Gigabyte",
-    "actual_k": null,
-    "naive_k": null
+    "actual_k": 62952601.0,
+    "naive_k": 67036128.0,
+    "inside": true,
+    "error": 0.07488778740055557,
+    "naive_error": 0.06486669232300657
    },
    {
     "code": "2357",
@@ -1608,8 +1628,11 @@
     "lo80_k": 79062390.0,
     "hi80_k": 113164414.0,
     "name": "ASUS",
-    "actual_k": null,
-    "naive_k": null
+    "actual_k": 96063114.0,
+    "naive_k": 107619902.0,
+    "inside": true,
+    "error": 0.0006371436178926881,
+    "naive_error": 0.12030411589613887
    },
    {
     "code": "3706",
@@ -1623,16 +1646,19 @@
     "lo80_k": 10706238.0,
     "hi80_k": 21154329.0,
     "name": "MiTAC Holdings",
-    "actual_k": null,
-    "naive_k": null
+    "actual_k": 17139108.0,
+    "naive_k": 18912799.0,
+    "inside": true,
+    "error": -0.15074845201979004,
+    "naive_error": 0.10348794114606208
    }
   ],
   "n": 8,
-  "scored": 0,
-  "inside": 0,
-  "median_abs_error": null,
-  "naive_median_abs_error": null,
-  "status": "pending"
+  "scored": 8,
+  "inside": 8,
+  "median_abs_error": 0.08337577107648225,
+  "naive_median_abs_error": 0.06279697555022773,
+  "status": "scored"
  },
  "customers": {
   "summary": [
@@ -7582,12 +7608,12 @@
   {
    "name": "Taiwan monthly revenue",
    "status": "pass",
-   "detail": "9 makers, through 2026-10"
+   "detail": "9 makers, through 2026-11"
   },
   {
    "name": "SEC filings",
    "status": "pass",
-   "detail": "13 filers, 31973 facts"
+   "detail": "13 filers, 32073 facts"
   },
   {
    "name": "A-share statements",
