@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-09T22:45:47+00:00",
+ "generated_at": "2026-12-16T18:22:49+00:00",
  "companies": {
   "AFRM": {
    "company": "Affirm",
@@ -643,14 +643,14 @@
     ]
    },
    "quarters": {
-    "revenue": 8,
-    "gross_profit": 8,
-    "op_income": 8,
-    "net_income": 10,
-    "ocf": 7,
-    "capex": 7,
-    "cap_software": 7,
-    "sbc": 8
+    "revenue": 9,
+    "gross_profit": 9,
+    "op_income": 9,
+    "net_income": 11,
+    "ocf": 8,
+    "capex": 8,
+    "cap_software": 8,
+    "sbc": 9
    },
    "ltm_basis": {
     "revenue": "4Q",
@@ -1040,21 +1040,6 @@
   }
  },
  "checks": [
-  {
-   "name": "Frames NAVN revenue",
-   "status": "warn",
-   "detail": "NAVN revenue CY2026Q3 missing in companyfacts and in frames us-gaap/RevenueFromContractWithCustomerExcludingAssessedTax"
-  },
-  {
-   "name": "Frames NAVN op_income",
-   "status": "warn",
-   "detail": "NAVN op_income CY2026Q3 missing in companyfacts and in frames us-gaap/OperatingIncomeLoss"
-  },
-  {
-   "name": "Frames NAVN net_income",
-   "status": "warn",
-   "detail": "NAVN net_income CY2026Q3 missing in companyfacts and in frames us-gaap/NetIncomeLoss"
-  },
   {
    "name": "Frames DLO revenue",
    "status": "warn",
