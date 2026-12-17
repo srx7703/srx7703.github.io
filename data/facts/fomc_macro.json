@@ -1,35 +1,35 @@
 {
  "project": "fomc-markets",
- "generated_at": "2026-12-16T17:29:04+00:00",
+ "generated_at": "2026-12-17T13:29:27+00:00",
  "window": {
   "from": "2025-01-01",
-  "to": "2026-12-16"
+  "to": "2026-12-17"
  },
  "forward_from": "2026-09-24",
  "series": {
   "DFEDTARU": {
    "label": "Federal funds target range, upper bound",
-   "last": "2026-12-16"
+   "last": "2026-12-17"
   },
   "DGS2": {
    "label": "2-year Treasury yield",
-   "last": "2026-12-14"
+   "last": "2026-12-15"
   },
   "T5YIE": {
    "label": "5-year breakeven inflation",
-   "last": "2026-12-15"
+   "last": "2026-12-16"
   },
   "T5YIFR": {
    "label": "5-year, 5-year forward inflation expectation",
-   "last": "2026-12-15"
+   "last": "2026-12-16"
   },
   "DCOILWTICO": {
    "label": "WTI crude oil, Cushing",
-   "last": "2026-12-08"
+   "last": "2026-12-15"
   },
   "DCOILBRENTEU": {
    "label": "Brent crude oil, Europe",
-   "last": "2026-12-08"
+   "last": "2026-12-15"
   }
  },
  "claims": {
@@ -40,13 +40,13 @@
  "overlay": {
   "coverage": {
    "polymarket": {
-    "days": 715,
-    "with_next2": 714,
+    "days": 716,
+    "with_next2": 715,
     "first_next2": "2025-01-01"
    },
    "kalshi": {
-    "days": 715,
-    "with_next2": 496,
+    "days": 716,
+    "with_next2": 497,
     "first_next2": "2025-08-05"
    }
   },
@@ -55,7 +55,7 @@
   "endpoints": {
    "implied_polymarket": [
     4.37,
-    4.57
+    4.58
    ],
    "implied_polymarket_low": {
     "value": 3.55,
@@ -67,11 +67,11 @@
    ],
    "dgs2": [
     4.25,
-    4.72
+    4.67
    ],
    "wti": [
     73.79,
-    84.21
+    77.73
    ]
   },
   "in_sample": {
@@ -89,15 +89,15 @@
   },
   "forward": {
    "from": "2026-09-24",
-   "to": "2026-12-16",
-   "n_days_2y": 52,
-   "corr_daily_change_vs_2y": 0.713,
-   "n_days_oil": 49,
-   "corr_daily_change_vs_wti": 0.061,
-   "wti_5pct_days": 7,
+   "to": "2026-12-17",
+   "n_days_2y": 53,
+   "corr_daily_change_vs_2y": 0.708,
+   "n_days_oil": 53,
+   "corr_daily_change_vs_wti": 0.036,
+   "wti_5pct_days": 8,
    "wti_5pct_same_direction": 4,
-   "n_days_both_platforms": 84,
-   "mean_abs_platform_gap_bps": 0.74,
+   "n_days_both_platforms": 85,
+   "mean_abs_platform_gap_bps": 0.73,
    "share_days_gap_over_5bps": 0.0
   }
  },
@@ -621,17 +621,17 @@
     "label": "On days WTI moves 5% or more, the two-meeting expectation moves the same way",
     "threshold": "share > 0.5",
     "min_n": 8,
-    "n": 7,
-    "value": 0.571,
-    "status": "collecting"
+    "n": 8,
+    "value": 0.5,
+    "status": "failing"
    },
    {
     "id": "treasury",
     "label": "Daily changes in the implied rate and the 2-year yield correlate",
     "threshold": "correlation > 0.3",
     "min_n": 60,
-    "n": 52,
-    "value": 0.713,
+    "n": 53,
+    "value": 0.708,
     "status": "collecting"
    },
    {
@@ -648,7 +648,7 @@
     "label": "Polymarket and Kalshi two-meeting expectations stay within 5 bps",
     "threshold": "share of days over 5 bps < 0.1",
     "min_n": 60,
-    "n": 84,
+    "n": 85,
     "value": 0.0,
     "status": "holding"
    }
@@ -662,8 +662,8 @@
   },
   {
    "name": "Market data current",
-   "status": "warn",
-   "detail": "DFEDTARU 2026-12-16, DGS2 2026-12-14, T5YIE 2026-12-15, T5YIFR 2026-12-15, DCOILWTICO 2026-12-08, DCOILBRENTEU 2026-12-08"
+   "status": "pass",
+   "detail": "DFEDTARU 2026-12-17, DGS2 2026-12-15, T5YIE 2026-12-16, T5YIFR 2026-12-16, DCOILWTICO 2026-12-15, DCOILBRENTEU 2026-12-15"
   },
   {
    "name": "Claims as first printed",
@@ -673,7 +673,7 @@
   {
    "name": "Rolling expectation coverage",
    "status": "pass",
-   "detail": "polymarket: 714/715 days; kalshi: 496/715 days"
+   "detail": "polymarket: 715/716 days; kalshi: 497/716 days"
   },
   {
    "name": "Release calendar ahead",
