@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-13T01:11:48+00:00",
+ "generated_at": "2026-12-17T15:54:00+00:00",
  "groups": {
   "oem": "Brand makers (OEM)",
   "odm": "Taiwan makers building to the customer's design (ODM)",
@@ -234,12 +234,12 @@
    "name_cn": "慧与",
    "group": "oem",
    "comparator": false,
-   "ttm_end": "2026Q2",
+   "ttm_end": "2026Q3",
    "currency": "USD",
-   "revenue": 41871000000.0,
-   "growth": 0.2659410430839002,
+   "revenue": 46739000000.0,
+   "growth": 0.3628119897364124,
    "gross_margin": null,
-   "operating_margin": 0.06214324950443027,
+   "operating_margin": 0.09764864460086865,
    "gross_margin_2023": null,
    "operating_margin_2023": 0.0419153599730231,
    "inventory_days": null,
@@ -664,7 +664,6 @@
  "q1": {
   "g_oem": null,
   "oem_missing": [
-   "HPE",
    "0992.HK"
   ],
   "groups": {
@@ -692,14 +691,13 @@
   "verdict": "pending",
   "qualifying": {
    "DELL": "2026Q3",
-   "HPE": null,
+   "HPE": "2026Q3",
    "SMCI": "2026Q3",
    "0992.HK": null
   },
   "prior_year": {
    "g_oem": null,
    "oem_missing": [
-    "HPE",
     "0992.HK"
    ],
    "groups": {
@@ -727,7 +725,7 @@
    "verdict": "pending"
   },
   "provisional": {
-   "g_oem": 1.2214026911523326,
+   "g_oem": 1.2722609413000465,
    "oem_missing": [],
    "groups": {
     "primary": {
@@ -737,7 +735,7 @@
       "2356"
      ],
      "g_odm": 0.8330170286331273,
-     "R": 0.8251619735286565,
+     "R": 0.8066930145726964,
      "verdict": "refuted"
     },
     "robustness": {
@@ -747,14 +745,14 @@
       "6669"
      ],
      "g_odm": 0.6921300447137202,
-     "R": 0.7617394412338373,
+     "R": 0.7446900195122786,
      "verdict": "refuted"
     }
    },
    "verdict": "refuted",
    "quarters": {
     "DELL": "2026Q3",
-    "HPE": "2026Q2",
+    "HPE": "2026Q3",
     "SMCI": "2026Q3",
     "0992.HK": "2026Q2"
    }
@@ -1010,7 +1008,7 @@
    "601138.SS": "2026Q3",
    "000977.SZ": "2026Q3",
    "0992.HK": "2026Q2",
-   "HPE": "2026Q2",
+   "HPE": "2026Q3",
    "2376": "2026Q3",
    "CSCO": "2026Q3",
    "4938": "2026Q3",
@@ -7285,49 +7283,49 @@
   },
   {
    "quarter": "2024Q3",
-   "oem": 0.4920217156225313,
+   "oem": 0.5030029931914617,
    "odm": 0.08206561443818217,
    "odm_robust": 0.0938463226007531
   },
   {
    "quarter": "2024Q4",
-   "oem": 0.6106730858872196,
+   "oem": 0.6215557858163827,
    "odm": 0.22047590388302574,
    "odm_robust": 0.27088304732362256
   },
   {
    "quarter": "2025Q1",
-   "oem": 0.522061134921562,
+   "oem": 0.5319009200236484,
    "odm": 0.3438963429554889,
    "odm_robust": 0.4561824507548917
   },
   {
    "quarter": "2025Q2",
-   "oem": 0.42610891139779294,
+   "oem": 0.43453958603239795,
    "odm": 0.5254237558262966,
    "odm_robust": 0.6040046090281492
   },
   {
    "quarter": "2025Q3",
-   "oem": 0.2789882005791564,
+   "oem": 0.27071316781428556,
    "odm": 0.5792355909899951,
    "odm_robust": 0.6035013829764317
   },
   {
    "quarter": "2025Q4",
-   "oem": 0.3834724997176928,
+   "oem": 0.37517008956573594,
    "odm": 0.6693022636465291,
    "odm_robust": 0.6131847819703966
   },
   {
    "quarter": "2026Q1",
-   "oem": 0.6538022693774548,
+   "oem": 0.6441197671197607,
    "odm": 0.7786652452747387,
    "odm_robust": 0.608000658003216
   },
   {
    "quarter": "2026Q2",
-   "oem": 0.7970638525414675,
+   "oem": 0.7873629613385131,
    "odm": 0.745017884024259,
    "odm_robust": 0.6040407417530742
   },
@@ -7613,7 +7611,7 @@
   {
    "name": "SEC filings",
    "status": "pass",
-   "detail": "13 filers, 32073 facts"
+   "detail": "13 filers, 32188 facts"
   },
   {
    "name": "A-share statements",
