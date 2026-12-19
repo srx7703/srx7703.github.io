@@ -1,9 +1,9 @@
 {
  "project": "fomc-markets",
- "generated_at": "2026-12-18T13:03:56+00:00",
+ "generated_at": "2026-12-19T12:33:42+00:00",
  "window": {
   "from": "2025-01-01",
-  "to": "2026-12-18"
+  "to": "2026-12-19"
  },
  "forward_from": "2026-09-24",
  "series": {
@@ -13,11 +13,11 @@
   },
   "DGS2": {
    "label": "2-year Treasury yield",
-   "last": "2026-12-16"
+   "last": "2026-12-17"
   },
   "T5YIE": {
    "label": "5-year breakeven inflation",
-   "last": "2026-12-17"
+   "last": "2026-12-18"
   },
   "T5YIFR": {
    "label": "5-year, 5-year forward inflation expectation",
@@ -40,13 +40,13 @@
  "overlay": {
   "coverage": {
    "polymarket": {
-    "days": 717,
-    "with_next2": 716,
+    "days": 718,
+    "with_next2": 717,
     "first_next2": "2025-01-01"
    },
    "kalshi": {
-    "days": 717,
-    "with_next2": 498,
+    "days": 718,
+    "with_next2": 499,
     "first_next2": "2025-08-05"
    }
   },
@@ -67,7 +67,7 @@
    ],
    "dgs2": [
     4.25,
-    4.71
+    4.81
    ],
    "wti": [
     73.79,
@@ -89,15 +89,15 @@
   },
   "forward": {
    "from": "2026-09-24",
-   "to": "2026-12-18",
-   "n_days_2y": 54,
-   "corr_daily_change_vs_2y": 0.704,
+   "to": "2026-12-19",
+   "n_days_2y": 55,
+   "corr_daily_change_vs_2y": 0.699,
    "n_days_oil": 53,
    "corr_daily_change_vs_wti": 0.036,
    "wti_5pct_days": 8,
    "wti_5pct_same_direction": 4,
-   "n_days_both_platforms": 86,
-   "mean_abs_platform_gap_bps": 0.74,
+   "n_days_both_platforms": 87,
+   "mean_abs_platform_gap_bps": 0.72,
    "share_days_gap_over_5bps": 0.0
   }
  },
@@ -425,18 +425,18 @@
   "stats": {
    "platform": "polymarket",
    "placebo": {
-    "n": 154,
+    "n": 155,
     "median_abs_bps": 0.05,
     "p90_abs_bps": 0.48,
     "clock_et": "08:30",
     "by_platform": {
      "polymarket": {
-      "n": 154,
+      "n": 155,
       "median_abs_bps": 0.05,
       "p90_abs_bps": 0.48
      },
      "kalshi": {
-      "n": 154,
+      "n": 155,
       "median_abs_bps": 0.0,
       "p90_abs_bps": 0.37
      }
@@ -630,8 +630,8 @@
     "label": "Daily changes in the implied rate and the 2-year yield correlate",
     "threshold": "correlation > 0.3",
     "min_n": 60,
-    "n": 54,
-    "value": 0.704,
+    "n": 55,
+    "value": 0.699,
     "status": "collecting"
    },
    {
@@ -648,7 +648,7 @@
     "label": "Polymarket and Kalshi two-meeting expectations stay within 5 bps",
     "threshold": "share of days over 5 bps < 0.1",
     "min_n": 60,
-    "n": 86,
+    "n": 87,
     "value": 0.0,
     "status": "holding"
    }
@@ -657,13 +657,13 @@
  "checks": [
   {
    "name": "FRED series",
-   "status": "pass",
-   "detail": "all fetched"
+   "status": "warn",
+   "detail": "failed this run (last good data kept): DFEDTARU, T5YIFR, DCOILWTICO, DCOILBRENTEU"
   },
   {
    "name": "Market data current",
    "status": "pass",
-   "detail": "DFEDTARU 2026-12-17, DGS2 2026-12-16, T5YIE 2026-12-17, T5YIFR 2026-12-17, DCOILWTICO 2026-12-15, DCOILBRENTEU 2026-12-15"
+   "detail": "DFEDTARU 2026-12-17, DGS2 2026-12-17, T5YIE 2026-12-18, T5YIFR 2026-12-17, DCOILWTICO 2026-12-15, DCOILBRENTEU 2026-12-15"
   },
   {
    "name": "Claims as first printed",
@@ -673,7 +673,7 @@
   {
    "name": "Rolling expectation coverage",
    "status": "pass",
-   "detail": "polymarket: 716/717 days; kalshi: 498/717 days"
+   "detail": "polymarket: 717/718 days; kalshi: 499/718 days"
   },
   {
    "name": "Release calendar ahead",
@@ -698,7 +698,7 @@
   {
    "name": "Placebo windows",
    "status": "pass",
-   "detail": "154 quiet-day windows on polymarket"
+   "detail": "155 quiet-day windows on polymarket"
   }
  ]
 }
