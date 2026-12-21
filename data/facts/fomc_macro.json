@@ -1,6 +1,6 @@
 {
  "project": "fomc-markets",
- "generated_at": "2026-12-21T15:51:14+00:00",
+ "generated_at": "2026-12-21T17:03:03+00:00",
  "window": {
   "from": "2025-01-01",
   "to": "2026-12-21"
@@ -9,7 +9,7 @@
  "series": {
   "DFEDTARU": {
    "label": "Federal funds target range, upper bound",
-   "last": "2026-12-17"
+   "last": "2026-12-21"
   },
   "DGS2": {
    "label": "2-year Treasury yield",
@@ -658,12 +658,12 @@
   {
    "name": "FRED series",
    "status": "warn",
-   "detail": "failed this run (last good data kept): DFEDTARU, DGS2, T5YIE, T5YIFR, DCOILWTICO, DCOILBRENTEU"
+   "detail": "failed this run (last good data kept): T5YIE, T5YIFR, DCOILWTICO, DCOILBRENTEU"
   },
   {
    "name": "Market data current",
    "status": "pass",
-   "detail": "DFEDTARU 2026-12-17, DGS2 2026-12-17, T5YIE 2026-12-18, T5YIFR 2026-12-17, DCOILWTICO 2026-12-15, DCOILBRENTEU 2026-12-15"
+   "detail": "DFEDTARU 2026-12-21, DGS2 2026-12-17, T5YIE 2026-12-18, T5YIFR 2026-12-17, DCOILWTICO 2026-12-15, DCOILBRENTEU 2026-12-15"
   },
   {
    "name": "Claims as first printed",

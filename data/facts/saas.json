@@ -1,9 +1,9 @@
 {
  "project": "saas-benchmark",
- "generated_at": "2026-12-15T03:38:54+00:00",
+ "generated_at": "2026-12-21T16:53:14+00:00",
  "first_refresh": "2026-09-16T06:34:15+00:00",
- "last_refresh": "2026-12-15T03:38:52+00:00",
- "n_refreshes": 14,
+ "last_refresh": "2026-12-21T16:53:12+00:00",
+ "n_refreshes": 15,
  "rule_of_40_p25": 42.1,
  "rule_of_40_p75": 52.8,
  "companies": 29,
@@ -27,7 +27,7 @@
   },
   {
    "ticker": "PANW",
-   "name": "PALO ALTO NETWORKS, INC",
+   "name": "Palo Alto Networks Inc",
    "quarter_end": "2026-10-31",
    "rule_of_40": 64.6,
    "rev_growth": 0.303,
