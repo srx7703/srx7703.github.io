@@ -1,9 +1,9 @@
 {
  "project": "fomc-markets",
- "generated_at": "2026-12-20T12:40:17+00:00",
+ "generated_at": "2026-12-21T15:51:14+00:00",
  "window": {
   "from": "2025-01-01",
-  "to": "2026-12-20"
+  "to": "2026-12-21"
  },
  "forward_from": "2026-09-24",
  "series": {
@@ -40,13 +40,13 @@
  "overlay": {
   "coverage": {
    "polymarket": {
-    "days": 719,
-    "with_next2": 718,
+    "days": 720,
+    "with_next2": 719,
     "first_next2": "2025-01-01"
    },
    "kalshi": {
-    "days": 719,
-    "with_next2": 500,
+    "days": 720,
+    "with_next2": 501,
     "first_next2": "2025-08-05"
    }
   },
@@ -89,15 +89,15 @@
   },
   "forward": {
    "from": "2026-09-24",
-   "to": "2026-12-20",
+   "to": "2026-12-21",
    "n_days_2y": 55,
    "corr_daily_change_vs_2y": 0.699,
    "n_days_oil": 53,
    "corr_daily_change_vs_wti": 0.036,
    "wti_5pct_days": 8,
    "wti_5pct_same_direction": 4,
-   "n_days_both_platforms": 88,
-   "mean_abs_platform_gap_bps": 0.72,
+   "n_days_both_platforms": 89,
+   "mean_abs_platform_gap_bps": 0.73,
    "share_days_gap_over_5bps": 0.0
   }
  },
@@ -648,7 +648,7 @@
     "label": "Polymarket and Kalshi two-meeting expectations stay within 5 bps",
     "threshold": "share of days over 5 bps < 0.1",
     "min_n": 60,
-    "n": 88,
+    "n": 89,
     "value": 0.0,
     "status": "holding"
    }
@@ -658,7 +658,7 @@
   {
    "name": "FRED series",
    "status": "warn",
-   "detail": "failed this run (last good data kept): DFEDTARU, DGS2, T5YIE, T5YIFR, DCOILBRENTEU"
+   "detail": "failed this run (last good data kept): DFEDTARU, DGS2, T5YIE, T5YIFR, DCOILWTICO, DCOILBRENTEU"
   },
   {
    "name": "Market data current",
@@ -673,7 +673,7 @@
   {
    "name": "Rolling expectation coverage",
    "status": "pass",
-   "detail": "polymarket: 718/719 days; kalshi: 500/719 days"
+   "detail": "polymarket: 719/720 days; kalshi: 501/720 days"
   },
   {
    "name": "Release calendar ahead",
