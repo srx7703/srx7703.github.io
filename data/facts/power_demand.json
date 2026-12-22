@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T03:47:54.684907+00:00",
+ "generated_at": "2026-12-22T15:58:17.589864+00:00",
  "inventory_vintage": "2026-10",
  "headline": {
   "commercial_share_of_us_growth": 0.6123,
@@ -1170,7 +1170,7 @@
     "last_checked": "2026-09-18",
     "quote": "climbed from 58 TWh in 2014 to 176 TWh in 2023",
     "caveat": "Covers servers, storage, network equipment and cooling and power infrastructure inside US data centers, and excludes cryptocurrency mining, which Berkeley Lab estimates separately. It is electricity delivered to the site, so transmission and distribution losses upstream are not counted.",
-    "stale": false,
+    "stale": true,
     "unconfirmed": false
    },
    {
@@ -1189,7 +1189,7 @@
     "last_checked": "2026-09-18",
     "quote": "data centers consumed about 76 TWh, representing 1.9% of total",
     "caveat": "Excludes cryptocurrency mining, which this report models separately in its own section. Includes on-site cooling and power infrastructure but not transmission and distribution losses, and not electricity generated on site.",
-    "stale": false,
+    "stale": true,
     "unconfirmed": false
    },
    {
@@ -1208,7 +1208,7 @@
     "last_checked": "2026-09-18",
     "quote": "reaching 176 TWh by 2023, representing 4.4% of total U.S. electricity consumption",
     "caveat": "Excludes cryptocurrency mining, which the report estimates separately, so it is not comparable with estimates such as EPRI's that fold mining in. Includes cooling and power infrastructure at the site; excludes grid losses.",
-    "stale": false,
+    "stale": true,
     "unconfirmed": false
    },
    {
@@ -1227,7 +1227,7 @@
     "last_checked": "2026-09-18",
     "quote": "the low and high end of roughly 325 and 580 TWh in 2028",
     "caveat": "Excludes cryptocurrency mining and grid losses. The spread comes from assumptions about GPU shipments, how hard and how often AI servers run, and cooling system choice; it is not a probability range and the report attaches no likelihood to either end.",
-    "stale": false,
+    "stale": true,
     "unconfirmed": false
    },
    {
@@ -1246,7 +1246,7 @@
     "last_checked": "2026-09-18",
     "quote": "the low and high end of roughly 325 and 580 TWh in 2028",
     "caveat": "Excludes cryptocurrency mining and grid losses. The high end assumes GPU shipments at the top of the modelled range running near their rated power for most of the year; the report treats it as a bound, not an expectation.",
-    "stale": false,
+    "stale": true,
     "unconfirmed": false
    },
    {
@@ -1265,7 +1265,7 @@
     "last_checked": "2026-09-18",
     "quote": "data centers in the U.S. consumed an estimated 70 billion kWh",
     "caveat": "Superseded: the same team's 2024 report revised 2014 down to about 58 TWh after updated shipment data, a changed definition of data center space types and lower assumed power for high-end servers. Excludes cryptocurrency mining and grid losses.",
-    "stale": false,
+    "stale": true,
     "unconfirmed": false
    },
    {
@@ -1284,7 +1284,7 @@
     "last_checked": "2026-09-18",
     "quote": "data centers are projected to consume approximately 73 billion kWh in 2020",
     "caveat": "Badly superseded and kept as a record of how flat the view was before AI. This case assumed efficiency gains would keep consumption nearly level; the 2024 report says none of the 2016 scenarios captured the rise of AI. Excludes cryptocurrency mining.",
-    "stale": false,
+    "stale": true,
     "unconfirmed": false
    },
    {
@@ -1303,7 +1303,7 @@
     "last_checked": "2026-09-18",
     "quote": "sector consumed about 61 billion kilowatt-hours (kWh) in 2006",
     "caveat": "Covers servers, storage, networking and the power and cooling infrastructure that supports them, which the report puts at half the total. Pre-dates cryptocurrency mining entirely, and excludes grid losses.",
-    "stale": false,
+    "stale": true,
     "unconfirmed": false
    },
    {
@@ -1322,7 +1322,7 @@
     "last_checked": "2026-09-18",
     "quote": "electricity use is expected to rise to about 107 billion kWh",
     "caveat": "Superseded and far too high: later work put actual 2011 US data center use nearer 70 TWh, because virtualisation and the shift to hyperscale facilities cut consumption in ways this case did not foresee. Excludes cryptocurrency mining and grid losses.",
-    "stale": false,
+    "stale": true,
     "unconfirmed": false
    },
    {
@@ -1341,7 +1341,7 @@
     "last_checked": "2026-09-18",
     "quote": "historical trends scenario is estimated at about 125 billion kWh",
     "caveat": "A deliberate counterfactual rather than a forecast: it extrapolates 2000-2006 trends assuming no further efficiency improvement, so it is the report's upper bound and not what EPA expected. Excludes cryptocurrency mining and grid losses.",
-    "stale": false,
+    "stale": true,
     "unconfirmed": false
    },
    {
@@ -1360,7 +1360,7 @@
     "last_checked": "2026-09-18",
     "quote": "versus an estimated 4% today",
     "caveat": "Cryptocurrency mining is explicitly excluded from this study, as are the grid losses upstream of the meter. The underlying quantity is an average 2023 data center load of about 152 TWh, well below Berkeley Lab's 176 TWh for the same year on a similar scope.",
-    "stale": false,
+    "stale": true,
     "unconfirmed": false
    },
    {
@@ -1379,7 +1379,7 @@
     "last_checked": "2026-09-18",
     "quote": "the graph shows the projection at a mid-range of 196.3 TWh/yr",
     "caveat": "Excludes cryptocurrency mining by design and excludes grid losses. This case applies a 3.7% annual load growth rate to a 2023 base, and its share assumes all other US load grows at 1% a year, so the percentage moves if the rest of the economy grows faster.",
-    "stale": false,
+    "stale": true,
     "unconfirmed": false
    },
    {
@@ -1398,7 +1398,7 @@
     "last_checked": "2026-09-18",
     "quote": "moderate growth 5% scenario, the projection predicts a mid-range of 214.0 TWh/yr",
     "caveat": "Excludes cryptocurrency mining and grid losses. A 5% annual load growth case; the share of national electricity assumes non-data-center load grows at 1% a year.",
-    "stale": false,
+    "stale": true,
     "unconfirmed": false
    },
    {
@@ -1417,7 +1417,7 @@
     "last_checked": "2026-09-18",
     "quote": "data center energy usage rises to a mid-range of 296.4 TWh/yr",
     "caveat": "Excludes cryptocurrency mining and grid losses. A 10% annual load growth case; the share of national electricity assumes non-data-center load grows at 1% a year.",
-    "stale": false,
+    "stale": true,
     "unconfirmed": false
    },
    {
@@ -1436,7 +1436,7 @@
     "last_checked": "2026-09-18",
     "quote": "data center electricity usage rising to an average of 403.9 TWh/year",
     "caveat": "Excludes cryptocurrency mining and grid losses. The 15% annual growth case, and the one behind the widely repeated headline that data centers could reach 9% of US electricity by 2030; it was the top of EPRI's 2024 range, not its central view.",
-    "stale": false,
+    "stale": true,
     "unconfirmed": false
    },
    {
@@ -1455,7 +1455,7 @@
     "last_checked": "2026-09-18",
     "quote": "In 2024, total U.S. data center electricity use is estimated at 177-192 TWh",
     "caveat": "The low end of the 177-192 TWh range EPRI publishes for 2024. Unlike EPRI's 2024 white paper and Berkeley Lab's series, these estimates include cryptocurrency mining alongside small- and large-scale data centers, which is part of why they sit above Berkeley Lab's 176 TWh for 2023.",
-    "stale": false,
+    "stale": true,
     "unconfirmed": false
    },
    {
@@ -1474,7 +1474,7 @@
     "last_checked": "2026-09-18",
     "quote": "In 2024, total U.S. data center electricity use is estimated at 177-192 TWh",
     "caveat": "The high end of the 177-192 TWh range EPRI publishes for 2024. Includes cryptocurrency mining as well as small- and large-scale data centers, so it is on a wider scope than Berkeley Lab's or EPRI's own 2024 figures. Excludes grid losses.",
-    "stale": false,
+    "stale": true,
     "unconfirmed": false
    },
    {
@@ -1493,7 +1493,7 @@
     "last_checked": "2026-09-18",
     "quote": "growing to roughly 380-790 TWh by 2030",
     "caveat": "Includes cryptocurrency mining, which EPRI's 2024 white paper excluded, so the jump against the earlier vintage is partly scope and mostly real development. The low case assumes most projects under construction plus about a quarter of those in advanced planning become operational; announced capacity is treated as a pipeline indicator, not a firm forecast.",
-    "stale": false,
+    "stale": true,
     "unconfirmed": false
    },
    {
@@ -1512,7 +1512,7 @@
     "last_checked": "2026-09-18",
     "quote": "growing to roughly 380-790 TWh by 2030",
     "caveat": "Includes cryptocurrency mining. The high case assumes projects in early planning also get built; EPRI cautions that announced nominal capacity should be read as a pipeline indicator rather than a near-term peak forecast, because ramp-up, on-site generation and load flexibility all cut into the realised figure.",
-    "stale": false,
+    "stale": true,
     "unconfirmed": false
    },
    {
@@ -1531,7 +1531,7 @@
     "last_checked": "2026-09-18",
     "quote": "Consumption increases by around 240 TWh (up 130%) in the United States",
     "caveat": "This is growth on top of the 2024 US level, not a total, and must never be added to a level from another row. The IEA counts all data centres including those used for cryptocurrency mining, and measures electricity delivered to the site, excluding grid losses.",
-    "stale": false,
+    "stale": true,
     "unconfirmed": false
    },
    {
@@ -1550,7 +1550,7 @@
     "last_checked": "2026-09-18",
     "quote": "around 1.5% of the world's electricity consumption in 2024, or 415 terawatt-hours",
     "caveat": "A world total, not a US one: the IEA puts the US at 45% of it. Quoting this figure as American is the commonest error in this literature. The 1.5% is a share of world electricity, so it is not comparable with the US share columns elsewhere in this table.",
-    "stale": false,
+    "stale": true,
     "unconfirmed": false
    },
    {
@@ -1569,7 +1569,7 @@
     "last_checked": "2026-09-18",
     "quote": "Data centre electricity consumption is set to more than double to around 945 TWh",
     "caveat": "A world total, not a US one. The IEA also runs Lift-Off, High Efficiency and Headwinds sensitivity cases which diverge mainly after 2030, so this Base Case figure is not the only IEA number in circulation for that year.",
-    "stale": false,
+    "stale": true,
     "unconfirmed": false
    },
    {
@@ -1588,7 +1588,7 @@
     "last_checked": "2026-09-18",
     "quote": "reaches between 446 billion kilowatthours (BkWh) and 818 billion BkWh",
     "caveat": "Servers only. Cooling, ventilation, power conversion and every other piece of data center infrastructure are outside this number, so it is roughly the IT-equipment share of what other rows in this table call data center consumption, and is not comparable with them. This case also assumes servers get 10% more efficient every three years after 2040.",
-    "stale": false,
+    "stale": true,
     "unconfirmed": false
    },
    {
@@ -1607,7 +1607,7 @@
     "last_checked": "2026-09-18",
     "quote": "reaches between 446 billion kilowatthours (BkWh) and 818 billion BkWh",
     "caveat": "Servers only, excluding cooling and other infrastructure, so it understates whole-facility consumption on the definition most other rows here use. EIA separately puts space cooling in this case 84 BkWh above the baseline in 2050, which gives a sense of what is left out.",
-    "stale": false,
+    "stale": true,
     "unconfirmed": false
    },
    {
@@ -1626,7 +1626,7 @@
     "last_checked": "2026-09-18",
     "quote": "Data centers will use 8% of US power by 2030, compared with 3%",
     "caveat": "A rounded share with no TWh published alongside it and no statement of whether cryptocurrency mining is inside or outside the definition. The free article summarises three underlying reports whose methods and scope are not public.",
-    "stale": false,
+    "stale": true,
     "unconfirmed": false
    },
    {
@@ -1645,7 +1645,7 @@
     "last_checked": "2026-09-18",
     "quote": "Data centers will use 8% of US power by 2030, compared with 3%",
     "caveat": "A single rounded share with no range and no TWh, and the article does not say whether cryptocurrency mining counts. The 160% growth figure in the headline is global, not American, and the two are often conflated.",
-    "stale": false,
+    "stale": true,
     "unconfirmed": false
    },
    {
@@ -1664,7 +1664,7 @@
     "last_checked": "2026-09-18",
     "quote": "US data center power demand is expected to climb from 31 gigawatts (GW)",
     "caveat": "Power in gigawatts, not annual energy, and derived from an assumed 70% capacity utilisation applied to installed capacity rather than measured. Do not compare it with a TWh row without converting. Built on a commercial facility-level dataset whose coverage is not public.",
-    "stale": false,
+    "stale": true,
     "unconfirmed": false
    },
    {
@@ -1683,7 +1683,7 @@
     "last_checked": "2026-09-18",
     "quote": "to 41 GW in 2026 and 66 GW the year after",
     "caveat": "Power in gigawatts, not annual energy. It already discounts announced schedules, assuming only about 50-60% of capacity planned for the next one to two years arrives on time. The related 8.5% figure Goldman quotes for 2027 is a share of peak summer demand, not of annual consumption.",
-    "stale": false,
+    "stale": true,
     "unconfirmed": false
    },
    {
@@ -1702,7 +1702,7 @@
     "last_checked": "2026-09-18",
     "quote": "roughly 90 GW are linked to data centers",
     "caveat": "Growth in peak demand in gigawatts, not annual energy, and growth on top of 2025 rather than a total. It is what utilities filed on FERC Form 714, so it counts requested and planned load, and Grid Strategies itself judges the data center portion overstated by about 25 GW because not every announced project completes.",
-    "stale": false,
+    "stale": true,
     "unconfirmed": false
    },
    {
@@ -1721,7 +1721,7 @@
     "last_checked": "2026-09-18",
     "quote": "aggregate utility data center load forecasts may exceed 90 GW",
     "caveat": "Peak demand growth in gigawatts on top of 2024, not annual energy and not a total. Drawn from utility filings, which record requested load rather than signed contracts; the same report notes industry specialists put five-year data center growth anywhere from 10 GW to 65 GW.",
-    "stale": false,
+    "stale": true,
     "unconfirmed": false
    },
    {
@@ -1740,7 +1740,7 @@
     "last_checked": "2026-09-18",
     "quote": "data centers are anticipated to represent 6% (or 260 TWh) of total electricity consumption",
     "caveat": "A single unnamed estimate with no range, and the piece does not state whether cryptocurrency mining is inside the definition. Most of the surrounding article is global, so the 1,065 TWh figure often quoted from it is a world total and not this one.",
-    "stale": false,
+    "stale": true,
     "unconfirmed": false
    },
    {
@@ -1759,7 +1759,7 @@
     "last_checked": "2026-09-18",
     "quote": "reaching 123 gigawatts, up from 4 gigawatts in 2024",
     "caveat": "AI data centers only, not all data centers, and power in gigawatts rather than annual energy, so it belongs beside none of the TWh rows without conversion and a scope adjustment. Cryptocurrency mining is outside it by definition.",
-    "stale": false,
+    "stale": true,
     "unconfirmed": false
    },
    {
@@ -1778,7 +1778,7 @@
     "last_checked": "2026-09-18",
     "quote": "expected to total roughly 130 GW in 2028",
     "caveat": "A world figure, not a US one, and power in gigawatts rather than annual energy. BCG's US statement in the same piece is that data centers account for up to 60% of total US load growth from 2023 to 2030, which is a share of growth and not a share of consumption.",
-    "stale": false,
+    "stale": true,
     "unconfirmed": false
    }
   ]
@@ -3872,7 +3872,7 @@
     "publish_date": "2024-12-06",
     "last_checked": "2026-09-18",
     "caveat": "The 2,260 MW is the combined nameplate capacity of three utility-owned plants Entergy will build on its own system, not a block of capacity sold to Meta under a contract; Entergy has not disclosed how much of the output Meta pays for or on what terms. The Louisiana Public Service Commission approved the certification in August 2025, which is why the row is marked permitted rather than announced.",
-    "stale": false,
+    "stale": true,
     "unconfirmed": false
    },
    {
@@ -3892,7 +3892,7 @@
     "publish_date": "2024-11-07",
     "last_checked": "2026-09-18",
     "caveat": "Entergy names no data-center customer in this release, so the link to any specific hyperscaler is reporting rather than disclosure. The 754 MW is the plant's rating, serving Entergy Mississippi's whole system; no contracted volume to a data center has been published.",
-    "stale": false,
+    "stale": true,
     "unconfirmed": true
    },
    {
@@ -3912,7 +3912,7 @@
     "publish_date": "2025-04-02",
     "last_checked": "2026-09-18",
     "caveat": "This is a generation build, not a signed supply contract: no data-center tenant or offtaker is named, and \"up to 4.5 GW\" is the planned plant capacity rather than capacity anybody has agreed to buy. First turbine deliveries were expected to begin in 2026.",
-    "stale": false,
+    "stale": true,
     "unconfirmed": false
    },
    {
@@ -3932,7 +3932,7 @@
     "publish_date": "2025-07-15",
     "last_checked": "2026-09-18",
     "caveat": "No capacity was disclosed for the new Shippingport plant, so this row carries no megawatt figure. The only capacity numbers in the announcement are the 2.7 GW rating of the retired coal plant and a statement that more than one gigawatt of surplus would go back to PJM; the co-located data-center partner is unnamed.",
-    "stale": false,
+    "stale": true,
     "unconfirmed": false
    },
    {
@@ -3952,7 +3952,7 @@
     "publish_date": "2024-09-20",
     "last_checked": "2026-09-18",
     "caveat": "The 835 MW is the carbon-free energy Constellation says the restart would add to the grid, not a metered flow to any Microsoft building; the unit last operated at 837 MW before its 2019 shutdown. Restart depends on regulatory approvals and grid work, and the plant was still not generating as of this check.",
-    "stale": false,
+    "stale": true,
     "unconfirmed": false
    },
    {
@@ -3972,7 +3972,7 @@
     "publish_date": "2025-10-28",
     "last_checked": "2026-09-18",
     "caveat": "The plant has been shut down since 2020 and nothing is being delivered yet; NextEra targets grid delivery by the first quarter of 2029. The 615 MW is the unit's rating, and Google is one of two buyers named, with a rural cooperative taking the remainder.",
-    "stale": false,
+    "stale": true,
     "unconfirmed": false
    },
    {
@@ -3992,7 +3992,7 @@
     "publish_date": "2024-10-14",
     "last_checked": "2026-09-18",
     "caveat": "This is a master plant development agreement setting up a path to 500 MW by 2035, not a set of executed power purchase agreements; individual PPAs and sites were left to be signed later. No state or specific plant was named at announcement.",
-    "stale": false,
+    "stale": true,
     "unconfirmed": false
    },
    {
@@ -4012,7 +4012,7 @@
     "publish_date": "2025-08-18",
     "last_checked": "2026-09-18",
     "caveat": "TVA, not Google, is the contracting purchaser; Google takes the clean-energy attributes and the power reaches its Tennessee and Alabama data centers through TVA's grid. The 50 MW is an \"up to\" figure from a demonstration reactor that is not yet generating, with operations expected in 2030.",
-    "stale": false,
+    "stale": true,
     "unconfirmed": false
    },
    {
@@ -4032,7 +4032,7 @@
     "publish_date": "2024-10-16",
     "last_checked": "2026-09-18",
     "caveat": "The 320 MW is the four-unit first project with Energy Northwest, the only sized commitment in the announcement; the wider \"more than 5 gigawatts by 2039\" is a collaboration target with no projects or contracts attached. Amazon's role here is partly equity: it anchored a roughly $500 million financing round.",
-    "stale": false,
+    "stale": true,
     "unconfirmed": false
    },
    {
@@ -4052,7 +4052,7 @@
     "publish_date": "2024-12-18",
     "last_checked": "2026-09-18",
     "caveat": "Oklo describes this as a non-binding master power agreement running through 2044, with binding PPAs to follow as milestones are met, so the 12 GW is an ambition rather than contracted capacity. No sites, dates or first-project size were named, and Oklo had no reactor in operation at announcement.",
-    "stale": false,
+    "stale": true,
     "unconfirmed": false
    },
    {
@@ -4072,7 +4072,7 @@
     "publish_date": "2026-01-09",
     "last_checked": "2026-09-18",
     "caveat": "Meta states \"up to 1.2 GW\" at a Pike County, Ohio site with power as early as 2030, so the figure is a ceiling on a project that has not been licensed or built. Oklo had no operating reactor when this was announced.",
-    "stale": false,
+    "stale": true,
     "unconfirmed": false
    },
    {
@@ -4092,7 +4092,7 @@
     "publish_date": "2026-01-09",
     "last_checked": "2026-09-18",
     "caveat": "The 2.8 GW is baseload generation capacity across a multi-unit programme stretching to 2035, separate from 1.2 GW of built-in storage; only up to 690 MW has a near-term delivery date, as early as 2032. No sites were named and no Natrium unit is operating.",
-    "stale": false,
+    "stale": true,
     "unconfirmed": false
    },
    {
@@ -4112,7 +4112,7 @@
     "publish_date": "2024-10-16",
     "last_checked": "2026-09-18",
     "caveat": "A memorandum of understanding to explore feasibility, with no capacity, price or commitment to build disclosed by either company. Figures of at least 300 MW circulate in coverage of Amazon's wider SMR programme but do not appear in this joint announcement.",
-    "stale": false,
+    "stale": true,
     "unconfirmed": false
    },
    {
@@ -4132,7 +4132,7 @@
     "publish_date": "2025-01-27",
     "last_checked": "2026-09-18",
     "caveat": "No data center is a party to this: it is a settlement among Talen, PJM, Maryland regulators and others that keeps Brandon Shores and H.A. Wagner running to 31 May 2029 while Baltimore-area transmission is upgraded. Talen disclosed the payment rates, $312/MW-day and $137/MW-day, but not the megawatts covered, so the capacity field is left empty.",
-    "stale": false,
+    "stale": true,
     "unconfirmed": false
    },
    {
@@ -4152,7 +4152,7 @@
     "publish_date": "2025-07-15",
     "last_checked": "2026-09-18",
     "caveat": "This is a state resource-plan approval, not a contract with any data center: the 4,000 MW is the capacity of coal units whose operation is extended through at least 2034, and none of it is assigned to a named customer. Georgia Power's own filings note its data-center load forecasts carry significant potential for overestimation.",
-    "stale": false,
+    "stale": true,
     "unconfirmed": false
    },
    {
@@ -4172,7 +4172,7 @@
     "publish_date": "2026-06-22",
     "last_checked": "2026-09-18",
     "caveat": "Chevron describes 2.67 GW of behind-the-meter power under a 20-year agreement, but the plant is not built and a final investment decision was still expected by the end of 2026. The capacity is to be phased in modules rather than delivered at once.",
-    "stale": false,
+    "stale": true,
     "unconfirmed": false
    },
    {
@@ -4192,7 +4192,7 @@
     "publish_date": "2025-07-22",
     "last_checked": "2026-09-18",
     "caveat": "This is an equipment order, not a power contract, and GE Vernova gave only a rounded figure, \"nearly 1 GW\" across the 29 units, so no capacity is recorded here. No site or state is named in the announcement, and the two tranches were booked in December 2024 and June 2025.",
-    "stale": false,
+    "stale": true,
     "unconfirmed": false
    },
    {
@@ -4212,7 +4212,7 @@
     "publish_date": "2025-07-03",
     "last_checked": "2026-09-18",
     "caveat": "The 247 MW is the ceiling written into an air permit, not a contracted supply or a measured output, and the permit treats the units as backup with strict annual run-hour limits. xAI has published nothing itself, and the permit was under appeal by community groups.",
-    "stale": false,
+    "stale": true,
     "unconfirmed": true
    },
    {
@@ -4232,7 +4232,7 @@
     "publish_date": "2025-04-28",
     "last_checked": "2026-09-18",
     "caveat": "Solaris names only \"a major data center client\" and no site or state, so the buyer side of this row is a description rather than a name. The roughly 900 MW is the upsized contract size, up from 500 MW, over an initial seven-year term, and the equipment was still being delivered.",
-    "stale": false,
+    "stale": true,
     "unconfirmed": false
    },
    {
@@ -4252,7 +4252,7 @@
     "publish_date": "2024-11-14",
     "last_checked": "2026-09-18",
     "caveat": "The gigawatt is the ceiling of a supply agreement, not equipment ordered: only 100 MW was firmly ordered at announcement, with further orders left to 2025. AEP is a utility buying the hardware, so the eventual data-center customers were not named and no site or state was given.",
-    "stale": false,
+    "stale": true,
     "unconfirmed": false
    },
    {
@@ -4272,7 +4272,7 @@
     "publish_date": "2026-04-13",
     "last_checked": "2026-09-18",
     "caveat": "The 1.2 GW is the portion actually contracted and being deployed; the headline 2.8 GW is what Oracle \"intends to procure\" under a master services agreement and is not itself an order. Bloom names no individual sites beyond saying the projects are in the United States.",
-    "stale": false,
+    "stale": true,
     "unconfirmed": false
    },
    {
@@ -4292,7 +4292,7 @@
     "publish_date": "2025-10-13",
     "last_checked": "2026-09-18",
     "caveat": "The only number attached to this partnership is an investment commitment of up to $5 billion, so no fuel-cell capacity is recorded; dollars are not megawatts. The scope is global rather than United States only, and the first named site under discussion was in Europe.",
-    "stale": false,
+    "stale": true,
     "unconfirmed": false
    },
    {
@@ -4312,7 +4312,7 @@
     "publish_date": "2025-07-25",
     "last_checked": "2026-09-18",
     "caveat": "A global commercial framework with a strategic investment attached, carrying no disclosed capacity, no named projects and no United States site at announcement. Storage shifts energy in time rather than adding supply, so nothing here is new generation for a data center.",
-    "stale": false,
+    "stale": true,
     "unconfirmed": false
    },
    {
@@ -4332,7 +4332,7 @@
     "publish_date": "2026-06-15",
     "last_checked": "2026-09-18",
     "caveat": "Google's role is cost-sharing to help a utility adopt non-lithium storage, not an offtake agreement, and the output is dispatched by Salt River Project onto its grid rather than routed to a Google building. The project is small by data-center standards and is not expected online until 2029.",
-    "stale": false,
+    "stale": true,
     "unconfirmed": false
    },
    {
@@ -4352,7 +4352,7 @@
     "publish_date": "2025-06-26",
     "last_checked": "2026-09-18",
     "caveat": "At 12 MW and 63 MWh this powers a modular container-scale deployment, not a hyperscale campus, and the batteries store solar output rather than generate. The companies describe it as the largest second-life battery installation of its kind, which is a claim about reuse rather than about scale.",
-    "stale": false,
+    "stale": true,
     "unconfirmed": false
    },
    {
@@ -4372,7 +4372,7 @@
     "publish_date": "2025-06-11",
     "last_checked": "2026-09-18",
     "caveat": "Nothing new is built here: Susquehanna already runs, and the agreement re-papers an existing 2.5 GW plant's output as a front-of-meter supply to Amazon through 2042. The full 1,920 MW is not flowing today, with the ramp expected to complete no later than 2032.",
-    "stale": false,
+    "stale": true,
     "unconfirmed": false
    },
    {
@@ -4392,7 +4392,7 @@
     "publish_date": "2025-06-03",
     "last_checked": "2026-09-18",
     "caveat": "This buys the output of a plant that already exists and keeps it running after Illinois ratepayer credits expire; deliveries do not begin until June 2027. Only 30 MW of the total is new energy, coming from planned uprates.",
-    "stale": false,
+    "stale": true,
     "unconfirmed": false
    },
    {
@@ -4412,7 +4412,7 @@
     "publish_date": "2026-02-27",
     "last_checked": "2026-09-18",
     "caveat": "Vistra's own filing of 29 September 2025 described the counterparty only as a large investment-grade company; the chief executive named Amazon Web Services months later on an earnings call. The 1,200 MW is an \"up to\" figure from an existing plant, with deliveries beginning in the fourth quarter of 2027 and reaching full volume by 2032.",
-    "stale": false,
+    "stale": true,
     "unconfirmed": false
    },
    {
@@ -4432,7 +4432,7 @@
     "publish_date": "2026-01-09",
     "last_checked": "2026-09-18",
     "caveat": "Meta describes \"more than 2.1 GW\" from two plants that already operate, so the figure here is the lower bound of that phrasing; Vistra later put the contracted total at 2,176 MW. A further 433 MW of uprates across Perry, Davis-Besse and Beaver Valley in Pennsylvania is contracted separately and is not counted in this row.",
-    "stale": false,
+    "stale": true,
     "unconfirmed": false
    },
    {
@@ -4452,7 +4452,7 @@
     "publish_date": "2024-05-01",
     "last_checked": "2026-09-18",
     "caveat": "The 10.5 GW spans the United States and Europe, so only part of it belongs to American data centers, and it is a five-year framework for development rather than a set of signed project contracts. Capacity is meant to be delivered between 2026 and 2030, with no projects named at announcement.",
-    "stale": false,
+    "stale": true,
     "unconfirmed": false
    },
    {
@@ -4472,7 +4472,7 @@
     "publish_date": "2025-06-26",
     "last_checked": "2026-09-18",
     "caveat": "These are grid-connected projects in Ohio, Arkansas and Texas whose output Meta buys on paper; the electricity does not travel to a particular building, and the sites do not sit next to Meta's data centers. None was operating at announcement, with commercial operation expected in 2027 and 2028.",
-    "stale": false,
+    "stale": true,
     "unconfirmed": false
    },
    {
@@ -4492,7 +4492,7 @@
     "publish_date": "2026-09-01",
     "last_checked": "2026-09-18",
     "caveat": "Deliveries are not expected until 2028 from a project still being drilled, and an optional expansion of roughly 600 MW is not contracted. Enhanced geothermal at this scale has no long operating record, so the 396 MW is a contracted volume rather than demonstrated output.",
-    "stale": false,
+    "stale": true,
     "unconfirmed": false
    },
    {
@@ -4512,7 +4512,7 @@
     "publish_date": "2025-05-13",
     "last_checked": "2026-09-18",
     "caveat": "Google does not buy this power directly: NV Energy takes the geothermal output from Fervo's Corsac Station project and Google pays a tariff premium covering the gap against the cheaper resource the utility would otherwise have built. Nevada regulators approved the structure in May 2025 and the plant was not yet generating.",
-    "stale": false,
+    "stale": true,
     "unconfirmed": false
    },
    {
@@ -4532,7 +4532,7 @@
     "publish_date": "2025-06-12",
     "last_checked": "2026-09-18",
     "caveat": "The 150 MW is split across two phases, a small first phase and a larger second one, with both only projected to be operational by 2030 and neither sized publicly. Power goes onto the PNM grid rather than to a Meta facility directly, and XGS had no plant of this size in operation.",
-    "stale": false,
+    "stale": true,
     "unconfirmed": false
    },
    {
@@ -4552,7 +4552,7 @@
     "publish_date": "2024-12-10",
     "last_checked": "2026-09-18",
     "caveat": "No capacity was disclosed, only an intention to build gigawatts of co-located data-center and clean-power capacity, so this row carries no megawatt figure. Google's role is described as anchor offtaker plus investor, and no site, state or first-project size was named.",
-    "stale": false,
+    "stale": true,
     "unconfirmed": false
    }
   ],
@@ -4614,7 +4614,7 @@
     "last_checked": "2026-09-18",
     "quote": "Committed data center pipeline of ~18 GW",
     "caveat": "A pipeline is not a signed contract. Only about 45% of this 18 GW carries a Transmission Security Agreement, and Exelon publishes no absolute megawatt figure for that subset. The two tiers are disjoint and the company never sums them, so adding 18 GW to the 43 GW under study would produce a number Exelon has not stated. No in-service years are given; the 2026 and 2027 dates on the slide are when cluster studies conclude, not when load arrives.",
-    "stale": false,
+    "stale": true,
     "unconfirmed": false
    },
    {
@@ -4632,7 +4632,7 @@
     "last_checked": "2026-09-18",
     "quote": "~11 GW High Probability Load",
     "caveat": "This is the same company's own headline cut from 18 GW to about 11 GW in one quarter, and the under-study tier from about 43 GW to about 25 GW, as a collateral requirement removed speculative requests. Read every utility pipeline figure on this page against that: the definition moves, and it moves downward when money is attached. The roughly 4 GW actually under signed agreements appears only in the CFO's spoken remarks, not on any slide.",
-    "stale": false,
+    "stale": true,
     "unconfirmed": false
    }
   ],
@@ -4652,7 +4652,7 @@
    "last_checked": "2026-09-18",
    "quote": "The capital costs provided are overnight capital costs in 2023 price levels",
    "caveat": "An engineering estimate in 2023 dollars for a generic 1,227 MW two-on-one H-class combined-cycle plant, including owner's costs and electrical interconnection but excluding interest during construction. It is not a price anybody was quoted: turbine prices rose steeply after 2023, so it is not comparable with the market-based capital costs in the two rows below.",
-   "stale": false,
+   "stale": true,
    "unconfirmed": false
   },
   {
@@ -4668,7 +4668,7 @@
    "last_checked": "2026-09-18",
    "quote": "Capital Cost $/kW $1,450 - $2,100",
    "caveat": "The bottom of Lazard's 2026 range for a new gas combined-cycle plant, in dollars of a year Lazard does not state, so it cannot be put beside EIA's 2023-dollar estimate. Lazard says separately it has seen quotes of $2,400-$2,600/kW for projects completing after 2028, above its own range.",
-   "stale": false,
+   "stale": true,
    "unconfirmed": false
   },
   {
@@ -4684,7 +4684,7 @@
    "last_checked": "2026-09-18",
    "quote": "Capital Cost $/kW $1,450 - $2,100",
    "caveat": "The top of Lazard's 2026 range for a new gas combined-cycle plant, for a smaller 725 MW configuration, in dollars of a year Lazard does not state. It is a financing-market number rather than an engineering estimate and is not comparable with EIA's 2023-dollar figure.",
-   "stale": false,
+   "stale": true,
    "unconfirmed": false
   },
   {
@@ -4700,7 +4700,7 @@
    "last_checked": "2026-09-18",
    "quote": "higher capital costs, sustained interest rates, tariff pass-through and supply chain repricing",
    "caveat": "Lazard's low case assumes the plant runs at a 90% capacity factor on $3.45/MMBtu gas, financed 60/40 at 8% debt and 12% equity. It is unsubsidised, carries no capacity payment and no carbon price, and assumes the plant exists: none of the interconnection or turbine-queue delay is priced in.",
-   "stale": false,
+   "stale": true,
    "unconfirmed": false
   },
   {
@@ -4716,7 +4716,7 @@
    "last_checked": "2026-09-18",
    "quote": "higher capital costs, sustained interest rates, tariff pass-through and supply chain repricing",
    "caveat": "Lazard's high case is the same technology run at a 30% capacity factor, which is why the capital component per MWh is nearly four times the low case. A capacity factor assumption, not a cost difference, drives most of the spread, so neither end should be read as the cost of a plant dedicated to a data center.",
-   "stale": false,
+   "stale": true,
    "unconfirmed": false
   },
   {
@@ -4732,7 +4732,7 @@
    "last_checked": "2026-09-18",
    "quote": "Construction Time Months 24",
    "caveat": "Construction time only. It begins when the plant starts being built, and excludes the gas turbine order queue, permitting and the interconnection study process - which are what actually set the date a data center gets power today.",
-   "stale": false,
+   "stale": true,
    "unconfirmed": false
   },
   {
@@ -4748,7 +4748,7 @@
    "last_checked": "2026-09-18",
    "quote": "Capacity factors are a comparison of net generation with available capacity",
    "caveat": "The 2025 average for the entire US combined-cycle fleet selling into wholesale markets, which is an economic outcome rather than a technical ceiling. A plant built to serve one data center would be expected to run much harder, so this is not the availability of a dedicated unit. EIA marks 2025 values preliminary.",
-   "stale": false,
+   "stale": true,
    "unconfirmed": false
   },
   {
@@ -4764,7 +4764,7 @@
    "last_checked": "2026-09-18",
    "quote": "Net Plant Heat Rate, Higher Heating Value (HHV) Basis",
    "caveat": "A design figure for a new two-on-one H-class plant on a higher-heating-value basis. It is a new-and-clean full-load number, so it is better than what the plant would average over a year with starts, part-load running and degradation, and it is not comparable with a vendor's lower-heating-value specification.",
-   "stale": false,
+   "stale": true,
    "unconfirmed": false
   },
   {
@@ -4780,7 +4780,7 @@
    "last_checked": "2026-09-18",
    "quote": "A 7HA COMBINED CYCLE PLANT, NOW CAPABLE OF >64% EFFICIENCY",
    "caveat": "A turbine maker's specification for a single 7HA.03 in one-on-one combined cycle at ISO conditions, on a lower-heating-value basis. Lower-heating-value figures are roughly a tenth better than the higher-heating-value basis EIA and Lazard use, so this cannot be placed beside them; the factsheet itself says its information is indicative and not warranted.",
-   "stale": false,
+   "stale": true,
    "unconfirmed": false
   },
   {
@@ -4796,7 +4796,7 @@
    "last_checked": "2026-09-18",
    "quote": "The capital costs provided are overnight capital costs in 2023 price levels",
    "caveat": "Covers 150 MWac of single-axis-tracking solar plus a 50 MW / 200 MWh AC-coupled battery, expressed per kW of solar capacity, in 2023 dollars. A hybrid's cost per kW depends entirely on how much storage is bolted on, so it is not comparable with a standalone solar or standalone battery cost.",
-   "stale": false,
+   "stale": true,
    "unconfirmed": false
   },
   {
@@ -4812,7 +4812,7 @@
    "last_checked": "2026-09-18",
    "quote": "higher capital costs, sustained interest rates, tariff pass-through and supply chain repricing",
    "caveat": "Unsubsidised low case for 100 MW of utility solar paired with a 50 MW four-hour battery, assuming a 30% solar capacity factor and $40/MWh to charge the battery. It excludes the federal investment tax credit, so it is not comparable with the contracted renewable PPA prices under path C2, which are net of that credit.",
-   "stale": false,
+   "stale": true,
    "unconfirmed": false
   },
   {
@@ -4828,7 +4828,7 @@
    "last_checked": "2026-09-18",
    "quote": "higher capital costs, sustained interest rates, tariff pass-through and supply chain repricing",
    "caveat": "Unsubsidised high case for the same solar-plus-storage configuration at a 20% solar capacity factor and higher battery cost. It is a new-build cost of energy, not a delivered firm-power cost: the pairing still does not supply a data center around the clock.",
-   "stale": false,
+   "stale": true,
    "unconfirmed": false
   },
   {
@@ -4844,7 +4844,7 @@
    "last_checked": "2026-09-18",
    "quote": "Construction Time Months 12",
    "caveat": "Construction time only, for the generation and storage plant itself. It excludes land, permitting and the interconnection queue, which for grid-connected solar is by far the longer part of the wait.",
-   "stale": false,
+   "stale": true,
    "unconfirmed": false
   },
   {
@@ -4860,7 +4860,7 @@
    "last_checked": "2026-09-18",
    "quote": "The median project built in 2025 took 61 months",
    "caveat": "Median months from interconnection request to commercial operation for projects of every technology that came online in 2025, pooled across six ISOs and 19 non-ISO balancing areas. It is not solar-specific, and it counts only projects that finished: of the capacity that entered queues from 2000 to 2020, just 13% had reached operation by the end of 2025.",
-   "stale": false,
+   "stale": true,
    "unconfirmed": false
   },
   {
@@ -4876,7 +4876,7 @@
    "last_checked": "2026-09-18",
    "quote": "Capacity factors are a comparison of net generation with available capacity",
    "caveat": "The 2025 average for the whole US utility-scale solar photovoltaic fleet, which is a resource limit, not a dispatch choice. It is measured against summer capacity and says nothing about when in the day the output arrives, which is the part that matters for a constant data-center load. EIA marks 2025 values preliminary.",
-   "stale": false,
+   "stale": true,
    "unconfirmed": false
   },
   {
@@ -4892,7 +4892,7 @@
    "last_checked": "2026-09-18",
    "quote": "The estimate is presented as an overnight cost in 2023 dollars",
    "caveat": "A 2023-dollar engineering estimate for two AP1000 units on a brownfield site, excluding interest during construction. Vogtle units 3 and 4, the only AP1000s actually built in the US, came in far above estimates of this kind, so treat it as a design-basis cost rather than an achieved one.",
-   "stale": false,
+   "stale": true,
    "unconfirmed": false
   },
   {
@@ -4908,7 +4908,7 @@
    "last_checked": "2026-09-18",
    "quote": "The estimate is presented as an overnight cost in 2023 dollars",
    "caveat": "A 2023-dollar estimate for a six-module, 480 MW small modular reactor plant. No SMR of this design is operating in the United States, so unlike the gas and solar rows in this column there is no built example to check the estimate against.",
-   "stale": false,
+   "stale": true,
    "unconfirmed": false
   },
   {
@@ -4924,7 +4924,7 @@
    "last_checked": "2026-09-18",
    "quote": "based on publicly available cost estimates for Vogtle units 3 and 4",
    "caveat": "The low end reflects the cost attributed to Vogtle unit 4, the second of the pair, where industry estimates suggest roughly 30% was saved by building a repeat unit. It is one project in one state, not a class estimate, and assumes a 94% capacity factor over an 80-year life.",
-   "stale": false,
+   "stale": true,
    "unconfirmed": false
   },
   {
@@ -4940,7 +4940,7 @@
    "last_checked": "2026-09-18",
    "quote": "based on publicly available cost estimates for Vogtle units 3 and 4",
    "caveat": "The high end reflects the cost attributed to Vogtle unit 3, the first-of-a-kind unit, at a $12,300-$17,570/kW capital cost. A first US AP1000 in a generation is close to a worst case, and the figure is not comparable with the restart or SMR points on the same chart.",
-   "stale": false,
+   "stale": true,
    "unconfirmed": false
   },
   {
@@ -4956,7 +4956,7 @@
    "last_checked": "2026-09-18",
    "quote": "Estimate is highly illustrative and not directly comparable to other technologies presented herein",
    "caveat": "Lazard's own words: an illustrative point for selected small modular reactor projects at different stages of development, built from disclosed capital estimates rather than from a completed plant. These projects expect to come online in 2030 or later, so the figure describes intentions, not costs anybody has paid.",
-   "stale": false,
+   "stale": true,
    "unconfirmed": false
   },
   {
@@ -4972,7 +4972,7 @@
    "last_checked": "2026-09-18",
    "quote": "Represents the illustrative LCOE of U.S. nuclear facilities which have announced restart",
    "caveat": "An illustrative cost for restarting three shut reactors, including restart capital and decommissioning costs spread over a 20-year licence period. A restart reuses a site, a grid connection and a licence, so this number answers a different question from the new-build rows above it and should never be read as the cost of new nuclear.",
-   "stale": false,
+   "stale": true,
    "unconfirmed": false
   },
   {
@@ -4988,7 +4988,7 @@
    "last_checked": "2026-09-18",
    "quote": "Construction Time Months 84",
    "caveat": "Construction time only, and an assumption rather than an observation: it excludes licensing, which for a US reactor is measured in years of its own. Vogtle units 3 and 4 took far longer than seven years from first concrete to commercial operation.",
-   "stale": false,
+   "stale": true,
    "unconfirmed": false
   },
   {
@@ -5004,7 +5004,7 @@
    "last_checked": "2026-09-18",
    "quote": "Reflects the marginal cost of operating fully depreciated gas, coal and nuclear facilities",
    "caveat": "The going-forward cost of running an existing, fully depreciated coal plant at a 62% capacity factor on $1.90/MMBtu coal - fuel and operating costs only, with no capital recovery. Keeping a plant past its retirement date usually requires capital spending (environmental retrofits, turbine work) that this figure excludes entirely, as does any reliability-must-run payment.",
-   "stale": false,
+   "stale": true,
    "unconfirmed": false
   },
   {
@@ -5020,7 +5020,7 @@
    "last_checked": "2026-09-18",
    "quote": "Reflects the marginal cost of operating fully depreciated gas, coal and nuclear facilities",
    "caveat": "The same measure at a 34% capacity factor and $2.95/MMBtu coal. Because fixed operating costs are spread over less output, a plant kept alive but run rarely costs roughly twice as much per MWh - which is the usual position of a unit whose retirement has been deferred for reliability.",
-   "stale": false,
+   "stale": true,
    "unconfirmed": false
   },
   {
@@ -5036,7 +5036,7 @@
    "last_checked": "2026-09-18",
    "quote": "Capacity factors are a comparison of net generation with available capacity",
    "caveat": "The 2025 average for the whole US coal fleet, which rose from 42.6% in 2024 as load grew. It is a fleet-wide economic outcome; the specific units whose retirements get deferred are usually the older and less efficient ones, which run less than this. EIA marks 2025 values preliminary.",
-   "stale": false,
+   "stale": true,
    "unconfirmed": false
   },
   {
@@ -5052,7 +5052,7 @@
    "last_checked": "2026-09-18",
    "quote": "Average Operating Heat Rate for Selected Energy Sources, 2014 through 2024",
    "caveat": "The 2024 fleet-wide average operating heat rate for coal at utility and independent power producer plants, excluding combined heat and power and industrial plants. It is an as-run annual average including part-load operation, so it is not comparable with the new-build design heat rates quoted for gas elsewhere in this column.",
-   "stale": false,
+   "stale": true,
    "unconfirmed": false
   },
   {
@@ -5068,7 +5068,7 @@
    "last_checked": "2026-09-18",
    "quote": "The capital costs provided are overnight capital costs in 2023 price levels",
    "caveat": "A 2023-dollar estimate for a 211 MW grid-connected simple-cycle plant of four aeroderivative turbines, including owner's costs and electrical interconnection. A behind-the-meter installation avoids the transmission interconnection but adds firm gas supply and site works, so this is not an on-site installed cost.",
-   "stale": false,
+   "stale": true,
    "unconfirmed": false
   },
   {
@@ -5084,7 +5084,7 @@
    "last_checked": "2026-09-18",
    "quote": "higher capital costs, sustained interest rates, tariff pass-through and supply chain repricing",
    "caveat": "Lazard's gas peaking low case assumes the machine runs only 15% of the year, which is a peaker's duty cycle and the opposite of a data center's. Run the same turbine continuously and the capital component per MWh falls sharply, so this figure should not be read as the cost of on-site baseload generation.",
-   "stale": false,
+   "stale": true,
    "unconfirmed": false
   },
   {
@@ -5100,7 +5100,7 @@
    "last_checked": "2026-09-18",
    "quote": "higher capital costs, sustained interest rates, tariff pass-through and supply chain repricing",
    "caveat": "The high case assumes a 10% capacity factor on a 250 MW plant. Almost the whole gap between this and the low case is the assumed running hours, not any difference in equipment, and neither case includes a capacity payment, which is how real peakers earn much of their revenue.",
-   "stale": false,
+   "stale": true,
    "unconfirmed": false
   },
   {
@@ -5116,7 +5116,7 @@
    "last_checked": "2026-09-18",
    "quote": "Capacity factors are a comparison of net generation with available capacity",
    "caveat": "The 2025 average for US grid-connected natural gas combustion turbines, which exist to cover peaks and therefore sit idle most of the year. On-site generation for a data center is intended to run continuously, so this fleet number describes a different job done by the same machine. EIA marks 2025 values preliminary.",
-   "stale": false,
+   "stale": true,
    "unconfirmed": false
   },
   {
@@ -5132,7 +5132,7 @@
    "last_checked": "2026-09-18",
    "quote": "Heat Rate, Higher Heating Value (HHV) Basis",
    "caveat": "A design figure for a new four-unit aeroderivative simple-cycle plant on a higher-heating-value basis. Simple-cycle machines throw away the exhaust heat, which is why this is roughly 50% worse than the combined-cycle figure under path A1; it is not comparable with vendor lower-heating-value specifications.",
-   "stale": false,
+   "stale": true,
    "unconfirmed": false
   },
   {
@@ -5148,7 +5148,7 @@
    "last_checked": "2026-09-18",
    "quote": "SC Net Heat Rate (Btu/kWh, LHV) 7884",
    "caveat": "A turbine maker's simple-cycle specification for a 430 MW 7HA.03 at ISO conditions on a lower-heating-value basis. It is a large frame machine, not the packaged engine or aeroderivative skid most behind-the-meter projects install, and the lower-heating-value basis makes it look roughly a tenth better than EIA's higher-heating-value estimate above; the factsheet says its information is indicative.",
-   "stale": false,
+   "stale": true,
    "unconfirmed": false
   },
   {
@@ -5164,7 +5164,7 @@
    "last_checked": "2026-09-18",
    "quote": "Overnight costs exclude interest accrued during plant construction and development",
    "caveat": "EIA's modelling cost for a generic 10 MW fuel cell in 2022 dollars, including a 1.08 technological optimism factor applied to unproven designs. It is four years old and EIA's newer capital cost study does not cover fuel cells at all; it also excludes the gas supply and site work a data-center installation needs, so it is not comparable with a turbine's installed plant cost.",
-   "stale": false,
+   "stale": true,
    "unconfirmed": false
   },
   {
@@ -5180,7 +5180,7 @@
    "last_checked": "2026-09-18",
    "quote": "Cost and performance characteristics of new central station electricity generating technologies",
    "caveat": "A design assumption for a generic 10 MW fuel cell, implying roughly 53% efficiency - better than a simple-cycle turbine and close to a combined cycle. It is a modelling input rather than measured fleet performance, and fuel cell stacks lose efficiency over their life, which this does not capture.",
-   "stale": false,
+   "stale": true,
    "unconfirmed": false
   },
   {
@@ -5196,7 +5196,7 @@
    "last_checked": "2026-09-18",
    "quote": "installed and operational in as little as 90 days",
    "caveat": "A vendor's best case, quoted in days rather than the months used elsewhere in this column, and it measures installation - not the time from order, permit or gas service connection, which is what a buyer waits through. The claim sits on an undated marketing page carrying a 2026 copyright and is a target, not a delivered average.",
-   "stale": false,
+   "stale": true,
    "unconfirmed": false
   },
   {
@@ -5212,7 +5212,7 @@
    "last_checked": "2026-09-18",
    "quote": "The capital costs provided are overnight capital costs in 2023 price levels",
    "caveat": "A 2023-dollar estimate for a 150 MW / 600 MWh lithium-ion system, which EIA also states as $436/kWh. A battery's cost scales with hours of storage, so a per-kW figure only means anything alongside its duration and is not comparable with a generator's per-kW cost. This is also a utility-scale grid installation, not a data-center backup or UPS package.",
-   "stale": false,
+   "stale": true,
    "unconfirmed": false
   },
   {
@@ -5228,7 +5228,7 @@
    "last_checked": "2026-09-18",
    "quote": "Unsubsidized LCOS $/MWh $210 - $292",
    "caveat": "A levelised cost of storage, not of energy: storage generates nothing, and this figure already includes $40/MWh to buy the power it later discharges. It assumes a 100 MW four-hour standalone system cycled 350 times a year, unsubsidised, so it cannot be compared with any generation row in this column.",
-   "stale": false,
+   "stale": true,
    "unconfirmed": false
   },
   {
@@ -5244,7 +5244,7 @@
    "last_checked": "2026-09-18",
    "quote": "Unsubsidized LCOS $/MWh $210 - $292",
    "caveat": "The high end of the same four-hour standalone case. Lazard reports storage costs rose this year, reversing earlier declines, which it attributes to tariffs on imported lithium-ion cells - so this figure is a snapshot of a moving tariff position rather than a settled cost.",
-   "stale": false,
+   "stale": true,
    "unconfirmed": false
   },
   {
@@ -5260,7 +5260,7 @@
    "last_checked": "2026-09-18",
    "quote": "Reflects the marginal cost of operating fully depreciated gas, coal and nuclear facilities",
    "caveat": "The going-forward cost of running an existing large reactor at a 94% capacity factor - fuel, operating costs and decommissioning accrual, with no capital recovery. This is the floor under what an owner would accept, not a contract price: the per-MWh prices in the large data-center nuclear agreements have not been disclosed.",
-   "stale": false,
+   "stale": true,
    "unconfirmed": false
   },
   {
@@ -5276,7 +5276,7 @@
    "last_checked": "2026-09-18",
    "quote": "Reflects the marginal cost of operating fully depreciated gas, coal and nuclear facilities",
    "caveat": "The same measure for a smaller 1,175 MW plant with higher fixed operating costs. Both ends describe the owner's cost, so the gap between roughly $30/MWh here and the prices reported around recent data-center nuclear deals is the owner's margin, not a cost of supply.",
-   "stale": false,
+   "stale": true,
    "unconfirmed": false
   },
   {
@@ -5292,7 +5292,7 @@
    "last_checked": "2026-09-18",
    "quote": "Capacity factors are a comparison of net generation with available capacity",
    "caveat": "The 2025 average for the whole US nuclear fleet, which is the physical availability a buyer is contracting for. It does not mean the data center runs on those electrons: a nuclear PPA is a financial claim on the plant's output while the site still draws from the grid. EIA marks 2025 values preliminary.",
-   "stale": false,
+   "stale": true,
    "unconfirmed": false
   },
   {
@@ -5308,7 +5308,7 @@
    "last_checked": "2026-09-18",
    "quote": "$35-$47/MWh for projects elsewhere in the continental United States",
    "caveat": "A contract price, not a levelised cost: the bundled price of energy and renewable energy credits, levelised over a 20-25 year term in 2023 dollars, for solar PPAs signed in 2021 or later outside the West. It sits below an unsubsidised cost because the 30% investment tax credit is passed through by the seller, so it is not comparable with the Lazard rows in this column.",
-   "stale": false,
+   "stale": true,
    "unconfirmed": false
   },
   {
@@ -5324,7 +5324,7 @@
    "last_checked": "2026-09-18",
    "quote": "$35-$47/MWh for projects elsewhere in the continental United States",
    "caveat": "The top of the same band. These are contracts executed through 2024 and reported in 2023 dollars, so they predate the increase in offered renewable PPA prices through 2025 and 2026; a buyer signing today would not see these numbers.",
-   "stale": false,
+   "stale": true,
    "unconfirmed": false
   },
   {
@@ -5340,7 +5340,7 @@
    "last_checked": "2026-09-18",
    "quote": "Capacity factors are a comparison of net generation with available capacity",
    "caveat": "The 2025 average for the US wind fleet, given because most large corporate renewable PPAs are wind or solar and wind is the higher-output of the two. It is an annual average against summer capacity: the hours the output arrives do not line up with a constant data-center load, and the contract does not change that. EIA marks 2025 values preliminary.",
-   "stale": false,
+   "stale": true,
    "unconfirmed": false
   }
  ],
@@ -6051,8 +6051,8 @@
   },
   {
    "name": "deals freshness",
-   "status": "pass",
-   "detail": "0 of 35 row(s) unchecked for more than 90 days"
+   "status": "warn",
+   "detail": "35 of 35 row(s) unchecked for more than 90 days"
   },
   {
    "name": "utility_pipelines file",
@@ -6066,8 +6066,8 @@
   },
   {
    "name": "utility_pipelines freshness",
-   "status": "pass",
-   "detail": "0 of 2 row(s) unchecked for more than 90 days"
+   "status": "warn",
+   "detail": "2 of 2 row(s) unchecked for more than 90 days"
   },
   {
    "name": "unit_economics file",
@@ -6081,8 +6081,8 @@
   },
   {
    "name": "unit_economics freshness",
-   "status": "pass",
-   "detail": "0 of 44 row(s) unchecked for more than 90 days"
+   "status": "warn",
+   "detail": "44 of 44 row(s) unchecked for more than 90 days"
   },
   {
    "name": "demand_forecasts file",
@@ -6096,8 +6096,8 @@
   },
   {
    "name": "demand_forecasts freshness",
-   "status": "pass",
-   "detail": "0 of 33 row(s) unchecked for more than 90 days"
+   "status": "warn",
+   "detail": "33 of 33 row(s) unchecked for more than 90 days"
   },
   {
    "name": "deals table",
