@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T18:24:59+00:00",
+ "generated_at": "2026-12-23T15:15:40+00:00",
  "slug": "payments-landscape",
  "registered": "2026-10-03",
  "kpis": [
@@ -1166,13 +1166,13 @@
   "acquisition_deals": 10,
   "acquisition_deals_no_value": 4,
   "metrics_in_dictionary": 236,
-  "share_rows": 304,
+  "share_rows": 309,
   "share_refusals": 78,
   "scoreboard": {
-   "collecting": 7,
+   "collecting": 6,
    "holds": 0,
    "falsified": 1,
-   "undecidable": 1
+   "undecidable": 2
   }
  },
  "coverage": {
@@ -1218,10 +1218,10 @@
   {
    "id": "Q1",
    "title": "Developer mindshare is more concentrated than money",
-   "status": "collecting",
-   "reason": "only pre-registration months so far; graded from 2026-10",
+   "status": "undecidable",
+   "reason": "volume-share upper bound rests on members with no comparable calendar-year volume (Airwallex, Checkout.com)",
    "graded": "monthly; 2027-02 (Stripe's next annual letter)",
-   "next_grading": "2027-02",
+   "next_grading": null,
    "already_seen": "download share 84-90% depending on the whitelist; volume share about 32% (computed)",
    "inputs": "devstats (npm client SDKs, CI only); share.q1_volume_share (curated KPI and private ledger)",
    "ci_only": true,
@@ -1229,10 +1229,10 @@
    "evidence": [
     {
      "label": "Stripe share of client-SDK npm downloads",
-     "value": null,
-     "qualifier": null,
+     "value": 0.859817,
+     "qualifier": "=",
      "unit": "fraction",
-     "period": null,
+     "period": "2026-11-01",
      "source_url": null,
      "note": null
     },
@@ -1241,7 +1241,7 @@
      "value": null,
      "qualifier": null,
      "unit": "ratio",
-     "period": null,
+     "period": "2026-11-01",
      "source_url": null,
      "note": "a lower bound on the ratio to the true volume share; the registered test grades it"
     },
@@ -1250,7 +1250,7 @@
      "value": 0.0,
      "qualifier": "=",
      "unit": "months",
-     "period": null,
+     "period": "2026-11-01",
      "source_url": null,
      "note": null
     },
@@ -1551,7 +1551,7 @@
      "value": 0.0,
      "qualifier": "=",
      "unit": "companies",
-     "period": "to 2026-12-16",
+     "period": "to 2026-12-23",
      "source_url": null,
      "note": null
     }
@@ -1567,6 +1567,7 @@
  },
  "marts": {
   "devstats_monthly": "payments/devstats_monthly.json",
+  "devstats_q1": "payments/devstats_q1.json",
   "events": "payments/events.json",
   "formd_filings": "payments/formd_filings.json",
   "jobs_by_function": "payments/jobs_by_function.json",
@@ -1867,28 +1868,28 @@
   },
   {
    "name": "CI source: npm downloads (devstats)",
-   "status": "pass",
-   "detail": "devstats_client_monthly, devstats_server_monthly read; latest period 2026-11-01, 45 days old (limit 45)"
+   "status": "warn",
+   "detail": "devstats_client_monthly, devstats_server_monthly read; latest period 2026-11-01, 52 days old (limit 45)"
   },
   {
    "name": "CI source: HTTP Archive coverage (webtech)",
    "status": "pass",
-   "detail": "webtech_adoption, webtech_coverage read; latest period 2026-11-01, 45 days old (limit 75)"
+   "detail": "webtech_adoption, webtech_coverage read; latest period 2026-11-01, 52 days old (limit 75)"
   },
   {
    "name": "CI source: job-board counts (jobs)",
    "status": "pass",
-   "detail": "jobs_counts read; latest period 2026-12-16, 0 days old (limit 14)"
+   "detail": "jobs_counts read; latest period 2026-12-23, 0 days old (limit 14)"
   },
   {
    "name": "CI source: SEC Form D (formd)",
    "status": "warn",
-   "detail": "formd read; latest period 2026-05-20, 210 days old (limit 120)"
+   "detail": "formd read; latest period 2026-05-20, 217 days old (limit 120)"
   },
   {
    "name": "CI source: SEC financials (sec)",
    "status": "pass",
-   "detail": "sec_latest read; latest period 2026-10-31, 46 days old (limit 200)"
+   "detail": "sec_latest read; latest period 2026-10-31, 53 days old (limit 200)"
   },
   {
    "name": "Curator notes never published",
