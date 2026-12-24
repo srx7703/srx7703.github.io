@@ -6026,5 +6026,43 @@
     "p": 0.005
    }
   ]
+ },
+ "pce_2026-12-23:KXPCECORE": {
+  "series": "KXPCECORE",
+  "event": "KXPCECORE-26NOV",
+  "n_strikes": 5,
+  "n_markets": 5,
+  "consensus": 0.255,
+  "actual": 0.2,
+  "actual_from": "expiration_value",
+  "surprise": -0.055,
+  "hawkish_surprise": -0.055,
+  "quotes": [
+   {
+    "ticker": "KXPCECORE-26NOV-T0.0",
+    "strike": 0.0,
+    "p": 0.98
+   },
+   {
+    "ticker": "KXPCECORE-26NOV-T0.1",
+    "strike": 0.1,
+    "p": 0.99
+   },
+   {
+    "ticker": "KXPCECORE-26NOV-T0.2",
+    "strike": 0.2,
+    "p": 0.5
+   },
+   {
+    "ticker": "KXPCECORE-26NOV-T0.3",
+    "strike": 0.3,
+    "p": 0.075
+   },
+   {
+    "ticker": "KXPCECORE-26NOV-T0.4",
+    "strike": 0.4,
+    "p": 0.005
+   }
+  ]
  }
 }
