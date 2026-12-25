@@ -8571,11 +8571,25 @@
   "date": "2026-12-24",
   "panel": "rate",
   "series": "implied_polymarket",
-  "value": 4.6171,
+  "value": 4.6175,
   "segment": "2027-01"
  },
  {
   "date": "2026-12-24",
+  "panel": "rate",
+  "series": "implied_kalshi",
+  "value": 4.6125,
+  "segment": "2027-01"
+ },
+ {
+  "date": "2026-12-25",
+  "panel": "rate",
+  "series": "implied_polymarket",
+  "value": 4.6188,
+  "segment": "2027-01"
+ },
+ {
+  "date": "2026-12-25",
   "panel": "rate",
   "series": "implied_kalshi",
   "value": 4.6138,
@@ -13637,6 +13651,13 @@
  },
  {
   "date": "2026-12-24",
+  "panel": "rate",
+  "series": "target",
+  "value": 4.25,
+  "segment": null
+ },
+ {
+  "date": "2026-12-25",
   "panel": "rate",
   "series": "target",
   "value": 4.25,
@@ -20552,6 +20573,13 @@
   "segment": null
  },
  {
+  "date": "2026-12-24",
+  "panel": "inflation",
+  "series": "t5yie",
+  "value": 2.16,
+  "segment": null
+ },
+ {
   "date": "2025-01-02",
   "panel": "inflation",
   "series": "t5yifr",
@@ -24007,6 +24035,13 @@
   "panel": "inflation",
   "series": "t5yifr",
   "value": 2.16,
+  "segment": null
+ },
+ {
+  "date": "2026-12-24",
+  "panel": "inflation",
+  "series": "t5yifr",
+  "value": 2.18,
   "segment": null
  },
  {
