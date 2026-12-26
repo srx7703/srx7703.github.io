@@ -9553,6 +9553,30 @@
  },
  {
   "meeting": "2027-01",
+  "platform": "kalshi",
+  "date": "2026-12-26",
+  "seg": 10,
+  "side": "cut",
+  "prob": 0.01
+ },
+ {
+  "meeting": "2027-01",
+  "platform": "kalshi",
+  "date": "2026-12-26",
+  "seg": 10,
+  "side": "hike",
+  "prob": 0.9
+ },
+ {
+  "meeting": "2027-01",
+  "platform": "kalshi",
+  "date": "2026-12-26",
+  "seg": 10,
+  "side": "hold",
+  "prob": 0.105
+ },
+ {
+  "meeting": "2027-01",
   "platform": "polymarket",
   "date": "2026-07-30",
   "seg": 0,
@@ -13123,6 +13147,30 @@
   "meeting": "2027-01",
   "platform": "polymarket",
   "date": "2026-12-25",
+  "seg": 0,
+  "side": "hold",
+  "prob": 0.105
+ },
+ {
+  "meeting": "2027-01",
+  "platform": "polymarket",
+  "date": "2026-12-26",
+  "seg": 0,
+  "side": "cut",
+  "prob": 0.009
+ },
+ {
+  "meeting": "2027-01",
+  "platform": "polymarket",
+  "date": "2026-12-26",
+  "seg": 0,
+  "side": "hike",
+  "prob": 0.8935
+ },
+ {
+  "meeting": "2027-01",
+  "platform": "polymarket",
+  "date": "2026-12-26",
   "seg": 0,
   "side": "hold",
   "prob": 0.105
@@ -22369,6 +22417,30 @@
  },
  {
   "meeting": "2027-03",
+  "platform": "kalshi",
+  "date": "2026-12-26",
+  "seg": 7,
+  "side": "cut",
+  "prob": 0.04
+ },
+ {
+  "meeting": "2027-03",
+  "platform": "kalshi",
+  "date": "2026-12-26",
+  "seg": 7,
+  "side": "hike",
+  "prob": 0.62
+ },
+ {
+  "meeting": "2027-03",
+  "platform": "kalshi",
+  "date": "2026-12-26",
+  "seg": 7,
+  "side": "hold",
+  "prob": 0.345
+ },
+ {
+  "meeting": "2027-03",
   "platform": "polymarket",
   "date": "2026-10-28",
   "seg": 0,
@@ -23782,6 +23854,30 @@
   "seg": 0,
   "side": "hold",
   "prob": 0.325
+ },
+ {
+  "meeting": "2027-03",
+  "platform": "polymarket",
+  "date": "2026-12-26",
+  "seg": 0,
+  "side": "cut",
+  "prob": 0.042
+ },
+ {
+  "meeting": "2027-03",
+  "platform": "polymarket",
+  "date": "2026-12-26",
+  "seg": 0,
+  "side": "hike",
+  "prob": 0.633
+ },
+ {
+  "meeting": "2027-03",
+  "platform": "polymarket",
+  "date": "2026-12-26",
+  "seg": 0,
+  "side": "hold",
+  "prob": 0.33
  },
  {
   "meeting": "2027-04",
@@ -32929,6 +33025,30 @@
  },
  {
   "meeting": "2027-04",
+  "platform": "kalshi",
+  "date": "2026-12-26",
+  "seg": 10,
+  "side": "cut",
+  "prob": 0.09
+ },
+ {
+  "meeting": "2027-04",
+  "platform": "kalshi",
+  "date": "2026-12-26",
+  "seg": 10,
+  "side": "hike",
+  "prob": 0.25
+ },
+ {
+  "meeting": "2027-04",
+  "platform": "kalshi",
+  "date": "2026-12-26",
+  "seg": 10,
+  "side": "hold",
+  "prob": 0.625
+ },
+ {
+  "meeting": "2027-04",
   "platform": "polymarket",
   "date": "2026-10-28",
   "seg": 0,
@@ -34339,6 +34459,30 @@
   "meeting": "2027-04",
   "platform": "polymarket",
   "date": "2026-12-25",
+  "seg": 0,
+  "side": "hold",
+  "prob": 0.645
+ },
+ {
+  "meeting": "2027-04",
+  "platform": "polymarket",
+  "date": "2026-12-26",
+  "seg": 0,
+  "side": "cut",
+  "prob": 0.102
+ },
+ {
+  "meeting": "2027-04",
+  "platform": "polymarket",
+  "date": "2026-12-26",
+  "seg": 0,
+  "side": "hike",
+  "prob": 0.265
+ },
+ {
+  "meeting": "2027-04",
+  "platform": "polymarket",
+  "date": "2026-12-26",
   "seg": 0,
   "side": "hold",
   "prob": 0.645
@@ -42865,6 +43009,30 @@
  },
  {
   "meeting": "2027-06",
+  "platform": "kalshi",
+  "date": "2026-12-26",
+  "seg": 8,
+  "side": "cut",
+  "prob": 0.065
+ },
+ {
+  "meeting": "2027-06",
+  "platform": "kalshi",
+  "date": "2026-12-26",
+  "seg": 8,
+  "side": "hike",
+  "prob": 0.32
+ },
+ {
+  "meeting": "2027-06",
+  "platform": "kalshi",
+  "date": "2026-12-26",
+  "seg": 8,
+  "side": "hold",
+  "prob": 0.63
+ },
+ {
+  "meeting": "2027-06",
   "platform": "polymarket",
   "date": "2026-12-09",
   "seg": 0,
@@ -43267,6 +43435,30 @@
   "meeting": "2027-06",
   "platform": "polymarket",
   "date": "2026-12-25",
+  "seg": 0,
+  "side": "hold",
+  "prob": 0.64
+ },
+ {
+  "meeting": "2027-06",
+  "platform": "polymarket",
+  "date": "2026-12-26",
+  "seg": 0,
+  "side": "cut",
+  "prob": 0.0635
+ },
+ {
+  "meeting": "2027-06",
+  "platform": "polymarket",
+  "date": "2026-12-26",
+  "seg": 0,
+  "side": "hike",
+  "prob": 0.3035
+ },
+ {
+  "meeting": "2027-06",
+  "platform": "polymarket",
+  "date": "2026-12-26",
   "seg": 0,
   "side": "hold",
   "prob": 0.64
@@ -52824,6 +53016,30 @@
   "prob": 0.815
  },
  {
+  "meeting": "2027-07",
+  "platform": "kalshi",
+  "date": "2026-12-26",
+  "seg": 4,
+  "side": "cut",
+  "prob": 0.12
+ },
+ {
+  "meeting": "2027-07",
+  "platform": "kalshi",
+  "date": "2026-12-26",
+  "seg": 4,
+  "side": "hike",
+  "prob": 0.06
+ },
+ {
+  "meeting": "2027-07",
+  "platform": "kalshi",
+  "date": "2026-12-26",
+  "seg": 4,
+  "side": "hold",
+  "prob": 0.815
+ },
+ {
   "meeting": "2027-09",
   "platform": "kalshi",
   "date": "2025-10-06",
@@ -61363,6 +61579,30 @@
   "meeting": "2027-09",
   "platform": "kalshi",
   "date": "2026-12-25",
+  "seg": 7,
+  "side": "hold",
+  "prob": 0.825
+ },
+ {
+  "meeting": "2027-09",
+  "platform": "kalshi",
+  "date": "2026-12-26",
+  "seg": 7,
+  "side": "cut",
+  "prob": 0.145
+ },
+ {
+  "meeting": "2027-09",
+  "platform": "kalshi",
+  "date": "2026-12-26",
+  "seg": 7,
+  "side": "hike",
+  "prob": 0.055
+ },
+ {
+  "meeting": "2027-09",
+  "platform": "kalshi",
+  "date": "2026-12-26",
   "seg": 7,
   "side": "hold",
   "prob": 0.825
@@ -70104,6 +70344,30 @@
   "prob": 0.91
  },
  {
+  "meeting": "2027-10",
+  "platform": "kalshi",
+  "date": "2026-12-26",
+  "seg": 11,
+  "side": "cut",
+  "prob": 0.095
+ },
+ {
+  "meeting": "2027-10",
+  "platform": "kalshi",
+  "date": "2026-12-26",
+  "seg": 11,
+  "side": "hike",
+  "prob": 0.02
+ },
+ {
+  "meeting": "2027-10",
+  "platform": "kalshi",
+  "date": "2026-12-26",
+  "seg": 11,
+  "side": "hold",
+  "prob": 0.92
+ },
+ {
   "meeting": "2027-12",
   "platform": "kalshi",
   "date": "2025-10-06",
@@ -78523,6 +78787,30 @@
   "meeting": "2027-12",
   "platform": "kalshi",
   "date": "2026-12-25",
+  "seg": 14,
+  "side": "hold",
+  "prob": 0.91
+ },
+ {
+  "meeting": "2027-12",
+  "platform": "kalshi",
+  "date": "2026-12-26",
+  "seg": 14,
+  "side": "cut",
+  "prob": 0.075
+ },
+ {
+  "meeting": "2027-12",
+  "platform": "kalshi",
+  "date": "2026-12-26",
+  "seg": 14,
+  "side": "hike",
+  "prob": 0.02
+ },
+ {
+  "meeting": "2027-12",
+  "platform": "kalshi",
+  "date": "2026-12-26",
   "seg": 14,
   "side": "hold",
   "prob": 0.91
