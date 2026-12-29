@@ -1,51 +1,27 @@
 [
  {
   "year": 2026,
-  "family": "biomass",
+  "family": "gas_ct",
   "stage": "commissioning",
-  "family_label": "Biomass",
-  "mw": 2.6,
+  "family_label": "Gas, combustion turbine",
+  "mw": 27.0,
   "units": 2
  },
  {
   "year": 2026,
-  "family": "gas_cc",
-  "stage": "commissioning",
-  "family_label": "Gas, combined cycle",
-  "mw": 612.0,
-  "units": 1
- },
- {
-  "year": 2026,
-  "family": "gas_ct",
-  "stage": "commissioning",
-  "family_label": "Gas, combustion turbine",
-  "mw": 544.3,
-  "units": 5
- },
- {
-  "year": 2026,
   "family": "gas_ct",
   "stage": "under_construction",
   "family_label": "Gas, combustion turbine",
-  "mw": 83.9,
-  "units": 5
+  "mw": 78.2,
+  "units": 4
  },
  {
   "year": 2026,
   "family": "gas_engine",
-  "stage": "commissioning",
+  "stage": "under_construction",
   "family_label": "Gas engines",
-  "mw": 9.9,
+  "mw": 7.5,
   "units": 3
- },
- {
-  "year": 2026,
-  "family": "gas_engine",
-  "stage": "under_construction",
-  "family_label": "Gas engines",
-  "mw": 109.7,
-  "units": 10
  },
  {
   "year": 2026,
@@ -68,8 +44,8 @@
   "family": "oil",
   "stage": "under_construction",
   "family_label": "Oil",
-  "mw": 14.6,
-  "units": 7
+  "mw": 20.4,
+  "units": 8
  },
  {
   "year": 2026,
@@ -82,73 +58,49 @@
  {
   "year": 2026,
   "family": "solar",
-  "stage": null,
-  "family_label": "Solar",
-  "mw": 100.0,
-  "units": 1
- },
- {
-  "year": 2026,
-  "family": "solar",
-  "stage": "announced",
-  "family_label": "Solar",
-  "mw": 52.0,
-  "units": 9
- },
- {
-  "year": 2026,
-  "family": "solar",
   "stage": "commissioning",
   "family_label": "Solar",
-  "mw": 9975.9,
-  "units": 96
+  "mw": 8637.4,
+  "units": 94
+ },
+ {
+  "year": 2026,
+  "family": "solar",
+  "stage": "permitted",
+  "family_label": "Solar",
+  "mw": 9.0,
+  "units": 3
  },
  {
   "year": 2026,
   "family": "solar",
   "stage": "under_construction",
   "family_label": "Solar",
-  "mw": 10264.3,
-  "units": 180
- },
- {
-  "year": 2026,
-  "family": "storage",
-  "stage": null,
-  "family_label": "Storage",
-  "mw": 100.0,
-  "units": 1
- },
- {
-  "year": 2026,
-  "family": "storage",
-  "stage": "announced",
-  "family_label": "Storage",
-  "mw": 70.0,
-  "units": 1
+  "mw": 6643.7,
+  "units": 131
  },
  {
   "year": 2026,
   "family": "storage",
   "stage": "commissioning",
   "family_label": "Storage",
-  "mw": 2232.8,
-  "units": 28
+  "mw": 2396.0,
+  "units": 23
  },
  {
   "year": 2026,
   "family": "storage",
   "stage": "under_construction",
   "family_label": "Storage",
-  "mw": 5504.4,
-  "units": 69
+  "mw": 3247.3,
+  "units": 39
  },
  {
   "year": 2026,
   "family": "wind",
   "stage": "commissioning",
   "family_label": "Wind",
-  "mw": 1225.7,
+  "mw": 1345.7,
   "units": 5
  },
  {
@@ -156,7 +108,7 @@
   "family": "wind",
   "stage": "under_construction",
   "family_label": "Wind",
-  "mw": 890.0,
+  "mw": 820.0,
   "units": 4
  },
  {
@@ -170,10 +122,10 @@
  {
   "year": 2027,
   "family": "biomass",
-  "stage": "permitted",
+  "stage": "commissioning",
   "family_label": "Biomass",
-  "mw": 1.6,
-  "units": 1
+  "mw": 2.6,
+  "units": 2
  },
  {
   "year": 2027,
@@ -190,6 +142,14 @@
   "family_label": "Gas, combined cycle",
   "mw": 1520.7,
   "units": 11
+ },
+ {
+  "year": 2027,
+  "family": "gas_cc",
+  "stage": "commissioning",
+  "family_label": "Gas, combined cycle",
+  "mw": 612.0,
+  "units": 1
  },
  {
   "year": 2027,
@@ -212,32 +172,32 @@
   "family": "gas_ct",
   "stage": "announced",
   "family_label": "Gas, combustion turbine",
-  "mw": 3507.2,
-  "units": 35
+  "mw": 3683.9,
+  "units": 65
  },
  {
   "year": 2027,
   "family": "gas_ct",
   "stage": "commissioning",
   "family_label": "Gas, combustion turbine",
-  "mw": 20.0,
-  "units": 2
+  "mw": 89.3,
+  "units": 3
  },
  {
   "year": 2027,
   "family": "gas_ct",
   "stage": "permitted",
   "family_label": "Gas, combustion turbine",
-  "mw": 603.3,
-  "units": 8
+  "mw": 568.3,
+  "units": 7
  },
  {
   "year": 2027,
   "family": "gas_ct",
   "stage": "under_construction",
   "family_label": "Gas, combustion turbine",
-  "mw": 3785.3,
-  "units": 32
+  "mw": 3801.0,
+  "units": 34
  },
  {
   "year": 2027,
@@ -252,8 +212,16 @@
   "family": "gas_engine",
   "stage": "under_construction",
   "family_label": "Gas engines",
-  "mw": 111.9,
-  "units": 12
+  "mw": 211.5,
+  "units": 18
+ },
+ {
+  "year": 2027,
+  "family": "gas_other",
+  "stage": "under_construction",
+  "family_label": "Gas, other",
+  "mw": 806.2,
+  "units": 3
  },
  {
   "year": 2027,
@@ -324,96 +292,112 @@
   "family": "oil",
   "stage": "under_construction",
   "family_label": "Oil",
-  "mw": 26.7,
-  "units": 9
- },
- {
-  "year": 2027,
-  "family": "solar",
-  "stage": "announced",
-  "family_label": "Solar",
-  "mw": 17930.5,
-  "units": 128
- },
- {
-  "year": 2027,
-  "family": "solar",
-  "stage": "commissioning",
-  "family_label": "Solar",
-  "mw": 1331.5,
-  "units": 9
- },
- {
-  "year": 2027,
-  "family": "solar",
-  "stage": "permitted",
-  "family_label": "Solar",
-  "mw": 5972.7,
-  "units": 75
- },
- {
-  "year": 2027,
-  "family": "solar",
-  "stage": "under_construction",
-  "family_label": "Solar",
-  "mw": 20054.7,
-  "units": 286
- },
- {
-  "year": 2027,
-  "family": "storage",
-  "stage": "announced",
-  "family_label": "Storage",
-  "mw": 11150.9,
-  "units": 76
- },
- {
-  "year": 2027,
-  "family": "storage",
-  "stage": "commissioning",
-  "family_label": "Storage",
-  "mw": 1327.4,
-  "units": 14
- },
- {
-  "year": 2027,
-  "family": "storage",
-  "stage": "permitted",
-  "family_label": "Storage",
-  "mw": 1155.0,
-  "units": 16
- },
- {
-  "year": 2027,
-  "family": "storage",
-  "stage": "under_construction",
-  "family_label": "Storage",
-  "mw": 14359.1,
-  "units": 123
- },
- {
-  "year": 2027,
-  "family": "wind",
-  "stage": "announced",
-  "family_label": "Wind",
-  "mw": 1470.8,
-  "units": 11
- },
- {
-  "year": 2027,
-  "family": "wind",
-  "stage": "permitted",
-  "family_label": "Wind",
-  "mw": 816.2,
-  "units": 5
- },
- {
-  "year": 2027,
-  "family": "wind",
-  "stage": "under_construction",
-  "family_label": "Wind",
-  "mw": 7611.6,
+  "mw": 46.3,
   "units": 13
+ },
+ {
+  "year": 2027,
+  "family": "solar",
+  "stage": "announced",
+  "family_label": "Solar",
+  "mw": 17179.0,
+  "units": 118
+ },
+ {
+  "year": 2027,
+  "family": "solar",
+  "stage": "commissioning",
+  "family_label": "Solar",
+  "mw": 2781.1,
+  "units": 24
+ },
+ {
+  "year": 2027,
+  "family": "solar",
+  "stage": "permitted",
+  "family_label": "Solar",
+  "mw": 5869.8,
+  "units": 65
+ },
+ {
+  "year": 2027,
+  "family": "solar",
+  "stage": "under_construction",
+  "family_label": "Solar",
+  "mw": 23827.8,
+  "units": 340
+ },
+ {
+  "year": 2027,
+  "family": "storage",
+  "stage": "announced",
+  "family_label": "Storage",
+  "mw": 11233.8,
+  "units": 81
+ },
+ {
+  "year": 2027,
+  "family": "storage",
+  "stage": "commissioning",
+  "family_label": "Storage",
+  "mw": 2684.6,
+  "units": 30
+ },
+ {
+  "year": 2027,
+  "family": "storage",
+  "stage": "permitted",
+  "family_label": "Storage",
+  "mw": 855.0,
+  "units": 13
+ },
+ {
+  "year": 2027,
+  "family": "storage",
+  "stage": "under_construction",
+  "family_label": "Storage",
+  "mw": 15775.1,
+  "units": 141
+ },
+ {
+  "year": 2027,
+  "family": "wind",
+  "stage": "announced",
+  "family_label": "Wind",
+  "mw": 1320.8,
+  "units": 10
+ },
+ {
+  "year": 2027,
+  "family": "wind",
+  "stage": "commissioning",
+  "family_label": "Wind",
+  "mw": 152.0,
+  "units": 1
+ },
+ {
+  "year": 2027,
+  "family": "wind",
+  "stage": "permitted",
+  "family_label": "Wind",
+  "mw": 1316.2,
+  "units": 6
+ },
+ {
+  "year": 2027,
+  "family": "wind",
+  "stage": "under_construction",
+  "family_label": "Wind",
+  "mw": 8336.6,
+  "units": 17
+ },
+ {
+  "year": 2028,
+  "family": "biomass",
+  "stage": "under_construction",
+  "family_label": "Biomass",
+  "mw": 70.0,
+  "units": 1
  },
  {
   "year": 2028,
@@ -436,16 +420,16 @@
   "family": "gas_ct",
   "stage": "announced",
   "family_label": "Gas, combustion turbine",
-  "mw": 6778.5,
-  "units": 68
+  "mw": 6994.5,
+  "units": 72
  },
  {
   "year": 2028,
   "family": "gas_ct",
   "stage": "permitted",
   "family_label": "Gas, combustion turbine",
-  "mw": 340.0,
-  "units": 3
+  "mw": 375.0,
+  "units": 4
  },
  {
   "year": 2028,
@@ -532,48 +516,48 @@
   "family": "solar",
   "stage": "announced",
   "family_label": "Solar",
-  "mw": 23184.5,
-  "units": 126
+  "mw": 23685.0,
+  "units": 132
  },
  {
   "year": 2028,
   "family": "solar",
   "stage": "permitted",
   "family_label": "Solar",
-  "mw": 6502.0,
-  "units": 49
+  "mw": 6630.5,
+  "units": 54
  },
  {
   "year": 2028,
   "family": "solar",
   "stage": "under_construction",
   "family_label": "Solar",
-  "mw": 4446.7,
-  "units": 24
+  "mw": 4840.7,
+  "units": 31
  },
  {
   "year": 2028,
   "family": "storage",
   "stage": "announced",
   "family_label": "Storage",
-  "mw": 13242.0,
-  "units": 74
+  "mw": 14042.0,
+  "units": 78
  },
  {
   "year": 2028,
   "family": "storage",
   "stage": "permitted",
   "family_label": "Storage",
-  "mw": 3832.4,
-  "units": 22
+  "mw": 3972.4,
+  "units": 24
  },
  {
   "year": 2028,
   "family": "storage",
   "stage": "under_construction",
   "family_label": "Storage",
-  "mw": 1291.0,
-  "units": 6
+  "mw": 1724.5,
+  "units": 9
  },
  {
   "year": 2028,
@@ -628,8 +612,8 @@
   "family": "gas_ct",
   "stage": "announced",
   "family_label": "Gas, combustion turbine",
-  "mw": 4730.0,
-  "units": 22
+  "mw": 4838.0,
+  "units": 24
  },
  {
   "year": 2029,
@@ -684,24 +668,24 @@
   "family": "solar",
   "stage": "permitted",
   "family_label": "Solar",
-  "mw": 1296.1,
-  "units": 9
+  "mw": 1525.6,
+  "units": 11
  },
  {
   "year": 2029,
   "family": "solar",
   "stage": "under_construction",
   "family_label": "Solar",
-  "mw": 900.0,
-  "units": 3
+  "mw": 1270.0,
+  "units": 4
  },
  {
   "year": 2029,
   "family": "storage",
   "stage": "announced",
   "family_label": "Storage",
-  "mw": 8850.9,
-  "units": 38
+  "mw": 8920.9,
+  "units": 39
  },
  {
   "year": 2029,

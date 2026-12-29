@@ -4,22 +4,22 @@
    "year": 2026,
    "family": "coal",
    "family_label": "Coal",
-   "mw": 4119.2,
-   "units": 9
+   "mw": 1322.9,
+   "units": 4
   },
   {
    "year": 2026,
    "family": "gas_steam",
    "family_label": "Gas steam",
-   "mw": 2115.0,
-   "units": 6
+   "mw": 1333.0,
+   "units": 4
   },
   {
    "year": 2026,
    "family": "oil",
    "family_label": "Oil",
-   "mw": 171.5,
-   "units": 5
+   "mw": 1.0,
+   "units": 1
   },
   {
    "year": 2026,
@@ -32,15 +32,15 @@
    "year": 2027,
    "family": "biomass",
    "family_label": "Biomass",
-   "mw": 18.5,
-   "units": 19
+   "mw": 21.5,
+   "units": 22
   },
   {
    "year": 2027,
    "family": "coal",
    "family_label": "Coal",
-   "mw": 7077.5,
-   "units": 19
+   "mw": 9881.3,
+   "units": 25
   },
   {
    "year": 2027,
@@ -60,8 +60,8 @@
    "year": 2027,
    "family": "gas_steam",
    "family_label": "Gas steam",
-   "mw": 3236.5,
-   "units": 9
+   "mw": 4018.5,
+   "units": 11
   },
   {
    "year": 2027,
@@ -74,8 +74,8 @@
    "year": 2027,
    "family": "oil",
    "family_label": "Oil",
-   "mw": 12.0,
-   "units": 6
+   "mw": 12.4,
+   "units": 7
   },
   {
    "year": 2027,
@@ -800,22 +800,22 @@
   }
  ],
  "deferred": {
-  "units": 89,
-  "mw": 11439.6,
-  "withdrawn_units": 36,
-  "withdrawn_mw": 4687.6,
-  "median_years": 4.0,
+  "units": 87,
+  "mw": 12786.3,
+  "withdrawn_units": 31,
+  "withdrawn_mw": 4473.5,
+  "median_years": 3.0,
   "by_family": [
    {
     "family": "coal",
-    "mw": 6399.0,
-    "units": 15,
+    "mw": 7959.8,
+    "units": 18,
     "family_label": "Coal"
    },
    {
     "family": "gas_ct",
-    "mw": 2237.7,
-    "units": 29,
+    "mw": 2223.6,
+    "units": 26,
     "family_label": "Gas, combustion turbine"
    },
    {
@@ -831,12 +831,6 @@
     "family_label": "Gas, combined cycle"
    },
    {
-    "family": "oil",
-    "mw": 234.2,
-    "units": 12,
-    "family_label": "Oil"
-   },
-   {
     "family": "wind",
     "mw": 87.0,
     "units": 2,
@@ -847,6 +841,12 @@
     "mw": 50.1,
     "units": 5,
     "family_label": "Biomass"
+   },
+   {
+    "family": "oil",
+    "mw": 34.2,
+    "units": 10,
+    "family_label": "Oil"
    },
    {
     "family": "hydro",
@@ -861,8 +861,8 @@
     "family_label": "Solar"
    }
   ],
-  "from_vintage": "2025-10",
-  "to_vintage": "2026-10"
+  "from_vintage": "2025-11",
+  "to_vintage": "2026-11"
  },
  "deferred_rows": [
   {
@@ -874,6 +874,16 @@
    "year_before": 2026,
    "year_after": 2034,
    "deferred_years": 8.0
+  },
+  {
+   "plant_name": "J H Campbell",
+   "state": "MI",
+   "technology": "Conventional Steam Coal",
+   "family": "coal",
+   "nameplate_mw": 916.8,
+   "year_before": 2026,
+   "year_after": 2027,
+   "deferred_years": 1.0
   },
   {
    "plant_name": "GREC",
@@ -922,8 +932,8 @@
    "family": "coal",
    "nameplate_mw": 423.5,
    "year_before": 2025,
-   "year_after": 2026,
-   "deferred_years": 1.0
+   "year_after": 2027,
+   "deferred_years": 2.0
   },
   {
    "plant_name": "R M Schahfer",
@@ -932,8 +942,8 @@
    "family": "coal",
    "nameplate_mw": 423.5,
    "year_before": 2025,
-   "year_after": 2026,
-   "deferred_years": 1.0
+   "year_after": 2027,
+   "deferred_years": 2.0
   },
   {
    "plant_name": "Comanche (CO)",
@@ -942,7 +952,17 @@
    "family": "coal",
    "nameplate_mw": 396.0,
    "year_before": 2025,
-   "year_after": 2026,
+   "year_after": 2027,
+   "deferred_years": 2.0
+  },
+  {
+   "plant_name": "Eddystone Generating Station",
+   "state": "PA",
+   "technology": "Natural Gas Steam Turbine",
+   "family": "gas_steam",
+   "nameplate_mw": 391.0,
+   "year_before": 2026,
+   "year_after": 2027,
    "deferred_years": 1.0
   },
   {
@@ -951,18 +971,8 @@
    "technology": "Natural Gas Steam Turbine",
    "family": "gas_steam",
    "nameplate_mw": 391.0,
-   "year_before": 2025,
-   "year_after": 2026,
-   "deferred_years": 1.0
-  },
-  {
-   "plant_name": "Eddystone Generating Station",
-   "state": "PA",
-   "technology": "Natural Gas Steam Turbine",
-   "family": "gas_steam",
-   "nameplate_mw": 391.0,
-   "year_before": 2025,
-   "year_after": 2026,
+   "year_before": 2026,
+   "year_after": 2027,
    "deferred_years": 1.0
   },
   {
@@ -973,6 +983,16 @@
    "nameplate_mw": 380.8,
    "year_before": 2027,
    "year_after": 2028,
+   "deferred_years": 1.0
+  },
+  {
+   "plant_name": "J H Campbell",
+   "state": "MI",
+   "technology": "Conventional Steam Coal",
+   "family": "coal",
+   "nameplate_mw": 378.8,
+   "year_before": 2026,
+   "year_after": 2027,
    "deferred_years": 1.0
   },
   {
@@ -1001,6 +1021,16 @@
    "technology": "Conventional Steam Coal",
    "family": "coal",
    "nameplate_mw": 317.6,
+   "year_before": 2026,
+   "year_after": 2027,
+   "deferred_years": 1.0
+  },
+  {
+   "plant_name": "J H Campbell",
+   "state": "MI",
+   "technology": "Conventional Steam Coal",
+   "family": "coal",
+   "nameplate_mw": 265.2,
    "year_before": 2026,
    "year_after": 2027,
    "deferred_years": 1.0
@@ -1176,26 +1206,6 @@
    "deferred_years": 1.0
   },
   {
-   "plant_name": "Central San Juan Plant",
-   "state": "PR",
-   "technology": "Petroleum Liquids",
-   "family": "oil",
-   "nameplate_mw": 100.0,
-   "year_before": 2025,
-   "year_after": null,
-   "deferred_years": null
-  },
-  {
-   "plant_name": "Central San Juan Plant",
-   "state": "PR",
-   "technology": "Petroleum Liquids",
-   "family": "oil",
-   "nameplate_mw": 100.0,
-   "year_before": 2025,
-   "year_after": null,
-   "deferred_years": null
-  },
-  {
    "plant_name": "Maddox",
    "state": "NM",
    "technology": "Natural Gas Fired Combustion Turbine",
@@ -1254,16 +1264,6 @@
    "year_before": 2032,
    "year_after": null,
    "deferred_years": null
-  },
-  {
-   "plant_name": "Solano Wind",
-   "state": "CA",
-   "technology": "Onshore Wind Turbine",
-   "family": "wind",
-   "nameplate_mw": 63.0,
-   "year_before": 2028,
-   "year_after": 2031,
-   "deferred_years": 3.0
   }
  ]
 }
