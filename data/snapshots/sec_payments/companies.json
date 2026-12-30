@@ -1,18 +1,18 @@
 {
- "generated_at": "2026-12-23T15:12:04+00:00",
+ "generated_at": "2026-12-30T15:34:18+00:00",
  "companies": {
   "PYPL": {
    "cik": "0001633917",
    "name": "PayPal Holdings, Inc.",
-   "fetched_at": "2026-12-23T15:12:00+00:00",
+   "fetched_at": "2026-12-30T15:34:12+00:00",
    "facts": 465,
    "facts_per_metric": {
+    "op_income": 77,
+    "ocf": 51,
     "capex": 51,
     "sbc": 128,
     "net_income": 85,
-    "revenue": 73,
-    "op_income": 77,
-    "ocf": 51
+    "revenue": 73
    },
    "last_end": "2026-09-30",
    "currency": "USD",
@@ -25,16 +25,16 @@
   "XYZ": {
    "cik": "0001512673",
    "name": "Block, Inc.",
-   "fetched_at": "2026-12-23T15:12:00+00:00",
+   "fetched_at": "2026-12-30T15:34:12+00:00",
    "facts": 538,
    "facts_per_metric": {
     "gross_profit": 72,
+    "ocf": 48,
     "capex": 48,
-    "op_income": 72,
     "revenue": 65,
-    "net_income": 114,
     "sbc": 119,
-    "ocf": 48
+    "net_income": 114,
+    "op_income": 72
    },
    "last_end": "2026-09-30",
    "currency": "USD",
@@ -47,17 +47,17 @@
   "TOST": {
    "cik": "0001650164",
    "name": "Toast, Inc.",
-   "fetched_at": "2026-12-23T15:12:00+00:00",
+   "fetched_at": "2026-12-30T15:34:12+00:00",
    "facts": 292,
    "facts_per_metric": {
-    "gross_profit": 39,
-    "op_income": 39,
-    "sbc": 65,
-    "net_income": 39,
-    "ocf": 26,
     "revenue": 39,
+    "ocf": 26,
+    "gross_profit": 39,
+    "net_income": 39,
+    "cap_software": 14,
+    "op_income": 39,
     "capex": 31,
-    "cap_software": 14
+    "sbc": 65
    },
    "last_end": "2026-09-30",
    "currency": "USD",
@@ -70,15 +70,15 @@
   "FISV": {
    "cik": "0000798354",
    "name": "FISERV, INC.",
-   "fetched_at": "2026-12-23T15:12:00+00:00",
+   "fetched_at": "2026-12-30T15:34:12+00:00",
    "facts": 763,
    "facts_per_metric": {
-    "revenue": 146,
-    "ocf": 80,
-    "capex": 75,
-    "op_income": 125,
+    "sbc": 161,
     "net_income": 176,
-    "sbc": 161
+    "op_income": 125,
+    "revenue": 146,
+    "capex": 75,
+    "ocf": 80
    },
    "last_end": "2026-09-30",
    "currency": "USD",
@@ -91,15 +91,15 @@
   "GPN": {
    "cik": "0001123360",
    "name": "GLOBAL PAYMENTS INC.",
-   "fetched_at": "2026-12-23T15:12:01+00:00",
+   "fetched_at": "2026-12-30T15:34:13+00:00",
    "facts": 824,
    "facts_per_metric": {
-    "capex": 72,
-    "sbc": 174,
-    "ocf": 74,
     "op_income": 125,
+    "sbc": 174,
+    "revenue": 131,
     "net_income": 248,
-    "revenue": 131
+    "capex": 72,
+    "ocf": 74
    },
    "last_end": "2026-09-30",
    "currency": "USD",
@@ -112,17 +112,17 @@
   "FOUR": {
    "cik": "0001794669",
    "name": "SHIFT4 PAYMENTS, INC.",
-   "fetched_at": "2026-12-23T15:12:01+00:00",
+   "fetched_at": "2026-12-30T15:34:13+00:00",
    "facts": 364,
    "facts_per_metric": {
     "gross_profit": 24,
-    "sbc": 67,
-    "op_income": 50,
-    "cap_software": 12,
     "capex": 31,
-    "revenue": 50,
+    "cap_software": 12,
+    "ocf": 31,
     "net_income": 99,
-    "ocf": 31
+    "revenue": 50,
+    "op_income": 50,
+    "sbc": 67
    },
    "last_end": "2026-09-30",
    "currency": "USD",
@@ -135,16 +135,16 @@
   "SHOP": {
    "cik": "0001594805",
    "name": "Shopify Inc.",
-   "fetched_at": "2026-12-23T15:12:01+00:00",
+   "fetched_at": "2026-12-30T15:34:14+00:00",
    "facts": 194,
    "facts_per_metric": {
-    "ocf": 28,
-    "op_income": 28,
     "gross_profit": 28,
-    "revenue": 26,
-    "sbc": 28,
     "net_income": 28,
-    "capex": 28
+    "sbc": 28,
+    "capex": 28,
+    "ocf": 28,
+    "revenue": 26,
+    "op_income": 28
    },
    "last_end": "2026-09-30",
    "currency": "USD",
@@ -157,15 +157,15 @@
   "AFRM": {
    "cik": "0001820953",
    "name": "Affirm Holdings, Inc.",
-   "fetched_at": "2026-12-23T15:12:01+00:00",
+   "fetched_at": "2026-12-30T15:34:14+00:00",
    "facts": 301,
    "facts_per_metric": {
-    "ocf": 29,
-    "revenue": 84,
+    "sbc": 72,
     "net_income": 44,
+    "ocf": 29,
     "capex": 29,
     "op_income": 43,
-    "sbc": 72
+    "revenue": 84
    },
    "last_end": "2026-09-30",
    "currency": "USD",
@@ -178,16 +178,16 @@
   "KLAR": {
    "cik": "0002003292",
    "name": "Klarna Group plc",
-   "fetched_at": "2026-12-23T15:12:01+00:00",
+   "fetched_at": "2026-12-30T15:34:14+00:00",
    "facts": 21,
    "facts_per_metric": {
-    "ocf": 3,
     "sbc": 3,
-    "revenue": 3,
+    "net_income": 3,
     "cap_software": 3,
     "capex": 3,
-    "op_income": 3,
-    "net_income": 3
+    "ocf": 3,
+    "revenue": 3,
+    "op_income": 3
    },
    "last_end": "2025-12-31",
    "currency": "USD",
@@ -200,16 +200,16 @@
   "SEZL": {
    "cik": "0001662991",
    "name": "SEZZLE INC.",
-   "fetched_at": "2026-12-23T15:12:02+00:00",
+   "fetched_at": "2026-12-30T15:34:14+00:00",
    "facts": 254,
    "facts_per_metric": {
+    "capex": 26,
     "revenue": 64,
     "ocf": 26,
-    "op_income": 40,
     "sbc": 32,
-    "capex": 26,
-    "net_income": 40,
-    "cap_software": 26
+    "cap_software": 26,
+    "op_income": 40,
+    "net_income": 40
    },
    "last_end": "2026-09-30",
    "currency": "USD",
@@ -222,17 +222,17 @@
   "BILL": {
    "cik": "0001786352",
    "name": "BILL HOLDINGS, INC.",
-   "fetched_at": "2026-12-23T15:12:02+00:00",
+   "fetched_at": "2026-12-30T15:34:14+00:00",
    "facts": 422,
    "facts_per_metric": {
-    "sbc": 82,
-    "capex": 33,
-    "revenue": 52,
-    "gross_profit": 52,
-    "net_income": 85,
-    "cap_software": 33,
     "op_income": 52,
-    "ocf": 33
+    "ocf": 33,
+    "capex": 33,
+    "gross_profit": 52,
+    "cap_software": 33,
+    "sbc": 82,
+    "revenue": 52,
+    "net_income": 85
    },
    "last_end": "2026-09-30",
    "currency": "USD",
@@ -245,16 +245,16 @@
   "NAVN": {
    "cik": "0001639723",
    "name": "NAVAN, INC.",
-   "fetched_at": "2026-12-23T15:12:02+00:00",
+   "fetched_at": "2026-12-30T15:34:14+00:00",
    "facts": 117,
    "facts_per_metric": {
-    "gross_profit": 15,
-    "capex": 10,
+    "op_income": 15,
     "net_income": 17,
-    "sbc": 25,
     "revenue": 15,
     "ocf": 10,
-    "op_income": 15,
+    "sbc": 25,
+    "gross_profit": 15,
+    "capex": 10,
     "cap_software": 10
    },
    "last_end": "2026-10-31",
@@ -268,16 +268,16 @@
   "CPAY": {
    "cik": "0001175454",
    "name": "Corpay, Inc",
-   "fetched_at": "2026-12-23T15:12:02+00:00",
+   "fetched_at": "2026-12-30T15:34:15+00:00",
    "facts": 625,
    "facts_per_metric": {
+    "capex": 92,
     "sbc": 123,
+    "gross_profit": 8,
     "ocf": 79,
     "net_income": 140,
-    "revenue": 67,
-    "capex": 92,
     "op_income": 116,
-    "gross_profit": 8
+    "revenue": 67
    },
    "last_end": "2026-09-30",
    "currency": "USD",
@@ -290,15 +290,15 @@
   "WSE": {
    "cik": "0002099039",
    "name": "Wise Group plc",
-   "fetched_at": "2026-12-23T15:12:02+00:00",
+   "fetched_at": "2026-12-30T15:34:15+00:00",
    "facts": 24,
    "facts_per_metric": {
-    "capex": 3,
-    "sbc": 3,
     "revenue": 6,
-    "ocf": 3,
+    "sbc": 3,
+    "capex": 3,
     "net_income": 6,
-    "op_income": 3
+    "op_income": 3,
+    "ocf": 3
    },
    "last_end": "2026-03-31",
    "currency": "USD",
@@ -311,16 +311,16 @@
   "PAYO": {
    "cik": "0001845815",
    "name": "Payoneer Global Inc.",
-   "fetched_at": "2026-12-23T15:12:02+00:00",
+   "fetched_at": "2026-12-30T15:34:15+00:00",
    "facts": 315,
    "facts_per_metric": {
-    "net_income": 43,
-    "capex": 27,
-    "cap_software": 27,
-    "op_income": 41,
     "revenue": 82,
     "ocf": 27,
-    "sbc": 68
+    "sbc": 68,
+    "capex": 27,
+    "net_income": 43,
+    "cap_software": 27,
+    "op_income": 41
    },
    "last_end": "2026-09-30",
    "currency": "USD",
@@ -333,16 +333,16 @@
   "DLO": {
    "cik": "0001846832",
    "name": "DLocal Limited",
-   "fetched_at": "2026-12-23T15:12:04+00:00",
+   "fetched_at": "2026-12-30T15:34:17+00:00",
    "facts": 89,
    "facts_per_metric": {
-    "gross_profit": 11,
-    "capex": 9,
-    "cap_software": 9,
-    "sbc": 9,
     "op_income": 11,
-    "ocf": 9,
+    "sbc": 9,
+    "capex": 9,
     "revenue": 11,
+    "gross_profit": 11,
+    "ocf": 9,
+    "cap_software": 9,
     "net_income": 20
    },
    "last_end": "2025-12-31",
@@ -356,13 +356,13 @@
   "FLYW": {
    "cik": "0001580560",
    "name": "FLYWIRE CORPORATION",
-   "fetched_at": "2026-12-23T15:12:04+00:00",
+   "fetched_at": "2026-12-30T15:34:18+00:00",
    "facts": 243,
    "facts_per_metric": {
-    "sbc": 62,
     "ocf": 27,
     "net_income": 41,
     "revenue": 45,
+    "sbc": 62,
     "capex": 27,
     "op_income": 41
    },
@@ -377,17 +377,17 @@
   "MQ": {
    "cik": "0001522540",
    "name": "Marqeta, Inc.",
-   "fetched_at": "2026-12-23T15:12:04+00:00",
+   "fetched_at": "2026-12-30T15:34:18+00:00",
    "facts": 306,
    "facts_per_metric": {
-    "op_income": 41,
-    "revenue": 41,
-    "sbc": 68,
-    "gross_profit": 41,
-    "ocf": 27,
     "cap_software": 19,
+    "sbc": 68,
+    "ocf": 27,
     "capex": 27,
-    "net_income": 42
+    "gross_profit": 41,
+    "net_income": 42,
+    "op_income": 41,
+    "revenue": 41
    },
    "last_end": "2026-09-30",
    "currency": "USD",
@@ -400,16 +400,16 @@
   "CRCL": {
    "cik": "0001876042",
    "name": "CIRCLE INTERNET GROUP, INC.",
-   "fetched_at": "2026-12-23T15:12:04+00:00",
+   "fetched_at": "2026-12-30T15:34:18+00:00",
    "facts": 132,
    "facts_per_metric": {
-    "op_income": 17,
     "sbc": 17,
-    "capex": 11,
     "cap_software": 11,
+    "revenue": 34,
     "net_income": 31,
+    "capex": 11,
     "ocf": 11,
-    "revenue": 34
+    "op_income": 17
    },
    "last_end": "2026-09-30",
    "currency": "USD",
