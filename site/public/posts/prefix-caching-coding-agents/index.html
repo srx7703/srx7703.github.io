@@ -1,0 +1,2221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Many Agents Fit on One Chip? Prefix Caching for Coding Agents on a TPU and a GPU</title>
+<meta name="description" content="A replay of 198 recorded coding-agent sessions on one Cloud TPU v6e chip and one NVIDIA RTX PRO 6000, measuring cache memory, latency and cost per call.">
+<meta name="author" content="Ruoxuan Song">
+<link rel="canonical" href="https://srx7703.github.io/posts/prefix-caching-coding-agents/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How Many Agents Fit on One Chip? Prefix Caching for Coding Agents on a TPU and a GPU">
+<meta property="og:description" content="A replay of 198 recorded coding-agent sessions on one Cloud TPU v6e chip and one NVIDIA RTX PRO 6000, measuring cache memory, latency and cost per call.">
+<meta property="og:url" content="https://srx7703.github.io/posts/prefix-caching-coding-agents/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#ffffff;--fg:#191919;--muted:#666666;--line:#e6e6e6;--soft:#f6f7f8;--link:#1b64be;--code:#f3f4f6}
+@media (prefers-color-scheme: dark){:root{--bg:#191919;--fg:#efefef;--muted:#9c9c9c;--line:#353535;--soft:#222325;--link:#84b9f3;--code:#242528}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+main{max-width:800px;margin:0 auto;padding:56px 20px 96px}
+.kicker{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
+.kicker a{color:inherit;text-transform:none;letter-spacing:0}
+h1{font-size:38px;line-height:1.18;margin:0 0 16px;letter-spacing:-.01em;text-wrap:balance}
+.deck{font-size:20px;line-height:1.5;color:var(--muted);margin:0 0 22px}
+.byline{font-size:15px;color:var(--muted);margin:0 0 6px}
+.repo{font-size:15px;color:var(--muted);margin:0 0 30px}
+h2{font-size:26px;line-height:1.25;margin:60px 0 14px;padding-top:8px;letter-spacing:-.005em;text-wrap:balance}
+p{margin:0 0 18px}
+a{color:var(--link);text-decoration:none}
+a:hover{text-decoration:underline}
+ul,ol{margin:0 0 18px;padding-left:24px}
+li{margin:0 0 8px}
+strong{font-weight:650}
+.summary{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:22px 26px 10px;margin:0 0 30px}
+.summary p{margin-bottom:10px}
+.summary li{margin-bottom:10px}
+nav.toc{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0;margin:0 0 8px;font-size:15px;line-height:1.9;color:var(--muted)}
+nav.toc b{color:var(--fg);font-weight:650;margin-right:6px}
+nav.toc a{white-space:nowrap}
+figure{margin:30px 0 30px}
+figure svg{display:block;width:100%;height:auto}
+figure .scroll{overflow-x:auto}
+figure .scroll svg{min-width:640px}
+.swipe{display:none;font-size:12.5px;color:var(--muted);margin:6px 0 0}
+@media (max-width:700px){.swipe{display:block}}
+figcaption{font-size:14.5px;line-height:1.55;color:var(--muted);margin-top:10px}
+figcaption strong{color:var(--fg)}
+.tw{overflow-x:auto;margin:22px 0 10px}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.45;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:650;border-bottom:1.5px solid var(--fg)}
+td:first-child,th:first-child,td.nw{white-space:nowrap}
+.tw + p > em:only-child{font-size:14.5px;color:var(--muted);font-style:normal}
+pre{background:var(--code);border-radius:8px;padding:14px 16px;overflow-x:auto;font-size:13.5px;line-height:1.55;margin:0 0 20px}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em}
+p code,li code,td code,figcaption code{background:var(--code);border-radius:4px;padding:1px 5px}
+pre code{font-size:inherit;background:none;padding:0}
+blockquote{margin:0 0 20px;padding:12px 18px;border-left:3px solid var(--fg);background:var(--soft);border-radius:0 8px 8px 0}
+blockquote p{margin:0}
+.src{font-size:14.5px;color:var(--muted)}
+.src em{font-style:normal}
+#references + ol{font-size:15px;line-height:1.6;overflow-wrap:anywhere}
+#references + ol li{margin-bottom:10px}
+@media (max-width:600px){body{font-size:16px}h1{font-size:30px}h2{font-size:22px}.deck{font-size:18px}}
+@media print{main{max-width:none;padding:0}figure,table,pre{break-inside:avoid}}
+</style>
+<style>
+.pc{--pc-surface:#ffffff;--pc-t1:#191919;--pc-t2:#666666;--pc-grid:#e6e6e6;--pc-on:#257de0;--pc-off:#f47230;--pc-fp8:#00b894;--pc-alt:#f2a600;--pc-mid:#b4b4b4;font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif}
+@media (prefers-color-scheme: dark){.pc{--pc-surface:#191919;--pc-t1:#efefef;--pc-t2:#9c9c9c;--pc-grid:#353535;--pc-on:#338ced;--pc-off:#e76624;--pc-fp8:#00a888;--pc-alt:#d28e05;--pc-mid:#5e5e5e}}
+.pc text{fill:var(--pc-t2);font-size:12px}
+.pc .t1{fill:var(--pc-t1)}
+.pc .ttl{fill:var(--pc-t1);font-size:13px;font-weight:600}
+.pc .num{font-variant-numeric:tabular-nums}
+.pc .grid{stroke:var(--pc-grid);stroke-width:1;fill:none}
+.pc .ref{stroke:var(--pc-t2);stroke-width:1.5;stroke-dasharray:6 4;fill:none}
+.pc .ln{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.pc .dot{stroke:var(--pc-surface);stroke-width:2}
+.pc .pt{stroke:var(--pc-surface);stroke-width:1;fill-opacity:.75}
+.pc .s-on{stroke:var(--pc-on)} .pc .f-on{fill:var(--pc-on)}
+.pc .s-off{stroke:var(--pc-off)} .pc .f-off{fill:var(--pc-off)}
+.pc .s-fp8{stroke:var(--pc-fp8)} .pc .f-fp8{fill:var(--pc-fp8)}
+.pc .s-alt{stroke:var(--pc-alt)} .pc .f-alt{fill:var(--pc-alt)}
+.pc .f-mid{fill:var(--pc-mid)}
+.pc .inbar{fill:#ffffff;font-size:12px;font-weight:600}
+</style>
+</head>
+<body>
+<main>
+<article>
+<p class="kicker"><a href="/">srx7703.github.io</a> · Research · LLM serving</p>
+<h1>How Many Agents Fit on One Chip? Prefix Caching for Coding Agents on a TPU and a GPU</h1>
+<p class="deck">A replay of 198 recorded coding-agent sessions on one Cloud TPU v6e chip and one NVIDIA RTX PRO 6000, measuring cache memory, latency and cost per call.</p>
+<p class="byline">Ruoxuan Song, University of Southern California · December 30, 2026 · about 20 min read</p>
+<p class="repo">Code, raw results and server logs: <a href="https://github.com/srx7703/prefix-caching-agents-tpu-gpu">https://github.com/srx7703/prefix-caching-agents-tpu-gpu</a></p>
+<div class="summary"><p><strong>Summary</strong></p><ul>
+<li>With Qwen3-8B and a latency target of 2 s for the 95th-percentile time to first token (TTFT), an NVIDIA RTX PRO 6000 (a Google Cloud G4 instance) served 32 concurrent coding agents with prefix caching enabled and 1 with it disabled. One Cloud TPU v6e chip served 8 agents comfortably (16 at the limit) with caching and 2 without.</li>
+<li>TTFT scaled linearly with the number of uncached prompt tokens, at about 64 ms per 1,000 tokens on the G4 and 54 ms on the v6e, whether or not caching was enabled. Caching reduced the uncached part of a typical call from about 12,000 tokens to a few hundred.</li>
+<li>Capacity was limited by KV-cache memory and could be estimated in advance. Qwen3-8B needs 147 KB of cache per token in bf16, which gives the G4 room for 501,120 tokens, or about 41 agents at the average context length. At 32 agents, no call lost its prefix. At 64 agents, only 18% of each previous turn was still cached and throughput dropped to the level measured with caching disabled.</li>
+<li>Tail latency followed the share of calls whose prefix had been evicted. On the v6e at 16 agents, that share was 12% in one configuration and 4% in another, and the P95 TTFT was 1.9 s and 0.75 s respectively.</li>
+<li>The KV-cache data type changed the cost ranking of the two chips. An initial comparison showed the TPU as cheaper per call, but the TPU server used an fp8 cache and the GPU server a bf16 cache. With fp8 on both, the cost was $0.15 per 1,000 calls on the G4 and $0.17–0.23 on the v6e. The effect of fp8 on answer quality was not measured.</li>
+<li>The agentic benchmark script in the TPU serving repository derives its cache-hit count from latency ranks, so it reports 15 hits out of 16 at any load, with or without caching. The per-request <code>cached_tokens</code> value reported by the server is the reliable source.</li>
+</ul></div>
+<nav class="toc"><b>Contents</b> <a href="#background">Background</a> · <a href="#1-benchmark-design">1. Benchmark design</a> · <a href="#2-single-agent-latency">2. Single-agent latency</a> · <a href="#3-capacity-under-concurrent-load">3. Capacity under concurrent load</a> · <a href="#4-cache-eviction-and-tail-latency">4. Cache eviction and tail latency</a> · <a href="#5-estimating-capacity-from-the-model-configuration">5. Estimating capacity from the model configuration</a> · <a href="#6-kv-cache-precision-bf16-and-fp8">6. KV-cache precision: bf16 and fp8</a> · <a href="#7-two-vllm-engines-on-the-v6e">7. Two vLLM engines on the v6e</a> · <a href="#8-a-larger-hybrid-model-qwen38-27b">8. A larger hybrid model: Qwen3.8-27B</a> · <a href="#9-cost-per-call">9. Cost per call</a> · <a href="#10-measuring-the-hit-rate">10. Measuring the hit rate</a> · <a href="#recommendations">Recommendations</a> · <a href="#limitations-and-future-work">Limitations and future work</a> · <a href="#about-the-figures">About the figures</a> · <a href="#reproducing-the-runs">Reproducing the runs</a> · <a href="#references">References</a> · <a href="#cite-this-article">Cite this article</a></nav>
+<h2 id="background">Background</h2>
+<p>Coding agents work in a loop. Each step sends the model the task description together with the full history of the session, the model replies with a single command, a tool executes it, and the output is appended to the history before the next step. The prompt therefore grows with every step while the reply remains short. In the sessions used here, an average call has 12,100 prompt tokens and about 100 output tokens, a ratio of roughly 120 to 1, and almost all of each prompt was already part of the previous one.</p>
+<figure>
+<div class="scroll"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" class="pc" role="img" aria-label="Stacked columns for the first 29 model calls of one session. The prompt grows from 2,214 to 22,807 tokens. In every call after the first, almost all of the prompt was already sent in the previous call.">
+<rect x="56" y="12" width="12" height="12" rx="2" class="f-on"/>
+<text x="74.0" y="22.0" class="t1" text-anchor="start">already sent in the previous call</text>
+<rect x="327.0" y="12" width="12" height="12" rx="2" class="f-off"/>
+<text x="345.0" y="22.0" class="t1" text-anchor="start">new since the previous call</text>
+<text x="56.0" y="46.0" class="ttl" text-anchor="start">Prompt tokens per model call, first 29 calls of one session</text>
+<line x1="56" y1="273.0" x2="746" y2="273.0" class="grid"/>
+<text x="48.0" y="277.0" class="num" text-anchor="end">0</text>
+<line x1="56" y1="230.0" x2="746" y2="230.0" class="grid"/>
+<text x="48.0" y="234.0" class="num" text-anchor="end">5K</text>
+<line x1="56" y1="187.0" x2="746" y2="187.0" class="grid"/>
+<text x="48.0" y="191.0" class="num" text-anchor="end">10K</text>
+<line x1="56" y1="144.0" x2="746" y2="144.0" class="grid"/>
+<text x="48.0" y="148.0" class="num" text-anchor="end">15K</text>
+<line x1="56" y1="101.0" x2="746" y2="101.0" class="grid"/>
+<text x="48.0" y="105.0" class="num" text-anchor="end">20K</text>
+<line x1="56" y1="58.0" x2="746" y2="58.0" class="grid"/>
+<text x="48.0" y="62.0" class="num" text-anchor="end">25K</text>
+<text x="67.9" y="291.0" class="num" text-anchor="middle">1</text>
+<text x="91.7" y="291.0" class="num" text-anchor="middle">2</text>
+<text x="115.5" y="291.0" class="num" text-anchor="middle">3</text>
+<text x="139.3" y="291.0" class="num" text-anchor="middle">4</text>
+<text x="163.1" y="291.0" class="num" text-anchor="middle">5</text>
+<text x="186.9" y="291.0" class="num" text-anchor="middle">6</text>
+<text x="210.7" y="291.0" class="num" text-anchor="middle">7</text>
+<text x="234.4" y="291.0" class="num" text-anchor="middle">8</text>
+<text x="258.2" y="291.0" class="num" text-anchor="middle">9</text>
+<text x="282.0" y="291.0" class="num" text-anchor="middle">10</text>
+<text x="305.8" y="291.0" class="num" text-anchor="middle">11</text>
+<text x="329.6" y="291.0" class="num" text-anchor="middle">12</text>
+<text x="353.4" y="291.0" class="num" text-anchor="middle">13</text>
+<text x="377.2" y="291.0" class="num" text-anchor="middle">14</text>
+<text x="401.0" y="291.0" class="num" text-anchor="middle">15</text>
+<text x="424.8" y="291.0" class="num" text-anchor="middle">16</text>
+<text x="448.6" y="291.0" class="num" text-anchor="middle">17</text>
+<text x="472.4" y="291.0" class="num" text-anchor="middle">18</text>
+<text x="496.2" y="291.0" class="num" text-anchor="middle">19</text>
+<text x="520.0" y="291.0" class="num" text-anchor="middle">20</text>
+<text x="543.8" y="291.0" class="num" text-anchor="middle">21</text>
+<text x="567.6" y="291.0" class="num" text-anchor="middle">22</text>
+<text x="591.3" y="291.0" class="num" text-anchor="middle">23</text>
+<text x="615.1" y="291.0" class="num" text-anchor="middle">24</text>
+<text x="638.9" y="291.0" class="num" text-anchor="middle">25</text>
+<text x="662.7" y="291.0" class="num" text-anchor="middle">26</text>
+<text x="686.5" y="291.0" class="num" text-anchor="middle">27</text>
+<text x="710.3" y="291.0" class="num" text-anchor="middle">28</text>
+<text x="734.1" y="291.0" class="num" text-anchor="middle">29</text>
+<text x="401.0" y="311.0" class="" text-anchor="middle">model call within the session</text>
+<path d="M60.9,273.0 v-17.0 q0,-2 2,-2 h10.0 q2,0 2,2 v17.0 z" class="f-off"><title>call 1: 2,214 new tokens</title></path>
+<rect x="84.7" y="254.0" width="14.0" height="19.0" class="f-on"><title>call 2: 2,214 tokens already sent</title></rect>
+<path d="M84.7,255.0 v-0.0 q0,-2 2,-2 h10.0 q2,0 2,2 v0.0 z" class="f-off"><title>call 2: 111 new tokens</title></path>
+<rect x="108.5" y="253.0" width="14.0" height="20.0" class="f-on"><title>call 3: 2,325 tokens already sent</title></rect>
+<path d="M108.5,253.6 v-0.0 q0,-2 2,-2 h10.0 q2,0 2,2 v0.0 z" class="f-off"><title>call 3: 163 new tokens</title></path>
+<rect x="132.3" y="251.6" width="14.0" height="21.4" class="f-on"><title>call 4: 2,488 tokens already sent</title></rect>
+<path d="M132.3,253.0 v-0.0 q0,-2 2,-2 h10.0 q2,0 2,2 v0.0 z" class="f-off"><title>call 4: 75 new tokens</title></path>
+<rect x="156.1" y="251.0" width="14.0" height="22.0" class="f-on"><title>call 5: 2,563 tokens already sent</title></rect>
+<path d="M156.1,251.6 v-0.0 q0,-2 2,-2 h10.0 q2,0 2,2 v0.0 z" class="f-off"><title>call 5: 154 new tokens</title></path>
+<rect x="179.9" y="249.6" width="14.0" height="23.4" class="f-on"><title>call 6: 2,717 tokens already sent</title></rect>
+<path d="M179.9,250.8 v-0.0 q0,-2 2,-2 h10.0 q2,0 2,2 v0.0 z" class="f-off"><title>call 6: 95 new tokens</title></path>
+<rect x="203.7" y="248.8" width="14.0" height="24.2" class="f-on"><title>call 7: 2,812 tokens already sent</title></rect>
+<path d="M203.7,250.1 v-0.0 q0,-2 2,-2 h10.0 q2,0 2,2 v0.0 z" class="f-off"><title>call 7: 85 new tokens</title></path>
+<rect x="227.4" y="248.1" width="14.0" height="24.9" class="f-on"><title>call 8: 2,897 tokens already sent</title></rect>
+<path d="M227.4,248.5 v-0.0 q0,-2 2,-2 h10.0 q2,0 2,2 v0.0 z" class="f-off"><title>call 8: 188 new tokens</title></path>
+<rect x="251.2" y="246.5" width="14.0" height="26.5" class="f-on"><title>call 9: 3,085 tokens already sent</title></rect>
+<path d="M251.2,247.5 v-0.0 q0,-2 2,-2 h10.0 q2,0 2,2 v0.0 z" class="f-off"><title>call 9: 114 new tokens</title></path>
+<rect x="275.0" y="245.5" width="14.0" height="27.5" class="f-on"><title>call 10: 3,199 tokens already sent</title></rect>
+<path d="M275.0,246.5 v-0.0 q0,-2 2,-2 h10.0 q2,0 2,2 v0.0 z" class="f-off"><title>call 10: 114 new tokens</title></path>
+<rect x="298.8" y="244.5" width="14.0" height="28.5" class="f-on"><title>call 11: 3,313 tokens already sent</title></rect>
+<path d="M298.8,242.5 v-4.9 q0,-2 2,-2 h10.0 q2,0 2,2 v4.9 z" class="f-off"><title>call 11: 1,037 new tokens</title></path>
+<rect x="322.6" y="235.6" width="14.0" height="37.4" class="f-on"><title>call 12: 4,350 tokens already sent</title></rect>
+<path d="M322.6,236.3 v-0.0 q0,-2 2,-2 h10.0 q2,0 2,2 v0.0 z" class="f-off"><title>call 12: 147 new tokens</title></path>
+<rect x="346.4" y="234.3" width="14.0" height="38.7" class="f-on"><title>call 13: 4,497 tokens already sent</title></rect>
+<path d="M346.4,235.3 v-0.0 q0,-2 2,-2 h10.0 q2,0 2,2 v0.0 z" class="f-off"><title>call 13: 125 new tokens</title></path>
+<rect x="370.2" y="233.3" width="14.0" height="39.7" class="f-on"><title>call 14: 4,622 tokens already sent</title></rect>
+<path d="M370.2,231.3 v-5.6 q0,-2 2,-2 h10.0 q2,0 2,2 v5.6 z" class="f-off"><title>call 14: 1,119 new tokens</title></path>
+<rect x="394.0" y="223.6" width="14.0" height="49.4" class="f-on"><title>call 15: 5,741 tokens already sent</title></rect>
+<path d="M394.0,221.6 v-6.0 q0,-2 2,-2 h10.0 q2,0 2,2 v6.0 z" class="f-off"><title>call 15: 1,158 new tokens</title></path>
+<rect x="417.8" y="213.7" width="14.0" height="59.3" class="f-on"><title>call 16: 6,899 tokens already sent</title></rect>
+<path d="M417.8,211.7 v-7.2 q0,-2 2,-2 h10.0 q2,0 2,2 v7.2 z" class="f-off"><title>call 16: 1,305 new tokens</title></path>
+<rect x="441.6" y="202.4" width="14.0" height="70.6" class="f-on"><title>call 17: 8,204 tokens already sent</title></rect>
+<path d="M441.6,200.4 v-5.9 q0,-2 2,-2 h10.0 q2,0 2,2 v5.9 z" class="f-off"><title>call 17: 1,148 new tokens</title></path>
+<rect x="465.4" y="192.6" width="14.0" height="80.4" class="f-on"><title>call 18: 9,352 tokens already sent</title></rect>
+<path d="M465.4,190.6 v-6.8 q0,-2 2,-2 h10.0 q2,0 2,2 v6.8 z" class="f-off"><title>call 18: 1,256 new tokens</title></path>
+<rect x="489.2" y="181.8" width="14.0" height="91.2" class="f-on"><title>call 19: 10,608 tokens already sent</title></rect>
+<path d="M489.2,179.8 v-6.1 q0,-2 2,-2 h10.0 q2,0 2,2 v6.1 z" class="f-off"><title>call 19: 1,174 new tokens</title></path>
+<rect x="513.0" y="171.7" width="14.0" height="101.3" class="f-on"><title>call 20: 11,782 tokens already sent</title></rect>
+<path d="M513.0,169.7 v-7.2 q0,-2 2,-2 h10.0 q2,0 2,2 v7.2 z" class="f-off"><title>call 20: 1,298 new tokens</title></path>
+<rect x="536.8" y="160.5" width="14.0" height="112.5" class="f-on"><title>call 21: 13,080 tokens already sent</title></rect>
+<path d="M536.8,158.5 v-6.5 q0,-2 2,-2 h10.0 q2,0 2,2 v6.5 z" class="f-off"><title>call 21: 1,221 new tokens</title></path>
+<rect x="560.6" y="150.0" width="14.0" height="123.0" class="f-on"><title>call 22: 14,301 tokens already sent</title></rect>
+<path d="M560.6,149.2 v-0.0 q0,-2 2,-2 h10.0 q2,0 2,2 v0.0 z" class="f-off"><title>call 22: 328 new tokens</title></path>
+<rect x="584.3" y="147.2" width="14.0" height="125.8" class="f-on"><title>call 23: 14,629 tokens already sent</title></rect>
+<path d="M584.3,145.2 v-7.2 q0,-2 2,-2 h10.0 q2,0 2,2 v7.2 z" class="f-off"><title>call 23: 1,305 new tokens</title></path>
+<rect x="608.1" y="136.0" width="14.0" height="137.0" class="f-on"><title>call 24: 15,934 tokens already sent</title></rect>
+<path d="M608.1,134.5 v-0.0 q0,-2 2,-2 h10.0 q2,0 2,2 v0.0 z" class="f-off"><title>call 24: 400 new tokens</title></path>
+<rect x="631.9" y="132.5" width="14.0" height="140.5" class="f-on"><title>call 25: 16,334 tokens already sent</title></rect>
+<path d="M631.9,130.5 v-6.4 q0,-2 2,-2 h10.0 q2,0 2,2 v6.4 z" class="f-off"><title>call 25: 1,208 new tokens</title></path>
+<rect x="655.7" y="122.1" width="14.0" height="150.9" class="f-on"><title>call 26: 17,542 tokens already sent</title></rect>
+<path d="M655.7,120.1 v-6.6 q0,-2 2,-2 h10.0 q2,0 2,2 v6.6 z" class="f-off"><title>call 26: 1,233 new tokens</title></path>
+<rect x="679.5" y="111.5" width="14.0" height="161.5" class="f-on"><title>call 27: 18,775 tokens already sent</title></rect>
+<path d="M679.5,109.5 v-7.6 q0,-2 2,-2 h10.0 q2,0 2,2 v7.6 z" class="f-off"><title>call 27: 1,349 new tokens</title></path>
+<rect x="703.3" y="99.9" width="14.0" height="173.1" class="f-on"><title>call 28: 20,124 tokens already sent</title></rect>
+<path d="M703.3,97.9 v-7.1 q0,-2 2,-2 h10.0 q2,0 2,2 v7.1 z" class="f-off"><title>call 28: 1,287 new tokens</title></path>
+<rect x="727.1" y="88.9" width="14.0" height="184.1" class="f-on"><title>call 29: 21,411 tokens already sent</title></rect>
+<path d="M727.1,86.9 v-8.0 q0,-2 2,-2 h10.0 q2,0 2,2 v8.0 z" class="f-off"><title>call 29: 1,396 new tokens</title></path>
+<text x="736.1" y="68.9" class="t1 num" text-anchor="end">22,807</text>
+<text x="60.9" y="246.0" class="t1 num" text-anchor="start">2,214</text>
+</svg></div><p class="swipe">Swipe sideways to see the whole figure.</p>
+<figcaption><strong>Figure 1.</strong> The first 29 model calls of one recorded session, in which an agent works on a pyflakes issue (the full session has 40 calls). Each column represents one prompt. Blue shows the tokens already contained in the previous call and orange the tokens added since. Each turn adds between 75 and 1,400 tokens (735 on average) and resends the rest.</figcaption>
+</figure>
+
+<p>Prefix caching takes advantage of this repetition. A model server keeps the attention keys and values (the KV cache) computed for earlier prompts. When a new prompt starts with the same tokens, the server reuses the stored values and computes only the remainder. vLLM calls this feature automatic prefix caching <a href="#ref-3">[3]</a>, SGLang implements it with a radix tree over prompts <a href="#ref-6">[6]</a>, and both build on the paged KV-cache layout introduced with vLLM <a href="#ref-5">[5]</a>. Hosted APIs reflect the saving in their prices: Anthropic's standard rate for cache reads is 0.1 times the base input price <a href="#ref-7">[7]</a>, and Groq discounts cached input tokens by 50% <a href="#ref-8">[8]</a>.</p>
+<p>Recent publications show how strongly agent workloads depend on caching. In GitHub Copilot's production traces, KV-cache hit rates average 90% within a turn and fall to 52% across turn boundaries <a href="#ref-9">[9]</a>. Hardware benchmarks also moved towards agent workloads in 2026: SemiAnalysis's AgentX replays 393 recorded Claude Code sessions <a href="#ref-10">[10]</a>, Artificial Analysis's AA-AgentPerf reports the number of concurrent agents that a system sustains within latency targets <a href="#ref-11">[11]</a>, and AgentPerfBench describes how chat-style benchmarks miss context growth and saturation <a href="#ref-12">[12]</a>. These efforts mostly cover large models on rack-scale systems.</p>
+<p>This post looks at a smaller setting: a single rented accelerator that serves an open-weights model to coding agents. I wanted to know how many agents one chip can serve within a latency target, what determines that number, and what a model call costs. I ran the same workload on two Google Cloud accelerators, one TPU v6e chip with 32 GB of memory and one NVIDIA RTX PRO 6000 Blackwell with 96 GB. The TPU is of particular interest because Google and the vLLM project released vLLM TorchTPU in October 2026. It is a PyTorch-native serving engine for TPUs that complements the existing JAX-based engine, and its feature list includes automatic prefix caching for agentic workloads <a href="#ref-13">[13]</a> <a href="#ref-14">[14]</a>.</p>
+<p>The setup in brief:</p>
+<ul>
+<li><strong>Sessions:</strong> 198 SWE-agent runs from the public trajectory data set published by Nebius <a href="#ref-1">[1]</a> <a href="#ref-2">[2]</a>, with 5,457 model calls in total. The average call has 12.1K prompt tokens and the longest 32.5K. All sessions share a system prompt of 1.1K tokens.</li>
+<li><strong>Models:</strong> Qwen3-8B <a href="#ref-19">[19]</a> on both chips, and Qwen3.8-27B <a href="#ref-20">[20]</a> on the GPU only.</li>
+<li><strong>GPU:</strong> one NVIDIA RTX PRO 6000 Blackwell Server Edition with 96 GB, on a Google Cloud <code>g4-standard-48</code> instance <a href="#ref-17">[17]</a>, referred to below as the G4. The server is vLLM 0.33.0.</li>
+<li><strong>TPU:</strong> one Cloud TPU v6e chip with 32 GB, on a <code>ct6e-standard-1t</code> instance <a href="#ref-16">[16]</a>, referred to below as the v6e. Two engines were tested, vLLM TorchTPU 0.33.0 and vLLM JAX 0.33.0.</li>
+<li><strong>Load:</strong> between 1 and 64 concurrent agents. Each agent waits for an answer before it sends its next turn.</li>
+<li><strong>Latency target:</strong> a P95 time to first token (TTFT) of at most 2 s.</li>
+<li><strong>Prices:</strong> on-demand list prices in US regions, $4.50 per hour for the G4 and $2.70 per hour for the v6e chip <a href="#ref-18">[18]</a>.</li>
+</ul>
+<h2 id="1-benchmark-design">1. Benchmark design</h2>
+<p>Cache hit rates and speed-ups depend heavily on how a workload is constructed, so this section describes the design choices in some detail.</p>
+<p><strong>Full-session replay.</strong> Each simulated agent replays one recorded session turn by turn. The prompt for turn <em>k</em> consists of everything recorded before the model's <em>k</em>-th answer, and a session ends when the next prompt would exceed the context window. An earlier version of this benchmark replayed only the first 12 turns of each session. That covered about 15% of the prompt tokens and left out the long contexts where caching has the largest effect.</p>
+<p><strong>Closed-loop load.</strong> An agent sends its next turn only after it has received the previous answer. At the start of a load level, agents begin at random positions within sessions, so short and long contexts are mixed from the beginning. These initial calls are full uncached prompts and are excluded from the results. The measurement window opens 20 s after the last agent has received its first answer and lasts 90 s. Each call generates exactly as many tokens as the recorded answer contained, up to a cap of 512, which keeps the output length identical across configurations.</p>
+<p><strong>Cache isolation.</strong> Each run inserts a random tag into the system prompt, and each replayed session receives its own task number in the first user turn. A run therefore cannot benefit from a cache left behind by an earlier run, and two agents that replay the same session share only the system prompt.</p>
+<pre class="python"><code># bench_v2.py: each replay gets a private copy of the session
+parts[0] = parts[0].replace(&quot;\n&quot;, f&quot;\n[run {nonce}]\n&quot;, 1)            # system prompt
+parts[j] = parts[j].replace(&quot;\n&quot;, f&quot;\n[task {state[&#39;inst&#39;]}]\n&quot;, 1)   # first user turn</code></pre>
+<p><strong>Server-reported cache hits.</strong> When vLLM is started with <code>--enable-prompt-tokens-details</code>, it reports for each request how many prompt tokens were served from the cache <a href="#ref-3">[3]</a>. The harness records this value from every streamed response.</p>
+<pre class="python"><code># bench_v2.py: one model call (excerpt, reformatted)
+payload = {&quot;model&quot;: model, &quot;prompt&quot;: prompt, &quot;max_tokens&quot;: max_tokens, &quot;temperature&quot;: 0,
+           &quot;stream&quot;: True, &quot;ignore_eos&quot;: True, &quot;stream_options&quot;: {&quot;include_usage&quot;: True}}
+...
+details = usage.get(&quot;prompt_tokens_details&quot;) or {}
+return {&quot;t0&quot;: t0, &quot;t1&quot;: t1, &quot;ttft&quot;: ttft if ttft is not None else t1 - t0, &quot;e2e&quot;: t1 - t0,
+        &quot;prompt_tokens&quot;: usage.get(&quot;prompt_tokens&quot;),
+        &quot;completion_tokens&quot;: usage.get(&quot;completion_tokens&quot;),
+        &quot;cached_tokens&quot;: details.get(&quot;cached_tokens&quot;)}</code></pre>
+<p>Two metrics are derived from this value. The hit rate is the number of cached tokens divided by the number of prompt tokens. Retention is the share of the previous turn's prompt that was still in the cache when the next turn arrived.</p>
+<pre class="python"><code># bench_v2.py: summarize() (excerpt)
+keep = [min(1.0, r[&quot;cached_tokens&quot;] / r[&quot;prev_prompt_tokens&quot;]) for r in later]
+row[&quot;retention&quot;] = round(statistics.mean(keep), 4)
+row[&quot;evicted_share&quot;] = round(sum(k &lt; 0.5 for k in keep) / len(keep), 4)</code></pre>
+<p>Most of the analysis below relies on retention. The hit rate is bounded by the workload (here, 92–97% of each prompt was contained in the previous one), whereas retention measures how much of the reusable prefix the server actually kept. Section 10 describes a benchmark in which hits are inferred from latency instead of being read from the server.</p>
+<p><strong>Capacity and cost.</strong> Capacity is defined as the highest load level at which the P95 TTFT stays at or below 2 s. The cost per 1,000 calls is the hourly price divided by the number of calls served per hour at that level, so throughput beyond the latency target is not counted. Both definitions were fixed before the runs.</p>
+<p>Each load level was run three times on the same sessions, except for the fp8 run on the G4 and the 27B model, which were run twice. The data set comprises 147 measurements and 23,816 requests within measurement windows, and no request failed. Between repetitions, calls per second differed by less than 1% at 48 of 55 load levels and by at most 4.0%.</p>
+<h2 id="2-single-agent-latency">2. Single-agent latency</h2>
+<p>The first measurement uses a single agent, so that requests do not compete for the accelerator. The table shows the median TTFT in milliseconds by prompt length.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Prompt length</th>
+<th>G4, cache on</th>
+<th>G4, cache off</th>
+<th>v6e, cache on</th>
+<th>v6e, cache off</th>
+<th>Gain on the G4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="nw">0–4K tokens</td>
+<td class="nw">25</td>
+<td class="nw">117</td>
+<td class="nw">35</td>
+<td class="nw">112</td>
+<td class="nw">4.6x</td>
+</tr>
+<tr>
+<td class="nw">4–8K</td>
+<td class="nw">35</td>
+<td class="nw">305</td>
+<td class="nw">44</td>
+<td class="nw">262</td>
+<td class="nw">8.8x</td>
+</tr>
+<tr>
+<td class="nw">8–12K</td>
+<td class="nw">91</td>
+<td class="nw">460</td>
+<td class="nw">107</td>
+<td class="nw">380</td>
+<td class="nw">5.1x</td>
+</tr>
+<tr>
+<td class="nw">12–16K</td>
+<td class="nw">142</td>
+<td class="nw">751</td>
+<td class="nw">154</td>
+<td class="nw">646</td>
+<td class="nw">5.3x</td>
+</tr>
+<tr>
+<td class="nw">16–24K</td>
+<td class="nw">104</td>
+<td class="nw">1,266</td>
+<td class="nw">121</td>
+<td class="nw">1,030</td>
+<td class="nw">12.2x</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>v6e: vLLM TorchTPU. All measured single-agent requests from three runs.</em></p>
+<p>Without caching, TTFT increases with prompt length, from about 0.1 s for prompts below 4K tokens to 1.3 s for prompts of 16–24K tokens on the G4. With caching, it remains close to 0.1 s over the whole range. The improvement lies between 5x and 12x and is largest for the longest prompts.</p>
+<p>To see where the improvement comes from, I subtracted the cached tokens from the prompt tokens of each request and plotted TTFT against the remainder.</p>
+<figure>
+<div class="scroll"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 345" class="pc" role="img" aria-label="Two scatter plots, one per chip, of time to first token against uncached prompt tokens for a single agent. Cache-off requests form a straight line up to 1.5 seconds. Cache-on requests sit on the same line near the origin.">
+<rect x="56" y="12" width="12" height="12" rx="2" class="f-on"/>
+<text x="74.0" y="22.0" class="t1" text-anchor="start">cache on</text>
+<rect x="152.0" y="12" width="12" height="12" rx="2" class="f-off"/>
+<text x="170.0" y="22.0" class="t1" text-anchor="start">cache off</text>
+<text x="56.0" y="50.0" class="ttl" text-anchor="start">RTX PRO 6000 (G4): time to first token, ms</text>
+<line x1="56" y1="282.0" x2="374" y2="282.0" class="grid"/>
+<text x="48.0" y="286.0" class="num" text-anchor="end">0</text>
+<line x1="56" y1="227.0" x2="374" y2="227.0" class="grid"/>
+<text x="48.0" y="231.0" class="num" text-anchor="end">500</text>
+<line x1="56" y1="172.0" x2="374" y2="172.0" class="grid"/>
+<text x="48.0" y="176.0" class="num" text-anchor="end">1,000</text>
+<line x1="56" y1="117.0" x2="374" y2="117.0" class="grid"/>
+<text x="48.0" y="121.0" class="num" text-anchor="end">1,500</text>
+<line x1="56" y1="62.0" x2="374" y2="62.0" class="grid"/>
+<text x="48.0" y="66.0" class="num" text-anchor="end">2,000</text>
+<text x="56.0" y="300.0" class="num" text-anchor="middle">0</text>
+<text x="135.5" y="300.0" class="num" text-anchor="middle">8K</text>
+<text x="215.0" y="300.0" class="num" text-anchor="middle">16K</text>
+<text x="294.5" y="300.0" class="num" text-anchor="middle">24K</text>
+<text x="374.0" y="300.0" class="num" text-anchor="middle">32K</text>
+<text x="215.0" y="320.0" class="" text-anchor="middle">prompt tokens not covered by the cache</text>
+<line x1="56.0" y1="282.0" x2="374.0" y2="65.7" class="ref"/>
+<circle cx="125.6" cy="245.5" r="3.2" class="pt f-off"/>
+<circle cx="131.4" cy="241.5" r="3.2" class="pt f-off"/>
+<circle cx="139.0" cy="236.3" r="3.2" class="pt f-off"/>
+<circle cx="142.7" cy="234.5" r="3.2" class="pt f-off"/>
+<circle cx="166.5" cy="219.4" r="3.2" class="pt f-off"/>
+<circle cx="167.8" cy="217.9" r="3.2" class="pt f-off"/>
+<circle cx="76.7" cy="271.6" r="3.2" class="pt f-off"/>
+<circle cx="78.1" cy="270.7" r="3.2" class="pt f-off"/>
+<circle cx="79.5" cy="270.2" r="3.2" class="pt f-off"/>
+<circle cx="89.9" cy="265.3" r="3.2" class="pt f-off"/>
+<circle cx="91.6" cy="264.5" r="3.2" class="pt f-off"/>
+<circle cx="103.9" cy="257.9" r="3.2" class="pt f-off"/>
+<circle cx="106.1" cy="256.6" r="3.2" class="pt f-off"/>
+<circle cx="107.8" cy="255.6" r="3.2" class="pt f-off"/>
+<circle cx="109.8" cy="254.9" r="3.2" class="pt f-off"/>
+<circle cx="114.5" cy="252.5" r="3.2" class="pt f-off"/>
+<circle cx="116.5" cy="250.8" r="3.2" class="pt f-off"/>
+<circle cx="126.9" cy="244.9" r="3.2" class="pt f-off"/>
+<circle cx="138.6" cy="236.3" r="3.2" class="pt f-off"/>
+<circle cx="180.5" cy="209.4" r="3.2" class="pt f-off"/>
+<circle cx="187.3" cy="204.2" r="3.2" class="pt f-off"/>
+<circle cx="197.8" cy="196.4" r="3.2" class="pt f-off"/>
+<circle cx="210.3" cy="187.5" r="3.2" class="pt f-off"/>
+<circle cx="222.9" cy="175.1" r="3.2" class="pt f-off"/>
+<circle cx="235.1" cy="165.8" r="3.2" class="pt f-off"/>
+<circle cx="247.9" cy="155.5" r="3.2" class="pt f-off"/>
+<circle cx="251.1" cy="152.2" r="3.2" class="pt f-off"/>
+<circle cx="78.6" cy="270.6" r="3.2" class="pt f-off"/>
+<circle cx="79.8" cy="270.1" r="3.2" class="pt f-off"/>
+<circle cx="81.7" cy="269.3" r="3.2" class="pt f-off"/>
+<circle cx="82.7" cy="269.0" r="3.2" class="pt f-off"/>
+<circle cx="84.4" cy="268.0" r="3.2" class="pt f-off"/>
+<circle cx="94.7" cy="262.6" r="3.2" class="pt f-off"/>
+<circle cx="107.1" cy="255.5" r="3.2" class="pt f-off"/>
+<circle cx="119.8" cy="248.7" r="3.2" class="pt f-off"/>
+<circle cx="121.6" cy="247.6" r="3.2" class="pt f-off"/>
+<circle cx="122.6" cy="246.9" r="3.2" class="pt f-off"/>
+<circle cx="123.6" cy="246.6" r="3.2" class="pt f-off"/>
+<circle cx="124.7" cy="246.3" r="3.2" class="pt f-off"/>
+<circle cx="146.5" cy="231.6" r="3.2" class="pt f-off"/>
+<circle cx="168.1" cy="217.2" r="3.2" class="pt f-off"/>
+<circle cx="188.7" cy="203.0" r="3.2" class="pt f-off"/>
+<circle cx="210.5" cy="187.4" r="3.2" class="pt f-off"/>
+<circle cx="235.8" cy="165.0" r="3.2" class="pt f-off"/>
+<circle cx="260.5" cy="143.7" r="3.2" class="pt f-off"/>
+<circle cx="261.6" cy="142.7" r="3.2" class="pt f-off"/>
+<circle cx="263.5" cy="140.6" r="3.2" class="pt f-off"/>
+<circle cx="264.4" cy="140.2" r="3.2" class="pt f-off"/>
+<circle cx="266.1" cy="138.6" r="3.2" class="pt f-off"/>
+<circle cx="267.0" cy="137.8" r="3.2" class="pt f-off"/>
+<circle cx="288.8" cy="117.1" r="3.2" class="pt f-off"/>
+<circle cx="125.6" cy="244.9" r="3.2" class="pt f-off"/>
+<circle cx="131.4" cy="240.8" r="3.2" class="pt f-off"/>
+<circle cx="139.0" cy="235.5" r="3.2" class="pt f-off"/>
+<circle cx="142.7" cy="233.7" r="3.2" class="pt f-off"/>
+<circle cx="166.5" cy="218.7" r="3.2" class="pt f-off"/>
+<circle cx="167.8" cy="217.0" r="3.2" class="pt f-off"/>
+<circle cx="76.7" cy="271.5" r="3.2" class="pt f-off"/>
+<circle cx="78.1" cy="270.5" r="3.2" class="pt f-off"/>
+<circle cx="79.5" cy="270.0" r="3.2" class="pt f-off"/>
+<circle cx="89.9" cy="265.1" r="3.2" class="pt f-off"/>
+<circle cx="91.6" cy="264.4" r="3.2" class="pt f-off"/>
+<circle cx="103.9" cy="257.6" r="3.2" class="pt f-off"/>
+<circle cx="106.1" cy="256.3" r="3.2" class="pt f-off"/>
+<circle cx="107.8" cy="255.4" r="3.2" class="pt f-off"/>
+<circle cx="109.8" cy="254.5" r="3.2" class="pt f-off"/>
+<circle cx="114.5" cy="252.2" r="3.2" class="pt f-off"/>
+<circle cx="116.5" cy="250.4" r="3.2" class="pt f-off"/>
+<circle cx="126.9" cy="244.5" r="3.2" class="pt f-off"/>
+<circle cx="138.6" cy="235.7" r="3.2" class="pt f-off"/>
+<circle cx="180.5" cy="208.5" r="3.2" class="pt f-off"/>
+<circle cx="187.3" cy="203.3" r="3.2" class="pt f-off"/>
+<circle cx="197.8" cy="195.7" r="3.2" class="pt f-off"/>
+<circle cx="210.3" cy="186.7" r="3.2" class="pt f-off"/>
+<circle cx="222.9" cy="174.1" r="3.2" class="pt f-off"/>
+<circle cx="235.1" cy="164.8" r="3.2" class="pt f-off"/>
+<circle cx="247.9" cy="154.4" r="3.2" class="pt f-off"/>
+<circle cx="251.1" cy="151.1" r="3.2" class="pt f-off"/>
+<circle cx="78.6" cy="270.4" r="3.2" class="pt f-off"/>
+<circle cx="79.8" cy="270.1" r="3.2" class="pt f-off"/>
+<circle cx="81.7" cy="269.2" r="3.2" class="pt f-off"/>
+<circle cx="82.7" cy="269.0" r="3.2" class="pt f-off"/>
+<circle cx="84.4" cy="267.9" r="3.2" class="pt f-off"/>
+<circle cx="94.7" cy="262.5" r="3.2" class="pt f-off"/>
+<circle cx="107.1" cy="255.5" r="3.2" class="pt f-off"/>
+<circle cx="119.8" cy="248.4" r="3.2" class="pt f-off"/>
+<circle cx="121.6" cy="247.4" r="3.2" class="pt f-off"/>
+<circle cx="122.6" cy="246.6" r="3.2" class="pt f-off"/>
+<circle cx="123.6" cy="246.3" r="3.2" class="pt f-off"/>
+<circle cx="124.7" cy="246.1" r="3.2" class="pt f-off"/>
+<circle cx="146.5" cy="231.3" r="3.2" class="pt f-off"/>
+<circle cx="168.1" cy="216.7" r="3.2" class="pt f-off"/>
+<circle cx="188.7" cy="202.4" r="3.2" class="pt f-off"/>
+<circle cx="210.5" cy="186.5" r="3.2" class="pt f-off"/>
+<circle cx="235.8" cy="164.4" r="3.2" class="pt f-off"/>
+<circle cx="260.5" cy="142.9" r="3.2" class="pt f-off"/>
+<circle cx="261.6" cy="141.9" r="3.2" class="pt f-off"/>
+<circle cx="263.5" cy="139.9" r="3.2" class="pt f-off"/>
+<circle cx="264.4" cy="139.7" r="3.2" class="pt f-off"/>
+<circle cx="266.1" cy="137.6" r="3.2" class="pt f-off"/>
+<circle cx="267.0" cy="137.1" r="3.2" class="pt f-off"/>
+<circle cx="288.8" cy="116.2" r="3.2" class="pt f-off"/>
+<circle cx="125.6" cy="245.0" r="3.2" class="pt f-off"/>
+<circle cx="131.4" cy="240.9" r="3.2" class="pt f-off"/>
+<circle cx="139.0" cy="235.7" r="3.2" class="pt f-off"/>
+<circle cx="142.7" cy="233.8" r="3.2" class="pt f-off"/>
+<circle cx="166.6" cy="218.8" r="3.2" class="pt f-off"/>
+<circle cx="167.8" cy="217.1" r="3.2" class="pt f-off"/>
+<circle cx="76.7" cy="271.5" r="3.2" class="pt f-off"/>
+<circle cx="78.1" cy="270.6" r="3.2" class="pt f-off"/>
+<circle cx="79.5" cy="270.0" r="3.2" class="pt f-off"/>
+<circle cx="89.9" cy="265.1" r="3.2" class="pt f-off"/>
+<circle cx="91.6" cy="264.4" r="3.2" class="pt f-off"/>
+<circle cx="103.9" cy="257.6" r="3.2" class="pt f-off"/>
+<circle cx="106.1" cy="256.3" r="3.2" class="pt f-off"/>
+<circle cx="107.8" cy="255.3" r="3.2" class="pt f-off"/>
+<circle cx="109.8" cy="254.6" r="3.2" class="pt f-off"/>
+<circle cx="114.5" cy="252.2" r="3.2" class="pt f-off"/>
+<circle cx="116.5" cy="250.3" r="3.2" class="pt f-off"/>
+<circle cx="126.9" cy="244.5" r="3.2" class="pt f-off"/>
+<circle cx="138.6" cy="235.7" r="3.2" class="pt f-off"/>
+<circle cx="180.5" cy="208.6" r="3.2" class="pt f-off"/>
+<circle cx="187.4" cy="203.3" r="3.2" class="pt f-off"/>
+<circle cx="197.8" cy="195.6" r="3.2" class="pt f-off"/>
+<circle cx="210.3" cy="186.5" r="3.2" class="pt f-off"/>
+<circle cx="222.9" cy="174.0" r="3.2" class="pt f-off"/>
+<circle cx="235.1" cy="164.8" r="3.2" class="pt f-off"/>
+<circle cx="247.9" cy="154.5" r="3.2" class="pt f-off"/>
+<circle cx="251.1" cy="151.2" r="3.2" class="pt f-off"/>
+<circle cx="78.6" cy="270.4" r="3.2" class="pt f-off"/>
+<circle cx="79.8" cy="270.0" r="3.2" class="pt f-off"/>
+<circle cx="81.7" cy="269.2" r="3.2" class="pt f-off"/>
+<circle cx="82.7" cy="268.9" r="3.2" class="pt f-off"/>
+<circle cx="84.4" cy="267.8" r="3.2" class="pt f-off"/>
+<circle cx="94.7" cy="262.3" r="3.2" class="pt f-off"/>
+<circle cx="107.1" cy="255.5" r="3.2" class="pt f-off"/>
+<circle cx="119.8" cy="248.4" r="3.2" class="pt f-off"/>
+<circle cx="121.7" cy="247.3" r="3.2" class="pt f-off"/>
+<circle cx="122.6" cy="246.5" r="3.2" class="pt f-off"/>
+<circle cx="123.6" cy="246.3" r="3.2" class="pt f-off"/>
+<circle cx="124.7" cy="245.3" r="3.2" class="pt f-off"/>
+<circle cx="146.5" cy="231.4" r="3.2" class="pt f-off"/>
+<circle cx="168.1" cy="216.9" r="3.2" class="pt f-off"/>
+<circle cx="188.7" cy="202.6" r="3.2" class="pt f-off"/>
+<circle cx="210.5" cy="186.6" r="3.2" class="pt f-off"/>
+<circle cx="235.8" cy="164.3" r="3.2" class="pt f-off"/>
+<circle cx="260.5" cy="143.1" r="3.2" class="pt f-off"/>
+<circle cx="261.7" cy="142.0" r="3.2" class="pt f-off"/>
+<circle cx="263.5" cy="140.0" r="3.2" class="pt f-off"/>
+<circle cx="264.4" cy="139.8" r="3.2" class="pt f-off"/>
+<circle cx="266.1" cy="137.8" r="3.2" class="pt f-off"/>
+<circle cx="267.0" cy="137.2" r="3.2" class="pt f-off"/>
+<circle cx="288.9" cy="116.4" r="3.2" class="pt f-off"/>
+<circle cx="61.9" cy="276.1" r="3.2" class="pt f-on"/>
+<circle cx="63.6" cy="274.8" r="3.2" class="pt f-on"/>
+<circle cx="59.9" cy="276.4" r="3.2" class="pt f-on"/>
+<circle cx="79.9" cy="263.9" r="3.2" class="pt f-on"/>
+<circle cx="57.3" cy="277.5" r="3.2" class="pt f-on"/>
+<circle cx="65.4" cy="276.4" r="3.2" class="pt f-on"/>
+<circle cx="57.4" cy="279.5" r="3.2" class="pt f-on"/>
+<circle cx="57.6" cy="279.4" r="3.2" class="pt f-on"/>
+<circle cx="66.5" cy="275.2" r="3.2" class="pt f-on"/>
+<circle cx="57.7" cy="279.1" r="3.2" class="pt f-on"/>
+<circle cx="68.5" cy="273.3" r="3.2" class="pt f-on"/>
+<circle cx="58.3" cy="278.6" r="3.2" class="pt f-on"/>
+<circle cx="57.7" cy="278.8" r="3.2" class="pt f-on"/>
+<circle cx="58.1" cy="278.6" r="3.2" class="pt f-on"/>
+<circle cx="60.7" cy="277.4" r="3.2" class="pt f-on"/>
+<circle cx="58.2" cy="278.4" r="3.2" class="pt f-on"/>
+<circle cx="66.4" cy="273.8" r="3.2" class="pt f-on"/>
+<circle cx="67.8" cy="272.2" r="3.2" class="pt f-on"/>
+<circle cx="98.0" cy="251.7" r="3.2" class="pt f-on"/>
+<circle cx="62.8" cy="274.2" r="3.2" class="pt f-on"/>
+<circle cx="66.5" cy="271.1" r="3.2" class="pt f-on"/>
+<circle cx="68.6" cy="268.6" r="3.2" class="pt f-on"/>
+<circle cx="68.6" cy="267.9" r="3.2" class="pt f-on"/>
+<circle cx="68.3" cy="267.2" r="3.2" class="pt f-on"/>
+<circle cx="68.8" cy="266.7" r="3.2" class="pt f-on"/>
+<circle cx="59.4" cy="273.7" r="3.2" class="pt f-on"/>
+<circle cx="67.3" cy="275.2" r="3.2" class="pt f-on"/>
+<circle cx="57.4" cy="279.4" r="3.2" class="pt f-on"/>
+<circle cx="58.0" cy="279.3" r="3.2" class="pt f-on"/>
+<circle cx="57.1" cy="279.4" r="3.2" class="pt f-on"/>
+<circle cx="57.8" cy="279.3" r="3.2" class="pt f-on"/>
+<circle cx="66.4" cy="274.9" r="3.2" class="pt f-on"/>
+<circle cx="68.4" cy="273.1" r="3.2" class="pt f-on"/>
+<circle cx="68.8" cy="272.4" r="3.2" class="pt f-on"/>
+<circle cx="57.9" cy="278.4" r="3.2" class="pt f-on"/>
+<circle cx="57.1" cy="278.5" r="3.2" class="pt f-on"/>
+<circle cx="57.2" cy="278.5" r="3.2" class="pt f-on"/>
+<circle cx="57.1" cy="278.6" r="3.2" class="pt f-on"/>
+<circle cx="78.0" cy="266.3" r="3.2" class="pt f-on"/>
+<circle cx="77.6" cy="265.8" r="3.2" class="pt f-on"/>
+<circle cx="76.6" cy="264.7" r="3.2" class="pt f-on"/>
+<circle cx="77.9" cy="262.6" r="3.2" class="pt f-on"/>
+<circle cx="81.4" cy="258.7" r="3.2" class="pt f-on"/>
+<circle cx="80.8" cy="256.9" r="3.2" class="pt f-on"/>
+<circle cx="57.2" cy="275.4" r="3.2" class="pt f-on"/>
+<circle cx="57.9" cy="275.3" r="3.2" class="pt f-on"/>
+<circle cx="56.9" cy="275.5" r="3.2" class="pt f-on"/>
+<circle cx="57.8" cy="275.4" r="3.2" class="pt f-on"/>
+<circle cx="56.9" cy="275.5" r="3.2" class="pt f-on"/>
+<circle cx="78.0" cy="257.7" r="3.2" class="pt f-on"/>
+<circle cx="78.8" cy="254.7" r="3.2" class="pt f-on"/>
+<circle cx="79.6" cy="252.6" r="3.2" class="pt f-on"/>
+<circle cx="57.4" cy="273.9" r="3.2" class="pt f-on"/>
+<circle cx="59.9" cy="270.7" r="3.2" class="pt f-on"/>
+<circle cx="57.5" cy="273.8" r="3.2" class="pt f-on"/>
+<circle cx="61.8" cy="269.8" r="3.2" class="pt f-on"/>
+<circle cx="59.9" cy="270.4" r="3.2" class="pt f-on"/>
+<circle cx="57.8" cy="273.6" r="3.2" class="pt f-on"/>
+<circle cx="57.2" cy="273.6" r="3.2" class="pt f-on"/>
+<circle cx="67.3" cy="275.4" r="3.2" class="pt f-on"/>
+<circle cx="57.2" cy="279.5" r="3.2" class="pt f-on"/>
+<circle cx="57.9" cy="279.3" r="3.2" class="pt f-on"/>
+<circle cx="57.0" cy="279.5" r="3.2" class="pt f-on"/>
+<circle cx="58.0" cy="279.1" r="3.2" class="pt f-on"/>
+<circle cx="57.3" cy="279.4" r="3.2" class="pt f-on"/>
+<circle cx="57.0" cy="279.4" r="3.2" class="pt f-on"/>
+<circle cx="57.5" cy="279.2" r="3.2" class="pt f-on"/>
+<circle cx="57.1" cy="279.3" r="3.2" class="pt f-on"/>
+<circle cx="57.8" cy="279.2" r="3.2" class="pt f-on"/>
+<circle cx="68.7" cy="273.2" r="3.2" class="pt f-on"/>
+<circle cx="57.7" cy="278.8" r="3.2" class="pt f-on"/>
+<circle cx="78.1" cy="267.5" r="3.2" class="pt f-on"/>
+<circle cx="57.8" cy="278.3" r="3.2" class="pt f-on"/>
+<circle cx="61.9" cy="275.8" r="3.2" class="pt f-on"/>
+<circle cx="63.6" cy="274.5" r="3.2" class="pt f-on"/>
+<circle cx="59.9" cy="276.3" r="3.2" class="pt f-on"/>
+<circle cx="79.9" cy="263.8" r="3.2" class="pt f-on"/>
+<circle cx="57.3" cy="277.2" r="3.2" class="pt f-on"/>
+<circle cx="65.4" cy="276.3" r="3.2" class="pt f-on"/>
+<circle cx="57.4" cy="279.4" r="3.2" class="pt f-on"/>
+<circle cx="57.6" cy="279.3" r="3.2" class="pt f-on"/>
+<circle cx="66.5" cy="275.0" r="3.2" class="pt f-on"/>
+<circle cx="57.7" cy="279.0" r="3.2" class="pt f-on"/>
+<circle cx="68.5" cy="273.2" r="3.2" class="pt f-on"/>
+<circle cx="58.3" cy="278.3" r="3.2" class="pt f-on"/>
+<circle cx="57.7" cy="278.7" r="3.2" class="pt f-on"/>
+<circle cx="58.1" cy="278.4" r="3.2" class="pt f-on"/>
+<circle cx="60.7" cy="277.3" r="3.2" class="pt f-on"/>
+<circle cx="58.2" cy="278.1" r="3.2" class="pt f-on"/>
+<circle cx="66.4" cy="273.6" r="3.2" class="pt f-on"/>
+<circle cx="67.8" cy="271.9" r="3.2" class="pt f-on"/>
+<circle cx="98.0" cy="251.3" r="3.2" class="pt f-on"/>
+<circle cx="62.8" cy="273.9" r="3.2" class="pt f-on"/>
+<circle cx="66.5" cy="270.8" r="3.2" class="pt f-on"/>
+<circle cx="68.6" cy="268.0" r="3.2" class="pt f-on"/>
+<circle cx="68.6" cy="267.4" r="3.2" class="pt f-on"/>
+<circle cx="68.3" cy="266.8" r="3.2" class="pt f-on"/>
+<circle cx="68.8" cy="266.1" r="3.2" class="pt f-on"/>
+<circle cx="59.4" cy="273.2" r="3.2" class="pt f-on"/>
+<circle cx="67.3" cy="275.2" r="3.2" class="pt f-on"/>
+<circle cx="57.4" cy="279.4" r="3.2" class="pt f-on"/>
+<circle cx="58.0" cy="279.2" r="3.2" class="pt f-on"/>
+<circle cx="57.1" cy="279.4" r="3.2" class="pt f-on"/>
+<circle cx="57.8" cy="279.2" r="3.2" class="pt f-on"/>
+<circle cx="66.4" cy="274.8" r="3.2" class="pt f-on"/>
+<circle cx="68.4" cy="273.0" r="3.2" class="pt f-on"/>
+<circle cx="68.8" cy="272.3" r="3.2" class="pt f-on"/>
+<circle cx="57.9" cy="278.2" r="3.2" class="pt f-on"/>
+<circle cx="57.1" cy="278.3" r="3.2" class="pt f-on"/>
+<circle cx="57.2" cy="278.3" r="3.2" class="pt f-on"/>
+<circle cx="57.1" cy="278.4" r="3.2" class="pt f-on"/>
+<circle cx="78.0" cy="266.0" r="3.2" class="pt f-on"/>
+<circle cx="77.6" cy="265.5" r="3.2" class="pt f-on"/>
+<circle cx="76.6" cy="264.3" r="3.2" class="pt f-on"/>
+<circle cx="77.9" cy="262.2" r="3.2" class="pt f-on"/>
+<circle cx="81.4" cy="258.3" r="3.2" class="pt f-on"/>
+<circle cx="80.8" cy="256.4" r="3.2" class="pt f-on"/>
+<circle cx="57.2" cy="274.9" r="3.2" class="pt f-on"/>
+<circle cx="57.9" cy="274.9" r="3.2" class="pt f-on"/>
+<circle cx="56.9" cy="275.1" r="3.2" class="pt f-on"/>
+<circle cx="57.8" cy="275.0" r="3.2" class="pt f-on"/>
+<circle cx="56.9" cy="274.9" r="3.2" class="pt f-on"/>
+<circle cx="78.0" cy="257.1" r="3.2" class="pt f-on"/>
+<circle cx="78.8" cy="254.1" r="3.2" class="pt f-on"/>
+<circle cx="79.6" cy="251.9" r="3.2" class="pt f-on"/>
+<circle cx="57.4" cy="273.4" r="3.2" class="pt f-on"/>
+<circle cx="59.9" cy="270.1" r="3.2" class="pt f-on"/>
+<circle cx="57.5" cy="273.3" r="3.2" class="pt f-on"/>
+<circle cx="61.8" cy="269.2" r="3.2" class="pt f-on"/>
+<circle cx="59.9" cy="269.8" r="3.2" class="pt f-on"/>
+<circle cx="57.8" cy="273.1" r="3.2" class="pt f-on"/>
+<circle cx="57.2" cy="273.0" r="3.2" class="pt f-on"/>
+<circle cx="67.3" cy="275.3" r="3.2" class="pt f-on"/>
+<circle cx="57.2" cy="279.3" r="3.2" class="pt f-on"/>
+<circle cx="57.9" cy="279.3" r="3.2" class="pt f-on"/>
+<circle cx="57.0" cy="279.5" r="3.2" class="pt f-on"/>
+<circle cx="58.0" cy="279.0" r="3.2" class="pt f-on"/>
+<circle cx="57.3" cy="279.4" r="3.2" class="pt f-on"/>
+<circle cx="57.0" cy="279.3" r="3.2" class="pt f-on"/>
+<circle cx="57.5" cy="279.1" r="3.2" class="pt f-on"/>
+<circle cx="57.1" cy="279.2" r="3.2" class="pt f-on"/>
+<circle cx="57.8" cy="279.0" r="3.2" class="pt f-on"/>
+<circle cx="68.7" cy="273.2" r="3.2" class="pt f-on"/>
+<circle cx="57.7" cy="278.7" r="3.2" class="pt f-on"/>
+<circle cx="78.1" cy="267.3" r="3.2" class="pt f-on"/>
+<circle cx="57.8" cy="278.1" r="3.2" class="pt f-on"/>
+<circle cx="61.9" cy="275.8" r="3.2" class="pt f-on"/>
+<circle cx="63.6" cy="274.5" r="3.2" class="pt f-on"/>
+<circle cx="59.7" cy="276.6" r="3.2" class="pt f-on"/>
+<circle cx="79.9" cy="263.9" r="3.2" class="pt f-on"/>
+<circle cx="57.3" cy="277.2" r="3.2" class="pt f-on"/>
+<circle cx="65.4" cy="276.2" r="3.2" class="pt f-on"/>
+<circle cx="57.4" cy="279.4" r="3.2" class="pt f-on"/>
+<circle cx="57.6" cy="279.3" r="3.2" class="pt f-on"/>
+<circle cx="66.3" cy="275.1" r="3.2" class="pt f-on"/>
+<circle cx="57.7" cy="279.0" r="3.2" class="pt f-on"/>
+<circle cx="68.5" cy="273.3" r="3.2" class="pt f-on"/>
+<circle cx="58.3" cy="278.5" r="3.2" class="pt f-on"/>
+<circle cx="57.7" cy="278.7" r="3.2" class="pt f-on"/>
+<circle cx="57.9" cy="278.4" r="3.2" class="pt f-on"/>
+<circle cx="60.8" cy="277.3" r="3.2" class="pt f-on"/>
+<circle cx="58.2" cy="278.3" r="3.2" class="pt f-on"/>
+<circle cx="66.5" cy="273.5" r="3.2" class="pt f-on"/>
+<circle cx="67.8" cy="272.0" r="3.2" class="pt f-on"/>
+<circle cx="98.0" cy="251.4" r="3.2" class="pt f-on"/>
+<circle cx="62.8" cy="273.9" r="3.2" class="pt f-on"/>
+<circle cx="66.5" cy="270.9" r="3.2" class="pt f-on"/>
+<circle cx="68.6" cy="268.3" r="3.2" class="pt f-on"/>
+<circle cx="68.6" cy="267.7" r="3.2" class="pt f-on"/>
+<circle cx="68.3" cy="266.9" r="3.2" class="pt f-on"/>
+<circle cx="68.9" cy="266.4" r="3.2" class="pt f-on"/>
+<circle cx="59.4" cy="273.3" r="3.2" class="pt f-on"/>
+<circle cx="67.3" cy="275.4" r="3.2" class="pt f-on"/>
+<circle cx="57.4" cy="279.3" r="3.2" class="pt f-on"/>
+<circle cx="58.0" cy="279.3" r="3.2" class="pt f-on"/>
+<circle cx="57.1" cy="279.5" r="3.2" class="pt f-on"/>
+<circle cx="57.8" cy="279.2" r="3.2" class="pt f-on"/>
+<circle cx="66.4" cy="274.7" r="3.2" class="pt f-on"/>
+<circle cx="68.5" cy="272.9" r="3.2" class="pt f-on"/>
+<circle cx="68.8" cy="272.3" r="3.2" class="pt f-on"/>
+<circle cx="57.9" cy="278.1" r="3.2" class="pt f-on"/>
+<circle cx="57.1" cy="278.4" r="3.2" class="pt f-on"/>
+<circle cx="57.2" cy="278.3" r="3.2" class="pt f-on"/>
+<circle cx="57.1" cy="278.4" r="3.2" class="pt f-on"/>
+<circle cx="77.8" cy="266.4" r="3.2" class="pt f-on"/>
+<circle cx="77.6" cy="264.9" r="3.2" class="pt f-on"/>
+<circle cx="76.6" cy="264.4" r="3.2" class="pt f-on"/>
+<circle cx="77.9" cy="262.2" r="3.2" class="pt f-on"/>
+<circle cx="81.4" cy="258.3" r="3.2" class="pt f-on"/>
+<circle cx="80.8" cy="256.4" r="3.2" class="pt f-on"/>
+<circle cx="57.2" cy="274.9" r="3.2" class="pt f-on"/>
+<circle cx="57.9" cy="274.8" r="3.2" class="pt f-on"/>
+<circle cx="56.9" cy="275.1" r="3.2" class="pt f-on"/>
+<circle cx="57.8" cy="274.9" r="3.2" class="pt f-on"/>
+<circle cx="56.9" cy="275.0" r="3.2" class="pt f-on"/>
+<circle cx="78.0" cy="257.2" r="3.2" class="pt f-on"/>
+<circle cx="78.9" cy="254.1" r="3.2" class="pt f-on"/>
+<circle cx="79.6" cy="251.9" r="3.2" class="pt f-on"/>
+<circle cx="57.4" cy="273.4" r="3.2" class="pt f-on"/>
+<circle cx="59.9" cy="270.2" r="3.2" class="pt f-on"/>
+<circle cx="57.6" cy="273.3" r="3.2" class="pt f-on"/>
+<circle cx="61.8" cy="269.3" r="3.2" class="pt f-on"/>
+<circle cx="59.9" cy="269.9" r="3.2" class="pt f-on"/>
+<circle cx="57.8" cy="273.1" r="3.2" class="pt f-on"/>
+<circle cx="57.2" cy="273.0" r="3.2" class="pt f-on"/>
+<circle cx="67.3" cy="275.3" r="3.2" class="pt f-on"/>
+<circle cx="57.2" cy="279.4" r="3.2" class="pt f-on"/>
+<circle cx="58.0" cy="279.2" r="3.2" class="pt f-on"/>
+<circle cx="57.0" cy="279.5" r="3.2" class="pt f-on"/>
+<circle cx="58.0" cy="279.0" r="3.2" class="pt f-on"/>
+<circle cx="57.3" cy="279.4" r="3.2" class="pt f-on"/>
+<circle cx="57.0" cy="279.3" r="3.2" class="pt f-on"/>
+<circle cx="57.5" cy="279.1" r="3.2" class="pt f-on"/>
+<circle cx="57.1" cy="279.1" r="3.2" class="pt f-on"/>
+<circle cx="57.8" cy="279.1" r="3.2" class="pt f-on"/>
+<circle cx="68.7" cy="273.1" r="3.2" class="pt f-on"/>
+<circle cx="57.7" cy="278.7" r="3.2" class="pt f-on"/>
+<circle cx="78.1" cy="267.3" r="3.2" class="pt f-on"/>
+<circle cx="57.7" cy="278.3" r="3.2" class="pt f-on"/>
+<text x="368.0" y="252.0" class="t1" text-anchor="end">64 ms per 1,000 uncached tokens</text>
+<text x="368.0" y="269.0" class="" text-anchor="end">cache-off fit, r² = 0.99</text>
+<text x="426.0" y="50.0" class="ttl" text-anchor="start">TPU v6e (vLLM TorchTPU): time to first token, ms</text>
+<line x1="426" y1="282.0" x2="744" y2="282.0" class="grid"/>
+<text x="418.0" y="286.0" class="num" text-anchor="end">0</text>
+<line x1="426" y1="227.0" x2="744" y2="227.0" class="grid"/>
+<text x="418.0" y="231.0" class="num" text-anchor="end">500</text>
+<line x1="426" y1="172.0" x2="744" y2="172.0" class="grid"/>
+<text x="418.0" y="176.0" class="num" text-anchor="end">1,000</text>
+<line x1="426" y1="117.0" x2="744" y2="117.0" class="grid"/>
+<text x="418.0" y="121.0" class="num" text-anchor="end">1,500</text>
+<line x1="426" y1="62.0" x2="744" y2="62.0" class="grid"/>
+<text x="418.0" y="66.0" class="num" text-anchor="end">2,000</text>
+<text x="426.0" y="300.0" class="num" text-anchor="middle">0</text>
+<text x="505.5" y="300.0" class="num" text-anchor="middle">8K</text>
+<text x="585.0" y="300.0" class="num" text-anchor="middle">16K</text>
+<text x="664.5" y="300.0" class="num" text-anchor="middle">24K</text>
+<text x="744.0" y="300.0" class="num" text-anchor="middle">32K</text>
+<text x="585.0" y="320.0" class="" text-anchor="middle">prompt tokens not covered by the cache</text>
+<line x1="426.0" y1="282.0" x2="744.0" y2="100.7" class="ref"/>
+<circle cx="493.8" cy="251.2" r="3.2" class="pt f-off"/>
+<circle cx="495.6" cy="250.9" r="3.2" class="pt f-off"/>
+<circle cx="501.4" cy="246.6" r="3.2" class="pt f-off"/>
+<circle cx="509.0" cy="243.6" r="3.2" class="pt f-off"/>
+<circle cx="512.7" cy="240.7" r="3.2" class="pt f-off"/>
+<circle cx="536.5" cy="228.7" r="3.2" class="pt f-off"/>
+<circle cx="537.8" cy="228.6" r="3.2" class="pt f-off"/>
+<circle cx="446.7" cy="272.0" r="3.2" class="pt f-off"/>
+<circle cx="448.0" cy="271.8" r="3.2" class="pt f-off"/>
+<circle cx="449.5" cy="271.3" r="3.2" class="pt f-off"/>
+<circle cx="459.9" cy="265.8" r="3.2" class="pt f-off"/>
+<circle cx="461.6" cy="265.7" r="3.2" class="pt f-off"/>
+<circle cx="473.9" cy="260.9" r="3.2" class="pt f-off"/>
+<circle cx="476.1" cy="260.6" r="3.2" class="pt f-off"/>
+<circle cx="477.8" cy="257.1" r="3.2" class="pt f-off"/>
+<circle cx="479.7" cy="256.6" r="3.2" class="pt f-off"/>
+<circle cx="484.5" cy="256.2" r="3.2" class="pt f-off"/>
+<circle cx="486.5" cy="255.9" r="3.2" class="pt f-off"/>
+<circle cx="496.9" cy="250.8" r="3.2" class="pt f-off"/>
+<circle cx="508.6" cy="244.0" r="3.2" class="pt f-off"/>
+<circle cx="550.5" cy="220.3" r="3.2" class="pt f-off"/>
+<circle cx="557.3" cy="216.1" r="3.2" class="pt f-off"/>
+<circle cx="567.8" cy="209.6" r="3.2" class="pt f-off"/>
+<circle cx="580.3" cy="198.6" r="3.2" class="pt f-off"/>
+<circle cx="592.9" cy="191.9" r="3.2" class="pt f-off"/>
+<circle cx="605.1" cy="181.9" r="3.2" class="pt f-off"/>
+<circle cx="617.9" cy="173.1" r="3.2" class="pt f-off"/>
+<circle cx="621.1" cy="168.8" r="3.2" class="pt f-off"/>
+<circle cx="448.5" cy="271.8" r="3.2" class="pt f-off"/>
+<circle cx="449.8" cy="271.3" r="3.2" class="pt f-off"/>
+<circle cx="451.7" cy="269.7" r="3.2" class="pt f-off"/>
+<circle cx="452.7" cy="269.7" r="3.2" class="pt f-off"/>
+<circle cx="454.4" cy="269.4" r="3.2" class="pt f-off"/>
+<circle cx="464.7" cy="265.1" r="3.2" class="pt f-off"/>
+<circle cx="477.1" cy="257.0" r="3.2" class="pt f-off"/>
+<circle cx="489.8" cy="253.2" r="3.2" class="pt f-off"/>
+<circle cx="491.6" cy="253.1" r="3.2" class="pt f-off"/>
+<circle cx="492.6" cy="251.3" r="3.2" class="pt f-off"/>
+<circle cx="493.6" cy="251.4" r="3.2" class="pt f-off"/>
+<circle cx="494.7" cy="251.3" r="3.2" class="pt f-off"/>
+<circle cx="516.5" cy="240.2" r="3.2" class="pt f-off"/>
+<circle cx="538.1" cy="224.8" r="3.2" class="pt f-off"/>
+<circle cx="558.7" cy="212.2" r="3.2" class="pt f-off"/>
+<circle cx="580.5" cy="198.7" r="3.2" class="pt f-off"/>
+<circle cx="605.8" cy="182.1" r="3.2" class="pt f-off"/>
+<circle cx="630.5" cy="163.1" r="3.2" class="pt f-off"/>
+<circle cx="631.6" cy="162.5" r="3.2" class="pt f-off"/>
+<circle cx="633.5" cy="160.9" r="3.2" class="pt f-off"/>
+<circle cx="634.4" cy="160.9" r="3.2" class="pt f-off"/>
+<circle cx="493.8" cy="251.2" r="3.2" class="pt f-off"/>
+<circle cx="495.6" cy="250.7" r="3.2" class="pt f-off"/>
+<circle cx="501.4" cy="246.5" r="3.2" class="pt f-off"/>
+<circle cx="509.0" cy="243.6" r="3.2" class="pt f-off"/>
+<circle cx="512.7" cy="240.7" r="3.2" class="pt f-off"/>
+<circle cx="536.5" cy="228.7" r="3.2" class="pt f-off"/>
+<circle cx="537.8" cy="228.6" r="3.2" class="pt f-off"/>
+<circle cx="446.7" cy="272.0" r="3.2" class="pt f-off"/>
+<circle cx="448.1" cy="271.9" r="3.2" class="pt f-off"/>
+<circle cx="449.5" cy="271.3" r="3.2" class="pt f-off"/>
+<circle cx="459.9" cy="265.8" r="3.2" class="pt f-off"/>
+<circle cx="461.6" cy="265.7" r="3.2" class="pt f-off"/>
+<circle cx="473.9" cy="260.9" r="3.2" class="pt f-off"/>
+<circle cx="476.1" cy="260.6" r="3.2" class="pt f-off"/>
+<circle cx="477.8" cy="257.0" r="3.2" class="pt f-off"/>
+<circle cx="479.8" cy="256.6" r="3.2" class="pt f-off"/>
+<circle cx="484.5" cy="256.2" r="3.2" class="pt f-off"/>
+<circle cx="486.5" cy="255.8" r="3.2" class="pt f-off"/>
+<circle cx="496.9" cy="250.8" r="3.2" class="pt f-off"/>
+<circle cx="508.6" cy="243.9" r="3.2" class="pt f-off"/>
+<circle cx="550.5" cy="220.3" r="3.2" class="pt f-off"/>
+<circle cx="557.3" cy="216.1" r="3.2" class="pt f-off"/>
+<circle cx="567.8" cy="209.5" r="3.2" class="pt f-off"/>
+<circle cx="580.3" cy="198.6" r="3.2" class="pt f-off"/>
+<circle cx="592.9" cy="191.9" r="3.2" class="pt f-off"/>
+<circle cx="605.1" cy="181.9" r="3.2" class="pt f-off"/>
+<circle cx="617.9" cy="173.1" r="3.2" class="pt f-off"/>
+<circle cx="621.1" cy="168.7" r="3.2" class="pt f-off"/>
+<circle cx="448.6" cy="271.8" r="3.2" class="pt f-off"/>
+<circle cx="449.8" cy="271.2" r="3.2" class="pt f-off"/>
+<circle cx="451.7" cy="269.7" r="3.2" class="pt f-off"/>
+<circle cx="452.7" cy="269.6" r="3.2" class="pt f-off"/>
+<circle cx="454.4" cy="269.4" r="3.2" class="pt f-off"/>
+<circle cx="464.7" cy="265.1" r="3.2" class="pt f-off"/>
+<circle cx="477.1" cy="257.0" r="3.2" class="pt f-off"/>
+<circle cx="489.8" cy="253.2" r="3.2" class="pt f-off"/>
+<circle cx="491.6" cy="253.1" r="3.2" class="pt f-off"/>
+<circle cx="492.6" cy="251.3" r="3.2" class="pt f-off"/>
+<circle cx="493.6" cy="251.3" r="3.2" class="pt f-off"/>
+<circle cx="494.7" cy="251.3" r="3.2" class="pt f-off"/>
+<circle cx="516.5" cy="240.2" r="3.2" class="pt f-off"/>
+<circle cx="538.1" cy="224.8" r="3.2" class="pt f-off"/>
+<circle cx="558.7" cy="212.3" r="3.2" class="pt f-off"/>
+<circle cx="580.5" cy="198.8" r="3.2" class="pt f-off"/>
+<circle cx="605.8" cy="182.1" r="3.2" class="pt f-off"/>
+<circle cx="630.5" cy="163.3" r="3.2" class="pt f-off"/>
+<circle cx="631.6" cy="162.5" r="3.2" class="pt f-off"/>
+<circle cx="633.5" cy="160.9" r="3.2" class="pt f-off"/>
+<circle cx="634.4" cy="160.8" r="3.2" class="pt f-off"/>
+<circle cx="493.8" cy="251.3" r="3.2" class="pt f-off"/>
+<circle cx="495.6" cy="250.8" r="3.2" class="pt f-off"/>
+<circle cx="501.4" cy="246.6" r="3.2" class="pt f-off"/>
+<circle cx="509.0" cy="243.6" r="3.2" class="pt f-off"/>
+<circle cx="512.7" cy="240.7" r="3.2" class="pt f-off"/>
+<circle cx="536.5" cy="228.6" r="3.2" class="pt f-off"/>
+<circle cx="537.8" cy="228.5" r="3.2" class="pt f-off"/>
+<circle cx="446.7" cy="272.0" r="3.2" class="pt f-off"/>
+<circle cx="448.0" cy="271.8" r="3.2" class="pt f-off"/>
+<circle cx="449.5" cy="271.3" r="3.2" class="pt f-off"/>
+<circle cx="459.9" cy="265.7" r="3.2" class="pt f-off"/>
+<circle cx="461.6" cy="265.6" r="3.2" class="pt f-off"/>
+<circle cx="473.9" cy="260.9" r="3.2" class="pt f-off"/>
+<circle cx="476.1" cy="260.6" r="3.2" class="pt f-off"/>
+<circle cx="477.8" cy="257.0" r="3.2" class="pt f-off"/>
+<circle cx="479.7" cy="256.7" r="3.2" class="pt f-off"/>
+<circle cx="484.5" cy="256.2" r="3.2" class="pt f-off"/>
+<circle cx="486.5" cy="255.8" r="3.2" class="pt f-off"/>
+<circle cx="496.9" cy="250.8" r="3.2" class="pt f-off"/>
+<circle cx="508.6" cy="243.9" r="3.2" class="pt f-off"/>
+<circle cx="550.5" cy="220.4" r="3.2" class="pt f-off"/>
+<circle cx="557.3" cy="216.1" r="3.2" class="pt f-off"/>
+<circle cx="567.8" cy="209.6" r="3.2" class="pt f-off"/>
+<circle cx="580.3" cy="198.7" r="3.2" class="pt f-off"/>
+<circle cx="592.9" cy="191.9" r="3.2" class="pt f-off"/>
+<circle cx="605.1" cy="181.9" r="3.2" class="pt f-off"/>
+<circle cx="617.9" cy="173.1" r="3.2" class="pt f-off"/>
+<circle cx="621.1" cy="168.8" r="3.2" class="pt f-off"/>
+<circle cx="448.5" cy="271.8" r="3.2" class="pt f-off"/>
+<circle cx="449.8" cy="271.3" r="3.2" class="pt f-off"/>
+<circle cx="451.7" cy="269.7" r="3.2" class="pt f-off"/>
+<circle cx="452.7" cy="269.7" r="3.2" class="pt f-off"/>
+<circle cx="454.4" cy="269.5" r="3.2" class="pt f-off"/>
+<circle cx="464.7" cy="265.2" r="3.2" class="pt f-off"/>
+<circle cx="477.1" cy="257.1" r="3.2" class="pt f-off"/>
+<circle cx="489.8" cy="253.2" r="3.2" class="pt f-off"/>
+<circle cx="491.6" cy="253.2" r="3.2" class="pt f-off"/>
+<circle cx="492.6" cy="251.3" r="3.2" class="pt f-off"/>
+<circle cx="493.6" cy="251.3" r="3.2" class="pt f-off"/>
+<circle cx="494.7" cy="251.3" r="3.2" class="pt f-off"/>
+<circle cx="516.5" cy="240.3" r="3.2" class="pt f-off"/>
+<circle cx="538.1" cy="224.8" r="3.2" class="pt f-off"/>
+<circle cx="558.7" cy="212.2" r="3.2" class="pt f-off"/>
+<circle cx="580.5" cy="198.7" r="3.2" class="pt f-off"/>
+<circle cx="605.8" cy="182.2" r="3.2" class="pt f-off"/>
+<circle cx="630.5" cy="163.2" r="3.2" class="pt f-off"/>
+<circle cx="631.6" cy="162.5" r="3.2" class="pt f-off"/>
+<circle cx="633.5" cy="161.0" r="3.2" class="pt f-off"/>
+<circle cx="634.4" cy="160.9" r="3.2" class="pt f-off"/>
+<circle cx="428.2" cy="277.5" r="3.2" class="pt f-on"/>
+<circle cx="432.7" cy="274.6" r="3.2" class="pt f-on"/>
+<circle cx="433.9" cy="273.8" r="3.2" class="pt f-on"/>
+<circle cx="430.1" cy="275.9" r="3.2" class="pt f-on"/>
+<circle cx="450.0" cy="264.3" r="3.2" class="pt f-on"/>
+<circle cx="428.4" cy="276.2" r="3.2" class="pt f-on"/>
+<circle cx="436.5" cy="273.4" r="3.2" class="pt f-on"/>
+<circle cx="427.7" cy="278.9" r="3.2" class="pt f-on"/>
+<circle cx="427.9" cy="278.8" r="3.2" class="pt f-on"/>
+<circle cx="437.0" cy="272.8" r="3.2" class="pt f-on"/>
+<circle cx="428.5" cy="278.4" r="3.2" class="pt f-on"/>
+<circle cx="439.6" cy="271.8" r="3.2" class="pt f-on"/>
+<circle cx="429.1" cy="277.4" r="3.2" class="pt f-on"/>
+<circle cx="428.2" cy="277.9" r="3.2" class="pt f-on"/>
+<circle cx="428.9" cy="277.2" r="3.2" class="pt f-on"/>
+<circle cx="431.1" cy="277.0" r="3.2" class="pt f-on"/>
+<circle cx="429.3" cy="277.0" r="3.2" class="pt f-on"/>
+<circle cx="437.1" cy="270.9" r="3.2" class="pt f-on"/>
+<circle cx="438.6" cy="270.3" r="3.2" class="pt f-on"/>
+<circle cx="469.1" cy="253.6" r="3.2" class="pt f-on"/>
+<circle cx="434.0" cy="271.7" r="3.2" class="pt f-on"/>
+<circle cx="436.8" cy="267.3" r="3.2" class="pt f-on"/>
+<circle cx="439.1" cy="265.9" r="3.2" class="pt f-on"/>
+<circle cx="439.0" cy="265.2" r="3.2" class="pt f-on"/>
+<circle cx="438.5" cy="265.5" r="3.2" class="pt f-on"/>
+<circle cx="439.8" cy="263.8" r="3.2" class="pt f-on"/>
+<circle cx="430.3" cy="272.4" r="3.2" class="pt f-on"/>
+<circle cx="438.4" cy="273.4" r="3.2" class="pt f-on"/>
+<circle cx="428.2" cy="278.8" r="3.2" class="pt f-on"/>
+<circle cx="428.8" cy="278.2" r="3.2" class="pt f-on"/>
+<circle cx="427.3" cy="271.3" r="3.2" class="pt f-on"/>
+<circle cx="428.9" cy="278.1" r="3.2" class="pt f-on"/>
+<circle cx="436.8" cy="272.5" r="3.2" class="pt f-on"/>
+<circle cx="438.9" cy="271.6" r="3.2" class="pt f-on"/>
+<circle cx="438.9" cy="270.9" r="3.2" class="pt f-on"/>
+<circle cx="428.0" cy="277.6" r="3.2" class="pt f-on"/>
+<circle cx="427.7" cy="277.5" r="3.2" class="pt f-on"/>
+<circle cx="427.5" cy="277.5" r="3.2" class="pt f-on"/>
+<circle cx="427.3" cy="277.8" r="3.2" class="pt f-on"/>
+<circle cx="447.8" cy="266.7" r="3.2" class="pt f-on"/>
+<circle cx="447.8" cy="265.1" r="3.2" class="pt f-on"/>
+<circle cx="446.7" cy="264.3" r="3.2" class="pt f-on"/>
+<circle cx="448.2" cy="262.2" r="3.2" class="pt f-on"/>
+<circle cx="451.9" cy="256.6" r="3.2" class="pt f-on"/>
+<circle cx="451.2" cy="257.1" r="3.2" class="pt f-on"/>
+<circle cx="428.1" cy="273.7" r="3.2" class="pt f-on"/>
+<circle cx="428.7" cy="272.1" r="3.2" class="pt f-on"/>
+<circle cx="427.1" cy="274.5" r="3.2" class="pt f-on"/>
+<circle cx="428.8" cy="272.1" r="3.2" class="pt f-on"/>
+<circle cx="427.1" cy="274.2" r="3.2" class="pt f-on"/>
+<circle cx="449.0" cy="254.8" r="3.2" class="pt f-on"/>
+<circle cx="448.9" cy="255.0" r="3.2" class="pt f-on"/>
+<circle cx="450.7" cy="251.4" r="3.2" class="pt f-on"/>
+<circle cx="427.9" cy="272.0" r="3.2" class="pt f-on"/>
+<circle cx="430.4" cy="269.9" r="3.2" class="pt f-on"/>
+<circle cx="428.0" cy="271.8" r="3.2" class="pt f-on"/>
+<circle cx="432.4" cy="266.7" r="3.2" class="pt f-on"/>
+<circle cx="429.9" cy="269.6" r="3.2" class="pt f-on"/>
+<circle cx="427.8" cy="271.6" r="3.2" class="pt f-on"/>
+<circle cx="428.2" cy="277.5" r="3.2" class="pt f-on"/>
+<circle cx="432.7" cy="274.6" r="3.2" class="pt f-on"/>
+<circle cx="433.9" cy="273.8" r="3.2" class="pt f-on"/>
+<circle cx="430.1" cy="275.9" r="3.2" class="pt f-on"/>
+<circle cx="450.0" cy="264.3" r="3.2" class="pt f-on"/>
+<circle cx="428.4" cy="276.3" r="3.2" class="pt f-on"/>
+<circle cx="436.5" cy="273.5" r="3.2" class="pt f-on"/>
+<circle cx="427.7" cy="278.9" r="3.2" class="pt f-on"/>
+<circle cx="427.9" cy="278.8" r="3.2" class="pt f-on"/>
+<circle cx="437.0" cy="272.9" r="3.2" class="pt f-on"/>
+<circle cx="428.5" cy="278.4" r="3.2" class="pt f-on"/>
+<circle cx="439.6" cy="271.8" r="3.2" class="pt f-on"/>
+<circle cx="429.1" cy="277.4" r="3.2" class="pt f-on"/>
+<circle cx="428.2" cy="278.0" r="3.2" class="pt f-on"/>
+<circle cx="428.9" cy="277.2" r="3.2" class="pt f-on"/>
+<circle cx="431.1" cy="277.0" r="3.2" class="pt f-on"/>
+<circle cx="429.3" cy="277.0" r="3.2" class="pt f-on"/>
+<circle cx="437.1" cy="270.9" r="3.2" class="pt f-on"/>
+<circle cx="438.6" cy="270.2" r="3.2" class="pt f-on"/>
+<circle cx="469.1" cy="253.7" r="3.2" class="pt f-on"/>
+<circle cx="434.0" cy="271.7" r="3.2" class="pt f-on"/>
+<circle cx="436.8" cy="267.3" r="3.2" class="pt f-on"/>
+<circle cx="439.1" cy="265.9" r="3.2" class="pt f-on"/>
+<circle cx="439.0" cy="265.2" r="3.2" class="pt f-on"/>
+<circle cx="438.5" cy="265.4" r="3.2" class="pt f-on"/>
+<circle cx="439.8" cy="263.8" r="3.2" class="pt f-on"/>
+<circle cx="430.3" cy="272.4" r="3.2" class="pt f-on"/>
+<circle cx="438.4" cy="273.4" r="3.2" class="pt f-on"/>
+<circle cx="428.2" cy="278.8" r="3.2" class="pt f-on"/>
+<circle cx="428.8" cy="278.2" r="3.2" class="pt f-on"/>
+<circle cx="427.3" cy="278.8" r="3.2" class="pt f-on"/>
+<circle cx="428.9" cy="278.0" r="3.2" class="pt f-on"/>
+<circle cx="436.8" cy="272.6" r="3.2" class="pt f-on"/>
+<circle cx="438.9" cy="271.6" r="3.2" class="pt f-on"/>
+<circle cx="438.9" cy="270.9" r="3.2" class="pt f-on"/>
+<circle cx="428.0" cy="277.6" r="3.2" class="pt f-on"/>
+<circle cx="427.7" cy="277.5" r="3.2" class="pt f-on"/>
+<circle cx="427.5" cy="277.5" r="3.2" class="pt f-on"/>
+<circle cx="427.3" cy="277.7" r="3.2" class="pt f-on"/>
+<circle cx="447.8" cy="266.7" r="3.2" class="pt f-on"/>
+<circle cx="447.8" cy="265.2" r="3.2" class="pt f-on"/>
+<circle cx="446.7" cy="264.3" r="3.2" class="pt f-on"/>
+<circle cx="448.2" cy="262.2" r="3.2" class="pt f-on"/>
+<circle cx="451.9" cy="256.7" r="3.2" class="pt f-on"/>
+<circle cx="451.2" cy="257.1" r="3.2" class="pt f-on"/>
+<circle cx="428.1" cy="273.8" r="3.2" class="pt f-on"/>
+<circle cx="428.7" cy="272.2" r="3.2" class="pt f-on"/>
+<circle cx="427.1" cy="274.3" r="3.2" class="pt f-on"/>
+<circle cx="428.8" cy="272.1" r="3.2" class="pt f-on"/>
+<circle cx="427.1" cy="274.3" r="3.2" class="pt f-on"/>
+<circle cx="449.0" cy="254.9" r="3.2" class="pt f-on"/>
+<circle cx="448.9" cy="255.1" r="3.2" class="pt f-on"/>
+<circle cx="450.7" cy="251.6" r="3.2" class="pt f-on"/>
+<circle cx="427.9" cy="272.2" r="3.2" class="pt f-on"/>
+<circle cx="430.4" cy="270.1" r="3.2" class="pt f-on"/>
+<circle cx="428.0" cy="271.9" r="3.2" class="pt f-on"/>
+<circle cx="432.4" cy="266.9" r="3.2" class="pt f-on"/>
+<circle cx="429.9" cy="269.7" r="3.2" class="pt f-on"/>
+<circle cx="427.8" cy="271.8" r="3.2" class="pt f-on"/>
+<circle cx="428.2" cy="277.3" r="3.2" class="pt f-on"/>
+<circle cx="432.7" cy="274.5" r="3.2" class="pt f-on"/>
+<circle cx="433.9" cy="273.7" r="3.2" class="pt f-on"/>
+<circle cx="430.1" cy="275.9" r="3.2" class="pt f-on"/>
+<circle cx="450.0" cy="264.2" r="3.2" class="pt f-on"/>
+<circle cx="428.4" cy="276.1" r="3.2" class="pt f-on"/>
+<circle cx="436.5" cy="273.4" r="3.2" class="pt f-on"/>
+<circle cx="427.7" cy="278.8" r="3.2" class="pt f-on"/>
+<circle cx="427.9" cy="278.7" r="3.2" class="pt f-on"/>
+<circle cx="437.0" cy="272.8" r="3.2" class="pt f-on"/>
+<circle cx="428.5" cy="278.4" r="3.2" class="pt f-on"/>
+<circle cx="439.6" cy="271.8" r="3.2" class="pt f-on"/>
+<circle cx="429.1" cy="277.3" r="3.2" class="pt f-on"/>
+<circle cx="428.2" cy="277.9" r="3.2" class="pt f-on"/>
+<circle cx="428.9" cy="277.1" r="3.2" class="pt f-on"/>
+<circle cx="431.1" cy="277.0" r="3.2" class="pt f-on"/>
+<circle cx="429.3" cy="276.9" r="3.2" class="pt f-on"/>
+<circle cx="437.1" cy="270.9" r="3.2" class="pt f-on"/>
+<circle cx="438.6" cy="270.2" r="3.2" class="pt f-on"/>
+<circle cx="469.1" cy="253.6" r="3.2" class="pt f-on"/>
+<circle cx="434.0" cy="271.7" r="3.2" class="pt f-on"/>
+<circle cx="436.8" cy="267.3" r="3.2" class="pt f-on"/>
+<circle cx="439.1" cy="265.8" r="3.2" class="pt f-on"/>
+<circle cx="439.0" cy="265.1" r="3.2" class="pt f-on"/>
+<circle cx="438.5" cy="265.3" r="3.2" class="pt f-on"/>
+<circle cx="439.8" cy="263.8" r="3.2" class="pt f-on"/>
+<circle cx="430.3" cy="272.4" r="3.2" class="pt f-on"/>
+<circle cx="438.4" cy="273.4" r="3.2" class="pt f-on"/>
+<circle cx="428.2" cy="278.8" r="3.2" class="pt f-on"/>
+<circle cx="428.8" cy="278.1" r="3.2" class="pt f-on"/>
+<circle cx="427.3" cy="278.8" r="3.2" class="pt f-on"/>
+<circle cx="428.9" cy="278.0" r="3.2" class="pt f-on"/>
+<circle cx="436.8" cy="272.5" r="3.2" class="pt f-on"/>
+<circle cx="438.9" cy="271.6" r="3.2" class="pt f-on"/>
+<circle cx="438.9" cy="270.9" r="3.2" class="pt f-on"/>
+<circle cx="428.0" cy="277.5" r="3.2" class="pt f-on"/>
+<circle cx="427.7" cy="277.4" r="3.2" class="pt f-on"/>
+<circle cx="427.5" cy="277.4" r="3.2" class="pt f-on"/>
+<circle cx="427.3" cy="277.6" r="3.2" class="pt f-on"/>
+<circle cx="447.8" cy="266.5" r="3.2" class="pt f-on"/>
+<circle cx="447.8" cy="265.1" r="3.2" class="pt f-on"/>
+<circle cx="446.7" cy="264.2" r="3.2" class="pt f-on"/>
+<circle cx="448.2" cy="262.1" r="3.2" class="pt f-on"/>
+<circle cx="451.9" cy="256.5" r="3.2" class="pt f-on"/>
+<circle cx="451.2" cy="256.9" r="3.2" class="pt f-on"/>
+<circle cx="428.1" cy="273.7" r="3.2" class="pt f-on"/>
+<circle cx="428.7" cy="271.8" r="3.2" class="pt f-on"/>
+<circle cx="427.1" cy="274.4" r="3.2" class="pt f-on"/>
+<circle cx="428.8" cy="271.9" r="3.2" class="pt f-on"/>
+<circle cx="427.1" cy="274.3" r="3.2" class="pt f-on"/>
+<circle cx="449.0" cy="254.8" r="3.2" class="pt f-on"/>
+<circle cx="448.9" cy="254.8" r="3.2" class="pt f-on"/>
+<circle cx="450.7" cy="251.4" r="3.2" class="pt f-on"/>
+<circle cx="427.9" cy="271.9" r="3.2" class="pt f-on"/>
+<circle cx="430.4" cy="269.9" r="3.2" class="pt f-on"/>
+<circle cx="428.0" cy="271.8" r="3.2" class="pt f-on"/>
+<circle cx="432.4" cy="266.5" r="3.2" class="pt f-on"/>
+<circle cx="429.9" cy="269.4" r="3.2" class="pt f-on"/>
+<circle cx="427.8" cy="271.5" r="3.2" class="pt f-on"/>
+<text x="738.0" y="252.0" class="t1" text-anchor="end">54 ms per 1,000 uncached tokens</text>
+<text x="738.0" y="269.0" class="" text-anchor="end">cache-off fit, r² = 0.99</text>
+</svg></div><p class="swipe">Swipe sideways to see the whole figure.</p>
+<figcaption><strong>Figure 2.</strong> TTFT against the number of prompt tokens not covered by the cache, for a single agent. Each point is one measured request. The dashed line is a least-squares fit to the requests with caching disabled.</figcaption>
+</figure>
+
+<p>With caching disabled, TTFT is linear in prompt length, at 64 ms per 1,000 tokens on the G4 and 54 ms on the v6e (r² = 0.99 in both cases). With caching enabled, the requests follow approximately the same slope (66 and 63 ms per 1,000 uncached tokens) but lie much closer to the origin. On the G4, the median request has 338 uncached tokens instead of 7,589, and its TTFT is 64 ms instead of 374 ms. Caching thus leaves the prefill cost per token unchanged and reduces the number of tokens that have to be processed.</p>
+<p>Two practical points follow from this. TTFT can be predicted from the uncached token count, which the server reports for each request. In addition, the two accelerators perform similarly for a single agent: the v6e needs about 17% less time per prompt token, while the G4 generates output tokens faster (12.3 ms per token compared with 14.3 ms).</p>
+<p>These slopes apply to one model and to the server settings used here. The TPU server ran with <code>--max-num-batched-tokens 2048</code> and the GPU server with the default value, so the figures describe these configurations and should not be read as hardware limits.</p>
+<p class="src">Source: <code>analysis.py</code> section B; result folders <code>g4_qwen3-8b</code>, <code>tpu_qwen3-8b</code>.</p>
+<h2 id="3-capacity-under-concurrent-load">3. Capacity under concurrent load</h2>
+<p>The next measurement increases the number of concurrent agents step by step.</p>
+<figure>
+<div class="scroll"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" class="pc" role="img" aria-label="Three line charts for the G4 from 1 to 64 agents, cache on and off. Calls per second peak at 4.60 with the cache on at 32 agents and stay near 1 with it off. P95 TTFT stays under half a second with the cache on up to 32 agents and is above 2 seconds from 4 agents with it off. Time per output token is lower with the cache on at every load except 64.">
+<line x1="56" y1="18" x2="78" y2="18" class="ln s-on"/>
+<circle cx="67" cy="18" r="4" class="dot f-on"/>
+<text x="84.0" y="22.0" class="t1" text-anchor="start">cache on</text>
+<line x1="162.0" y1="18" x2="184.0" y2="18" class="ln s-off"/>
+<circle cx="173.0" cy="18" r="4" class="dot f-off"/>
+<text x="190.0" y="22.0" class="t1" text-anchor="start">cache off</text>
+<text x="56.0" y="50.0" class="ttl" text-anchor="start">Model calls per second</text>
+<line x1="56" y1="262.0" x2="252" y2="262.0" class="grid"/>
+<text x="48.0" y="266.0" class="num" text-anchor="end">0</text>
+<line x1="56" y1="222.0" x2="252" y2="222.0" class="grid"/>
+<text x="48.0" y="226.0" class="num" text-anchor="end">1</text>
+<line x1="56" y1="182.0" x2="252" y2="182.0" class="grid"/>
+<text x="48.0" y="186.0" class="num" text-anchor="end">2</text>
+<line x1="56" y1="142.0" x2="252" y2="142.0" class="grid"/>
+<text x="48.0" y="146.0" class="num" text-anchor="end">3</text>
+<line x1="56" y1="102.0" x2="252" y2="102.0" class="grid"/>
+<text x="48.0" y="106.0" class="num" text-anchor="end">4</text>
+<line x1="56" y1="62.0" x2="252" y2="62.0" class="grid"/>
+<text x="48.0" y="66.0" class="num" text-anchor="end">5</text>
+<text x="72.3" y="280.0" class="num" text-anchor="middle">1</text>
+<text x="105.0" y="280.0" class="num" text-anchor="middle">4</text>
+<text x="137.7" y="280.0" class="num" text-anchor="middle">8</text>
+<text x="170.3" y="280.0" class="num" text-anchor="middle">16</text>
+<text x="203.0" y="280.0" class="num" text-anchor="middle">32</text>
+<text x="235.7" y="280.0" class="num" text-anchor="middle">64</text>
+<text x="154.0" y="300.0" class="" text-anchor="middle">concurrent agents</text>
+<text x="300.0" y="50.0" class="ttl" text-anchor="start">P95 time to first token</text>
+<line x1="300" y1="262.0" x2="496" y2="262.0" class="grid"/>
+<text x="292.0" y="266.0" class="num" text-anchor="end">0.1 s</text>
+<line x1="300" y1="195.3" x2="496" y2="195.3" class="grid"/>
+<text x="292.0" y="199.3" class="num" text-anchor="end">1 s</text>
+<line x1="300" y1="128.7" x2="496" y2="128.7" class="grid"/>
+<text x="292.0" y="132.7" class="num" text-anchor="end">10 s</text>
+<line x1="300" y1="62.0" x2="496" y2="62.0" class="grid"/>
+<text x="292.0" y="66.0" class="num" text-anchor="end">100 s</text>
+<text x="316.3" y="280.0" class="num" text-anchor="middle">1</text>
+<text x="349.0" y="280.0" class="num" text-anchor="middle">4</text>
+<text x="381.7" y="280.0" class="num" text-anchor="middle">8</text>
+<text x="414.3" y="280.0" class="num" text-anchor="middle">16</text>
+<text x="447.0" y="280.0" class="num" text-anchor="middle">32</text>
+<text x="479.7" y="280.0" class="num" text-anchor="middle">64</text>
+<text x="398.0" y="300.0" class="" text-anchor="middle">concurrent agents</text>
+<text x="544.0" y="50.0" class="ttl" text-anchor="start">Time per output token (ms)</text>
+<line x1="544" y1="262.0" x2="740" y2="262.0" class="grid"/>
+<text x="536.0" y="266.0" class="num" text-anchor="end">0</text>
+<line x1="544" y1="222.0" x2="740" y2="222.0" class="grid"/>
+<text x="536.0" y="226.0" class="num" text-anchor="end">100</text>
+<line x1="544" y1="182.0" x2="740" y2="182.0" class="grid"/>
+<text x="536.0" y="186.0" class="num" text-anchor="end">200</text>
+<line x1="544" y1="142.0" x2="740" y2="142.0" class="grid"/>
+<text x="536.0" y="146.0" class="num" text-anchor="end">300</text>
+<line x1="544" y1="102.0" x2="740" y2="102.0" class="grid"/>
+<text x="536.0" y="106.0" class="num" text-anchor="end">400</text>
+<line x1="544" y1="62.0" x2="740" y2="62.0" class="grid"/>
+<text x="536.0" y="66.0" class="num" text-anchor="end">500</text>
+<text x="560.3" y="280.0" class="num" text-anchor="middle">1</text>
+<text x="593.0" y="280.0" class="num" text-anchor="middle">4</text>
+<text x="625.7" y="280.0" class="num" text-anchor="middle">8</text>
+<text x="658.3" y="280.0" class="num" text-anchor="middle">16</text>
+<text x="691.0" y="280.0" class="num" text-anchor="middle">32</text>
+<text x="723.7" y="280.0" class="num" text-anchor="middle">64</text>
+<text x="642.0" y="300.0" class="" text-anchor="middle">concurrent agents</text>
+<path d="M72.3,239.3 L105.0,228.7 L137.7,221.9 L170.3,215.3 L203.0,218.4 L235.7,217.9" class="ln s-off"/>
+<circle cx="72.3" cy="239.3" r="4" class="dot f-off"><title>1 agents: 0.57 calls/s</title></circle>
+<circle cx="105.0" cy="228.7" r="4" class="dot f-off"><title>4 agents: 0.83 calls/s</title></circle>
+<circle cx="137.7" cy="221.9" r="4" class="dot f-off"><title>8 agents: 1.00 calls/s</title></circle>
+<circle cx="170.3" cy="215.3" r="4" class="dot f-off"><title>16 agents: 1.17 calls/s</title></circle>
+<circle cx="203.0" cy="218.4" r="4" class="dot f-off"><title>32 agents: 1.09 calls/s</title></circle>
+<circle cx="235.7" cy="217.9" r="4" class="dot f-off"><title>64 agents: 1.10 calls/s</title></circle>
+<path d="M316.3,187.7 L349.0,170.6 L381.7,172.6 L414.3,166.6 L447.0,147.3 L479.7,103.2" class="ln s-off"/>
+<circle cx="316.3" cy="187.7" r="4" class="dot f-off"><title>1 agents: 1,301 ms</title></circle>
+<circle cx="349.0" cy="170.6" r="4" class="dot f-off"><title>4 agents: 2,353 ms</title></circle>
+<circle cx="381.7" cy="172.6" r="4" class="dot f-off"><title>8 agents: 2,191 ms</title></circle>
+<circle cx="414.3" cy="166.6" r="4" class="dot f-off"><title>16 agents: 2,698 ms</title></circle>
+<circle cx="447.0" cy="147.3" r="4" class="dot f-off"><title>32 agents: 5,257 ms</title></circle>
+<circle cx="479.7" cy="103.2" r="4" class="dot f-off"><title>64 agents: 24,102 ms</title></circle>
+<path d="M560.3,257.1 L593.0,238.4 L625.7,234.6 L658.3,212.6 L691.0,134.1 L723.7,94.1" class="ln s-off"/>
+<circle cx="560.3" cy="257.1" r="4" class="dot f-off"><title>1 agents: 12.3 ms</title></circle>
+<circle cx="593.0" cy="238.4" r="4" class="dot f-off"><title>4 agents: 59.1 ms</title></circle>
+<circle cx="625.7" cy="234.6" r="4" class="dot f-off"><title>8 agents: 68.5 ms</title></circle>
+<circle cx="658.3" cy="212.6" r="4" class="dot f-off"><title>16 agents: 123.6 ms</title></circle>
+<circle cx="691.0" cy="134.1" r="4" class="dot f-off"><title>32 agents: 319.7 ms</title></circle>
+<circle cx="723.7" cy="94.1" r="4" class="dot f-off"><title>64 agents: 419.7 ms</title></circle>
+<path d="M72.3,229.6 L105.0,157.0 L137.7,133.9 L170.3,88.7 L203.0,78.1 L235.7,217.4" class="ln s-on"/>
+<circle cx="72.3" cy="229.6" r="4" class="dot f-on"><title>1 agents: 0.81 calls/s</title></circle>
+<circle cx="105.0" cy="157.0" r="4" class="dot f-on"><title>4 agents: 2.63 calls/s</title></circle>
+<circle cx="137.7" cy="133.9" r="4" class="dot f-on"><title>8 agents: 3.20 calls/s</title></circle>
+<circle cx="170.3" cy="88.7" r="4" class="dot f-on"><title>16 agents: 4.33 calls/s</title></circle>
+<circle cx="203.0" cy="78.1" r="4" class="dot f-on"><title>32 agents: 4.60 calls/s</title></circle>
+<circle cx="235.7" cy="217.4" r="4" class="dot f-on"><title>64 agents: 1.11 calls/s</title></circle>
+<path d="M316.3,238.3 L349.0,240.7 L381.7,239.3 L414.3,233.1 L447.0,219.9 L479.7,107.6" class="ln s-on"/>
+<circle cx="316.3" cy="238.3" r="4" class="dot f-on"><title>1 agents: 227 ms</title></circle>
+<circle cx="349.0" cy="240.7" r="4" class="dot f-on"><title>4 agents: 209 ms</title></circle>
+<circle cx="381.7" cy="239.3" r="4" class="dot f-on"><title>8 agents: 219 ms</title></circle>
+<circle cx="414.3" cy="233.1" r="4" class="dot f-on"><title>16 agents: 272 ms</title></circle>
+<circle cx="447.0" cy="219.9" r="4" class="dot f-on"><title>32 agents: 428 ms</title></circle>
+<circle cx="479.7" cy="107.6" r="4" class="dot f-on"><title>64 agents: 20,684 ms</title></circle>
+<path d="M560.3,257.1 L593.0,254.9 L625.7,253.3 L658.3,247.8 L691.0,232.9 L723.7,90.6" class="ln s-on"/>
+<circle cx="560.3" cy="257.1" r="4" class="dot f-on"><title>1 agents: 12.3 ms</title></circle>
+<circle cx="593.0" cy="254.9" r="4" class="dot f-on"><title>4 agents: 17.8 ms</title></circle>
+<circle cx="625.7" cy="253.3" r="4" class="dot f-on"><title>8 agents: 21.8 ms</title></circle>
+<circle cx="658.3" cy="247.8" r="4" class="dot f-on"><title>16 agents: 35.5 ms</title></circle>
+<circle cx="691.0" cy="232.9" r="4" class="dot f-on"><title>32 agents: 72.8 ms</title></circle>
+<circle cx="723.7" cy="90.6" r="4" class="dot f-on"><title>64 agents: 428.5 ms</title></circle>
+<line x1="300" y1="175.3" x2="496" y2="175.3" class="ref"/>
+<text x="374.5" y="190.3" class="" text-anchor="middle">target: 2 s</text>
+<text x="203.0" y="68.0" class="t1" text-anchor="middle">4.60</text>
+<text x="80.3" y="253.2" class="t1" text-anchor="start">0.57</text>
+</svg></div><p class="swipe">Swipe sideways to see the whole figure.</p>
+<figcaption><strong>Figure 3.</strong> Qwen3-8B on the G4 with the default bf16 cache. Each point is the mean of three runs.</figcaption>
+</figure>
+
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Agents</th>
+<th>Calls/s on / off</th>
+<th>P95 TTFT on / off (ms)</th>
+<th>Time per output token on / off (ms)</th>
+<th>Prompt tokens from cache</th>
+<th>Previous turn still cached</th>
+<th>KV cache in use, peak</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="nw">1</td>
+<td class="nw">0.81 / 0.57</td>
+<td class="nw">227 / 1,301</td>
+<td class="nw">12.3 / 12.3</td>
+<td class="nw">93%</td>
+<td class="nw">99.9%</td>
+<td class="nw">6%</td>
+</tr>
+<tr>
+<td class="nw">4</td>
+<td class="nw">2.63 / 0.83</td>
+<td class="nw">209 / 2,353</td>
+<td class="nw">17.8 / 59.1</td>
+<td class="nw">97%</td>
+<td class="nw">99.9%</td>
+<td class="nw">19%</td>
+</tr>
+<tr>
+<td class="nw">8</td>
+<td class="nw">3.20 / 1.00</td>
+<td class="nw">219 / 2,191</td>
+<td class="nw">21.8 / 68.5</td>
+<td class="nw">93%</td>
+<td class="nw">99.8%</td>
+<td class="nw">20%</td>
+</tr>
+<tr>
+<td class="nw">16</td>
+<td class="nw">4.33 / 1.17</td>
+<td class="nw">272 / 2,698</td>
+<td class="nw">35.5 / 123.6</td>
+<td class="nw">96%</td>
+<td class="nw">99.9%</td>
+<td class="nw">39%</td>
+</tr>
+<tr>
+<td class="nw">32</td>
+<td class="nw">4.60 / 1.09</td>
+<td class="nw">428 / 5,257</td>
+<td class="nw">72.8 / 319.7</td>
+<td class="nw">95%</td>
+<td class="nw">99.9%</td>
+<td class="nw">83%</td>
+</tr>
+<tr>
+<td class="nw">64</td>
+<td class="nw">1.11 / 1.10</td>
+<td class="nw">20,684 / 24,102</td>
+<td class="nw">428.5 / 419.7</td>
+<td class="nw">9%</td>
+<td class="nw">17.8%</td>
+<td class="nw">99%</td>
+</tr>
+</tbody>
+</table></div>
+<p>With caching disabled, the G4 meets the latency target only for a single agent. At 4 agents, the P95 TTFT already reaches 2.4 s, because each call has to process about 12,000 prompt tokens while other requests wait. With caching enabled, the P95 TTFT stays below 0.5 s up to 32 agents. Throughput at the latency target increases from 0.57 to 4.60 calls per second, a factor of 8. On the v6e, the corresponding figures are 2 agents and 0.90 calls per second without caching, and 8 agents and 3.30 calls per second with caching (16 agents and 3.74 calls per second at the limit), a factor of about 4.</p>
+<p>The third panel shows that caching also affects generation speed under load. The vLLM documentation notes that prefix caching reduces prefill time and does not reduce the time spent generating new tokens <a href="#ref-3">[3]</a>. The single-agent measurements agree with this: the time per output token is 12.3 ms with and without caching. Under concurrent load, however, the time per output token is considerably lower with caching, at 17.8 ms compared with 59.1 ms for 4 agents and 72.8 ms compared with 319.7 ms for 32 agents. Prefill and decoding share the same accelerator, so the prefill work that caching avoids leaves more time for decoding in other requests.</p>
+<p class="src">Source: summary rows in <code>g4_qwen3-8b</code> and <code>tpu_qwen3-8b</code>.</p>
+<h2 id="4-cache-eviction-and-tail-latency">4. Cache eviction and tail latency</h2>
+<p>At 64 agents, the G4 serves 1.11 calls per second with caching enabled and 1.10 with it disabled. Caching is still active at this load level, but the cache no longer holds the prefixes that the agents need.</p>
+<figure>
+<div class="scroll"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 310" class="pc" role="img" aria-label="Two line charts for the G4 with the cache on. Peak KV-cache use rises from 6% at one agent to 83% at 32 and 99% at 64. The share of the previous turn still cached stays at 99.9% up to 32 agents and drops to 17.8% at 64.">
+<text x="56.0" y="30.0" class="ttl" text-anchor="start">KV-cache memory in use, peak</text>
+<line x1="56" y1="242.0" x2="374" y2="242.0" class="grid"/>
+<text x="48.0" y="246.0" class="num" text-anchor="end">0%</text>
+<line x1="56" y1="192.0" x2="374" y2="192.0" class="grid"/>
+<text x="48.0" y="196.0" class="num" text-anchor="end">25%</text>
+<line x1="56" y1="142.0" x2="374" y2="142.0" class="grid"/>
+<text x="48.0" y="146.0" class="num" text-anchor="end">50%</text>
+<line x1="56" y1="92.0" x2="374" y2="92.0" class="grid"/>
+<text x="48.0" y="96.0" class="num" text-anchor="end">75%</text>
+<line x1="56" y1="42.0" x2="374" y2="42.0" class="grid"/>
+<text x="48.0" y="46.0" class="num" text-anchor="end">100%</text>
+<text x="82.5" y="260.0" class="num" text-anchor="middle">1</text>
+<text x="135.5" y="260.0" class="num" text-anchor="middle">4</text>
+<text x="188.5" y="260.0" class="num" text-anchor="middle">8</text>
+<text x="241.5" y="260.0" class="num" text-anchor="middle">16</text>
+<text x="294.5" y="260.0" class="num" text-anchor="middle">32</text>
+<text x="347.5" y="260.0" class="num" text-anchor="middle">64</text>
+<text x="215.0" y="280.0" class="" text-anchor="middle">concurrent agents</text>
+<path d="M82.5,230.3 L135.5,203.4 L188.5,201.8 L241.5,163.1 L294.5,76.4 L347.5,43.9" class="ln s-on"/>
+<circle cx="82.5" cy="230.3" r="4" class="dot f-on"><title>1 agents: 5.9 %</title></circle>
+<circle cx="135.5" cy="203.4" r="4" class="dot f-on"><title>4 agents: 19.3 %</title></circle>
+<circle cx="188.5" cy="201.8" r="4" class="dot f-on"><title>8 agents: 20.1 %</title></circle>
+<circle cx="241.5" cy="163.1" r="4" class="dot f-on"><title>16 agents: 39.4 %</title></circle>
+<circle cx="294.5" cy="76.4" r="4" class="dot f-on"><title>32 agents: 82.8 %</title></circle>
+<circle cx="347.5" cy="43.9" r="4" class="dot f-on"><title>64 agents: 99.1 %</title></circle>
+<text x="232.5" y="155.1" class="t1" text-anchor="end">39.4%</text>
+<text x="285.5" y="68.4" class="t1" text-anchor="end">82.8%</text>
+<text x="338.5" y="35.9" class="t1" text-anchor="end">99%</text>
+<text x="426.0" y="30.0" class="ttl" text-anchor="start">Previous turn still in the cache</text>
+<line x1="426" y1="242.0" x2="744" y2="242.0" class="grid"/>
+<text x="418.0" y="246.0" class="num" text-anchor="end">0%</text>
+<line x1="426" y1="192.0" x2="744" y2="192.0" class="grid"/>
+<text x="418.0" y="196.0" class="num" text-anchor="end">25%</text>
+<line x1="426" y1="142.0" x2="744" y2="142.0" class="grid"/>
+<text x="418.0" y="146.0" class="num" text-anchor="end">50%</text>
+<line x1="426" y1="92.0" x2="744" y2="92.0" class="grid"/>
+<text x="418.0" y="96.0" class="num" text-anchor="end">75%</text>
+<line x1="426" y1="42.0" x2="744" y2="42.0" class="grid"/>
+<text x="418.0" y="46.0" class="num" text-anchor="end">100%</text>
+<text x="452.5" y="260.0" class="num" text-anchor="middle">1</text>
+<text x="505.5" y="260.0" class="num" text-anchor="middle">4</text>
+<text x="558.5" y="260.0" class="num" text-anchor="middle">8</text>
+<text x="611.5" y="260.0" class="num" text-anchor="middle">16</text>
+<text x="664.5" y="260.0" class="num" text-anchor="middle">32</text>
+<text x="717.5" y="260.0" class="num" text-anchor="middle">64</text>
+<text x="585.0" y="280.0" class="" text-anchor="middle">concurrent agents</text>
+<path d="M452.5,42.3 L505.5,42.2 L558.5,42.3 L611.5,42.2 L664.5,42.2 L717.5,206.4" class="ln s-on"/>
+<circle cx="452.5" cy="42.3" r="4" class="dot f-on"><title>1 agents: 99.9 %</title></circle>
+<circle cx="505.5" cy="42.2" r="4" class="dot f-on"><title>4 agents: 99.9 %</title></circle>
+<circle cx="558.5" cy="42.3" r="4" class="dot f-on"><title>8 agents: 99.8 %</title></circle>
+<circle cx="611.5" cy="42.2" r="4" class="dot f-on"><title>16 agents: 99.9 %</title></circle>
+<circle cx="664.5" cy="42.2" r="4" class="dot f-on"><title>32 agents: 99.9 %</title></circle>
+<circle cx="717.5" cy="206.4" r="4" class="dot f-on"><title>64 agents: 17.8 %</title></circle>
+<text x="655.5" y="58.2" class="t1" text-anchor="end">99.9%</text>
+<text x="708.5" y="198.4" class="t1" text-anchor="end">17.8%</text>
+</svg></div><p class="swipe">Swipe sideways to see the whole figure.</p>
+<figcaption><strong>Figure 4.</strong> Qwen3-8B on the G4 with the default bf16 cache and caching enabled. Left: peak usage of the KV-cache memory. Right: share of each previous turn that was still cached when the next turn arrived.</figcaption>
+</figure>
+
+<p>Up to 32 agents, 99.9% of each previous turn is still cached when the next turn arrives. At 64 agents, KV-cache usage peaks at 99%, retention falls to 17.8%, and the hit rate drops from 95% to 9%.</p>
+<p>The per-request data shows how this happens. At 64 agents, 97% of calls found less than half of their previous prompt in the cache, and the median number of cached tokens for these calls was 1,136, which corresponds to the system prompt shared by all sessions. This is consistent with the way vLLM manages cache blocks <a href="#ref-4">[4]</a>. Blocks that are not referenced by a running request are placed in a free queue and are reused in least-recently-used order when new blocks are needed. Once the prompts of the requests in flight fill the cache, the blocks released at the end of one call are reallocated to other agents before the same agent sends its next call. Only prefixes that are in continuous use, such as the shared system prompt, remain cached. The transition is therefore abrupt, and above the limit the server performs as if caching were disabled.</p>
+<p>Close to the limit, the same per-request view explains the tail latency. On the v6e at 16 agents, the cache is 99% full, but most calls still find their prefix.</p>
+<figure>
+<div class="scroll"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" class="pc" role="img" aria-label="Two horizontal bars for the v6e at 16 agents. With vLLM TorchTPU, 82.9% of calls kept at least 90% of their previous prompt, 5.0% kept between 50 and 90%, and 12.1% lost more than half; the P95 TTFT is 1,930 ms. With vLLM JAX the shares are 93.3%, 2.8% and 4.0%, and the P95 is 746 ms.">
+<rect x="170" y="12" width="12" height="12" rx="2" class="f-on"/>
+<text x="188.0" y="22.0" class="t1" text-anchor="start">kept 90% or more</text>
+<rect x="322.0" y="12" width="12" height="12" rx="2" class="f-mid"/>
+<text x="340.0" y="22.0" class="t1" text-anchor="start">kept 50–90%</text>
+<rect x="439.0" y="12" width="12" height="12" rx="2" class="f-off"/>
+<text x="457.0" y="22.0" class="t1" text-anchor="start">lost more than half</text>
+<text x="160.0" y="71.0" class="t1" text-anchor="end">vLLM TorchTPU</text>
+<rect x="170.0" y="52" width="470.8" height="28" rx="4" class="f-on"><title>82.9% of calls</title></rect>
+<text x="178.0" y="71.0" class="inbar" text-anchor="start">82.9%</text>
+<rect x="642.8" y="52" width="26.5" height="28" rx="4" class="f-mid"><title>5.0% of calls</title></rect>
+<rect x="671.3" y="52" width="66.7" height="28" rx="4" class="f-off"><title>12.1% of calls</title></rect>
+<text x="679.3" y="71.0" class="inbar" text-anchor="start">12.1%</text>
+<text x="170.0" y="100.0" class="num" text-anchor="start">share of calls: 82.9% · 5.0% · 12.1%</text>
+<text x="170.0" y="118.0" class="num" text-anchor="start">median TTFT: 117 ms · 975 ms · 1,681 ms</text>
+<text x="740.0" y="100.0" class="t1 num" text-anchor="end">P95 over all calls: 1,930 ms</text>
+<text x="160.0" y="167.0" class="t1" text-anchor="end">vLLM JAX</text>
+<rect x="170.0" y="148" width="529.5" height="28" rx="4" class="f-on"><title>93.3% of calls</title></rect>
+<text x="178.0" y="167.0" class="inbar" text-anchor="start">93.3%</text>
+<rect x="701.5" y="148" width="13.8" height="28" rx="4" class="f-mid"><title>2.8% of calls</title></rect>
+<rect x="717.3" y="148" width="20.7" height="28" rx="4" class="f-off"><title>4.0% of calls</title></rect>
+<text x="170.0" y="196.0" class="num" text-anchor="start">share of calls: 93.3% · 2.8% · 4.0%</text>
+<text x="170.0" y="214.0" class="num" text-anchor="start">median TTFT: 123 ms · 1,175 ms · 1,221 ms</text>
+<text x="740.0" y="196.0" class="t1 num" text-anchor="end">P95 over all calls: 746 ms</text>
+</svg></div><p class="swipe">Swipe sideways to see the whole figure.</p>
+<figcaption><strong>Figure 5.</strong> TPU v6e, Qwen3-8B, fp8 cache, 16 agents. All measured calls from three runs, grouped by the share of the previous prompt that was still cached. The P95 shown here is computed over the pooled calls and therefore differs slightly from the mean of the per-run P95 values in the tables. Section 7 discusses the difference between the two engines.</figcaption>
+</figure>
+
+<p>Most calls either keep nearly all of their previous prompt or lose most of it, and few fall in between. Calls that kept their prefix have a median TTFT of about 120 ms. Calls that lost it wait for more than one second, which is similar to calls with caching disabled. When 12% of calls belong to the second group, the P95 TTFT is 1.9 s and reaches the latency target. When 4% do, it is 0.75 s. Once the evicted share exceeds roughly 5%, the P95 is determined by uncached calls. The JAX engine with its default bf16 cache shows the same pattern at 8 agents, where 12% of calls lose their prefix and the P95 TTFT is 2.0 s.</p>
+<p class="src">Source: <code>analysis.py</code> section D.</p>
+<h2 id="5-estimating-capacity-from-the-model-configuration">5. Estimating capacity from the model configuration</h2>
+<p>Because the limit is set by memory, it can be estimated from the model configuration. The KV cache stores one key vector and one value vector per token for each layer and each key/value head. For Qwen3-8B, <code>config.json</code> specifies 36 layers, 8 key/value heads and a head dimension of 128 <a href="#ref-19">[19]</a>:</p>
+<pre class="text"><code>values per token = 2 × 36 layers × 8 KV heads × 128 = 73,728
+bytes per token  = 147,456 in bf16 (2 bytes per value)
+                 =  73,728 in fp8  (1 byte per value)</code></pre>
+<p>The server logs agree with this estimate. At start-up, each vLLM server reports the memory that is available for the KV cache after the weights are loaded and the number of tokens that fit into it.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Setup</th>
+<th>Memory for the KV cache</th>
+<th>Token capacity (server log)</th>
+<th>Bytes per token</th>
+<th>Agents at 12.1K tokens each</th>
+<th>Observed in the load test</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="nw">G4, bf16 cache</td>
+<td class="nw">68.82 GiB</td>
+<td class="nw">501,120</td>
+<td class="nw">147,460</td>
+<td class="nw">41</td>
+<td>no prefix loss at 32, collapsed at 64</td>
+</tr>
+<tr>
+<td class="nw">G4, fp8 cache</td>
+<td class="nw">68.43 GiB</td>
+<td class="nw">996,624</td>
+<td class="nw">73,725</td>
+<td class="nw">82</td>
+<td>no prefix loss at 64, cache 76% full</td>
+</tr>
+<tr>
+<td class="nw">v6e, vLLM TorchTPU, fp8 cache</td>
+<td class="nw">12.73 GiB</td>
+<td class="nw">185,344</td>
+<td class="nw">73,748</td>
+<td class="nw">15</td>
+<td>no prefix loss at 8; 12% of calls lost the prefix at 16</td>
+</tr>
+<tr>
+<td class="nw">v6e, vLLM JAX, fp8 cache</td>
+<td class="nw">13.49 GiB</td>
+<td class="nw">196,352</td>
+<td class="nw">73,769</td>
+<td class="nw">16</td>
+<td>no prefix loss at 8; 4% lost the prefix at 16</td>
+</tr>
+<tr>
+<td>v6e, vLLM JAX, bf16 cache (default)</td>
+<td class="nw">13.49 GiB</td>
+<td class="nw">98,176</td>
+<td class="nw">147,539</td>
+<td class="nw">8</td>
+<td>no prefix loss at 4; 12% lost the prefix at 8; collapsed at 16</td>
+</tr>
+<tr>
+<td class="nw">G4, Qwen3.8-27B, bf16 cache</td>
+<td class="nw">35.17 GiB</td>
+<td class="nw">480,412</td>
+<td class="nw">78,606</td>
+<td class="nw">40</td>
+<td>no prefix loss at 16, collapsed at 32</td>
+</tr>
+</tbody>
+</table></div>
+<p>The formula agrees with the logged values to within 0.1%. Dividing the token capacity by the average prompt length of 12.1K tokens gives the number of agents whose contexts fit into the cache at the same time. For the 8B model, the measured limits fall where this number predicts. The memory budget on the G4 is as follows. The server sees 94.97 GiB, of which 92% (87.4 GiB) is usable by default. The weights take 15.3 GiB and activations and other overhead about 3 GiB, which leaves 68.8 GiB for the cache.</p>
+<p>For this workload, capacity can therefore be approximated as follows:</p>
+<blockquote>
+<p>agents ≈ (accelerator memory × utilization − weights − overhead) ÷ (bytes per token × average context length)</p>
+</blockquote>
+<p>Three limitations apply to this estimate.</p>
+<ul>
+<li>The average context length varies. Across load levels, the average prompt had between 8K and 18K tokens, depending on which sessions the agents were replaying. The estimate therefore gives a range and not an exact value.</li>
+<li>The 27B model reached its limit earlier than the estimate suggests. At 32 agents, the average prompt had 14.5K tokens, which amounts to about 464K tokens in a cache of 480K. Section 8 describes an additional factor.</li>
+<li>The cache is organized in blocks, and only complete blocks can be reused. The number of cached tokens is always a multiple of 16 on the GPU and of 128 on both TPU engines. Each turn therefore recomputes an average of 8 additional tokens on the G4 and 65 on the v6e, which limits retention to 99.9% and 99.0% respectively.</li>
+</ul>
+<p class="src">Source: <code>analysis.py</code> sections A and C; server start-up logs.</p>
+<h2 id="6-kv-cache-precision-bf16-and-fp8">6. KV-cache precision: bf16 and fp8</h2>
+<p>The first complete comparison indicated that the TPU was cheaper per call. One v6e chip at $2.70 per hour served 8 agents at $0.23 per 1,000 calls, while the G4 at $4.50 per hour served 32 agents at $0.27.</p>
+<p>The two servers, however, used different data types for the KV cache. The v6e recipe in the vLLM TorchTPU repository sets <code>--kv-cache-dtype fp8</code> <a href="#ref-15">[15]</a>, which halves the memory required per token, and I had used the recipe as published. The GPU server used the vLLM default, bf16. I therefore repeated the G4 runs with an fp8 cache.</p>
+<figure>
+<div class="scroll"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" class="pc" role="img" aria-label="Three line charts for the G4 comparing a bf16 and an fp8 KV cache. With fp8 the cache is about half as full at every load. Calls per second reach 8.31 at 64 agents with fp8 and fall to 1.11 with bf16. P95 TTFT stays under half a second with fp8 at 64 agents and exceeds 20 seconds with bf16.">
+<line x1="56" y1="18" x2="78" y2="18" class="ln s-on"/>
+<circle cx="67" cy="18" r="4" class="dot f-on"/>
+<text x="84.0" y="22.0" class="t1" text-anchor="start">bf16 cache (default)</text>
+<line x1="246.0" y1="18" x2="268.0" y2="18" class="ln s-fp8"/>
+<circle cx="257.0" cy="18" r="4" class="dot f-fp8"/>
+<text x="274.0" y="22.0" class="t1" text-anchor="start">fp8 cache</text>
+<text x="56.0" y="50.0" class="ttl" text-anchor="start">KV-cache memory in use, peak</text>
+<line x1="56" y1="262.0" x2="252" y2="262.0" class="grid"/>
+<text x="48.0" y="266.0" class="num" text-anchor="end">0%</text>
+<line x1="56" y1="212.0" x2="252" y2="212.0" class="grid"/>
+<text x="48.0" y="216.0" class="num" text-anchor="end">25%</text>
+<line x1="56" y1="162.0" x2="252" y2="162.0" class="grid"/>
+<text x="48.0" y="166.0" class="num" text-anchor="end">50%</text>
+<line x1="56" y1="112.0" x2="252" y2="112.0" class="grid"/>
+<text x="48.0" y="116.0" class="num" text-anchor="end">75%</text>
+<line x1="56" y1="62.0" x2="252" y2="62.0" class="grid"/>
+<text x="48.0" y="66.0" class="num" text-anchor="end">100%</text>
+<text x="72.3" y="280.0" class="num" text-anchor="middle">1</text>
+<text x="105.0" y="280.0" class="num" text-anchor="middle">4</text>
+<text x="137.7" y="280.0" class="num" text-anchor="middle">8</text>
+<text x="170.3" y="280.0" class="num" text-anchor="middle">16</text>
+<text x="203.0" y="280.0" class="num" text-anchor="middle">32</text>
+<text x="235.7" y="280.0" class="num" text-anchor="middle">64</text>
+<text x="154.0" y="300.0" class="" text-anchor="middle">concurrent agents</text>
+<text x="300.0" y="50.0" class="ttl" text-anchor="start">Model calls per second</text>
+<line x1="300" y1="262.0" x2="496" y2="262.0" class="grid"/>
+<text x="292.0" y="266.0" class="num" text-anchor="end">0</text>
+<line x1="300" y1="222.0" x2="496" y2="222.0" class="grid"/>
+<text x="292.0" y="226.0" class="num" text-anchor="end">2</text>
+<line x1="300" y1="182.0" x2="496" y2="182.0" class="grid"/>
+<text x="292.0" y="186.0" class="num" text-anchor="end">4</text>
+<line x1="300" y1="142.0" x2="496" y2="142.0" class="grid"/>
+<text x="292.0" y="146.0" class="num" text-anchor="end">6</text>
+<line x1="300" y1="102.0" x2="496" y2="102.0" class="grid"/>
+<text x="292.0" y="106.0" class="num" text-anchor="end">8</text>
+<line x1="300" y1="62.0" x2="496" y2="62.0" class="grid"/>
+<text x="292.0" y="66.0" class="num" text-anchor="end">10</text>
+<text x="316.3" y="280.0" class="num" text-anchor="middle">1</text>
+<text x="349.0" y="280.0" class="num" text-anchor="middle">4</text>
+<text x="381.7" y="280.0" class="num" text-anchor="middle">8</text>
+<text x="414.3" y="280.0" class="num" text-anchor="middle">16</text>
+<text x="447.0" y="280.0" class="num" text-anchor="middle">32</text>
+<text x="479.7" y="280.0" class="num" text-anchor="middle">64</text>
+<text x="398.0" y="300.0" class="" text-anchor="middle">concurrent agents</text>
+<text x="544.0" y="50.0" class="ttl" text-anchor="start">P95 time to first token</text>
+<line x1="544" y1="262.0" x2="740" y2="262.0" class="grid"/>
+<text x="536.0" y="266.0" class="num" text-anchor="end">0.1 s</text>
+<line x1="544" y1="195.3" x2="740" y2="195.3" class="grid"/>
+<text x="536.0" y="199.3" class="num" text-anchor="end">1 s</text>
+<line x1="544" y1="128.7" x2="740" y2="128.7" class="grid"/>
+<text x="536.0" y="132.7" class="num" text-anchor="end">10 s</text>
+<line x1="544" y1="62.0" x2="740" y2="62.0" class="grid"/>
+<text x="536.0" y="66.0" class="num" text-anchor="end">100 s</text>
+<text x="560.3" y="280.0" class="num" text-anchor="middle">1</text>
+<text x="593.0" y="280.0" class="num" text-anchor="middle">4</text>
+<text x="625.7" y="280.0" class="num" text-anchor="middle">8</text>
+<text x="658.3" y="280.0" class="num" text-anchor="middle">16</text>
+<text x="691.0" y="280.0" class="num" text-anchor="middle">32</text>
+<text x="723.7" y="280.0" class="num" text-anchor="middle">64</text>
+<text x="642.0" y="300.0" class="" text-anchor="middle">concurrent agents</text>
+<path d="M72.3,250.3 L105.0,223.4 L137.7,221.8 L170.3,183.1 L203.0,96.4 L235.7,63.9" class="ln s-on"/>
+<circle cx="72.3" cy="250.3" r="4" class="dot f-on"><title>1 agents: 5.9 %</title></circle>
+<circle cx="105.0" cy="223.4" r="4" class="dot f-on"><title>4 agents: 19.3 %</title></circle>
+<circle cx="137.7" cy="221.8" r="4" class="dot f-on"><title>8 agents: 20.1 %</title></circle>
+<circle cx="170.3" cy="183.1" r="4" class="dot f-on"><title>16 agents: 39.4 %</title></circle>
+<circle cx="203.0" cy="96.4" r="4" class="dot f-on"><title>32 agents: 82.8 %</title></circle>
+<circle cx="235.7" cy="63.9" r="4" class="dot f-on"><title>64 agents: 99.1 %</title></circle>
+<path d="M316.3,245.8 L349.0,209.5 L381.7,197.9 L414.3,175.3 L447.0,170.1 L479.7,239.7" class="ln s-on"/>
+<circle cx="316.3" cy="245.8" r="4" class="dot f-on"><title>1 agents: 0.81 calls/s</title></circle>
+<circle cx="349.0" cy="209.5" r="4" class="dot f-on"><title>4 agents: 2.63 calls/s</title></circle>
+<circle cx="381.7" cy="197.9" r="4" class="dot f-on"><title>8 agents: 3.20 calls/s</title></circle>
+<circle cx="414.3" cy="175.3" r="4" class="dot f-on"><title>16 agents: 4.33 calls/s</title></circle>
+<circle cx="447.0" cy="170.1" r="4" class="dot f-on"><title>32 agents: 4.60 calls/s</title></circle>
+<circle cx="479.7" cy="239.7" r="4" class="dot f-on"><title>64 agents: 1.11 calls/s</title></circle>
+<path d="M560.3,238.3 L593.0,240.7 L625.7,239.3 L658.3,233.1 L691.0,219.9 L723.7,107.6" class="ln s-on"/>
+<circle cx="560.3" cy="238.3" r="4" class="dot f-on"><title>1 agents: 227 ms</title></circle>
+<circle cx="593.0" cy="240.7" r="4" class="dot f-on"><title>4 agents: 209 ms</title></circle>
+<circle cx="625.7" cy="239.3" r="4" class="dot f-on"><title>8 agents: 219 ms</title></circle>
+<circle cx="658.3" cy="233.1" r="4" class="dot f-on"><title>16 agents: 272 ms</title></circle>
+<circle cx="691.0" cy="219.9" r="4" class="dot f-on"><title>32 agents: 428 ms</title></circle>
+<circle cx="723.7" cy="107.6" r="4" class="dot f-on"><title>64 agents: 20,684 ms</title></circle>
+<path d="M72.3,256.1 L105.0,242.7 L137.7,241.7 L170.3,217.4 L203.0,181.0 L235.7,109.5" class="ln s-fp8"/>
+<circle cx="72.3" cy="256.1" r="4" class="dot f-fp8"><title>1 agents: 2.9 %</title></circle>
+<circle cx="105.0" cy="242.7" r="4" class="dot f-fp8"><title>4 agents: 9.6 %</title></circle>
+<circle cx="137.7" cy="241.7" r="4" class="dot f-fp8"><title>8 agents: 10.2 %</title></circle>
+<circle cx="170.3" cy="217.4" r="4" class="dot f-fp8"><title>16 agents: 22.3 %</title></circle>
+<circle cx="203.0" cy="181.0" r="4" class="dot f-fp8"><title>32 agents: 40.5 %</title></circle>
+<circle cx="235.7" cy="109.5" r="4" class="dot f-fp8"><title>64 agents: 76.2 %</title></circle>
+<path d="M316.3,245.6 L349.0,205.0 L381.7,188.7 L414.3,153.0 L447.0,120.0 L479.7,95.8" class="ln s-fp8"/>
+<circle cx="316.3" cy="245.6" r="4" class="dot f-fp8"><title>1 agents: 0.82 calls/s</title></circle>
+<circle cx="349.0" cy="205.0" r="4" class="dot f-fp8"><title>4 agents: 2.85 calls/s</title></circle>
+<circle cx="381.7" cy="188.7" r="4" class="dot f-fp8"><title>8 agents: 3.67 calls/s</title></circle>
+<circle cx="414.3" cy="153.0" r="4" class="dot f-fp8"><title>16 agents: 5.45 calls/s</title></circle>
+<circle cx="447.0" cy="120.0" r="4" class="dot f-fp8"><title>32 agents: 7.10 calls/s</title></circle>
+<circle cx="479.7" cy="95.8" r="4" class="dot f-fp8"><title>64 agents: 8.31 calls/s</title></circle>
+<path d="M560.3,236.7 L593.0,242.6 L625.7,239.5 L658.3,236.7 L691.0,229.1 L723.7,218.8" class="ln s-fp8"/>
+<circle cx="560.3" cy="236.7" r="4" class="dot f-fp8"><title>1 agents: 240 ms</title></circle>
+<circle cx="593.0" cy="242.6" r="4" class="dot f-fp8"><title>4 agents: 195 ms</title></circle>
+<circle cx="625.7" cy="239.5" r="4" class="dot f-fp8"><title>8 agents: 217 ms</title></circle>
+<circle cx="658.3" cy="236.7" r="4" class="dot f-fp8"><title>16 agents: 240 ms</title></circle>
+<circle cx="691.0" cy="229.1" r="4" class="dot f-fp8"><title>32 agents: 312 ms</title></circle>
+<circle cx="723.7" cy="218.8" r="4" class="dot f-fp8"><title>64 agents: 445 ms</title></circle>
+<line x1="544" y1="175.3" x2="740" y2="175.3" class="ref"/>
+<text x="618.5" y="190.3" class="" text-anchor="middle">target: 2 s</text>
+<text x="470.7" y="89.8" class="t1" text-anchor="end">8.31</text>
+<text x="470.7" y="231.8" class="t1" text-anchor="end">1.11</text>
+<text x="226.7" y="123.6" class="t1" text-anchor="end">76%</text>
+</svg></div><p class="swipe">Swipe sideways to see the whole figure.</p>
+<figcaption><strong>Figure 6.</strong> Qwen3-8B on the G4 with caching enabled, comparing the default bf16 KV cache with an fp8 cache. The bf16 values are means of three runs and the fp8 values means of two.</figcaption>
+</figure>
+
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Agents</th>
+<th>Calls/s bf16 / fp8</th>
+<th>P95 TTFT bf16 / fp8 (ms)</th>
+<th>Time per output token bf16 / fp8 (ms)</th>
+<th>Previous turn still cached bf16 / fp8</th>
+<th>KV cache in use, peak bf16 / fp8</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="nw">1</td>
+<td class="nw">0.81 / 0.82</td>
+<td class="nw">227 / 240</td>
+<td class="nw">12.3 / 11.8</td>
+<td class="nw">99.9% / 99.9%</td>
+<td class="nw">6% / 3%</td>
+</tr>
+<tr>
+<td class="nw">4</td>
+<td class="nw">2.63 / 2.85</td>
+<td class="nw">209 / 195</td>
+<td class="nw">17.8 / 14.9</td>
+<td class="nw">99.9% / 99.9%</td>
+<td class="nw">19% / 10%</td>
+</tr>
+<tr>
+<td class="nw">8</td>
+<td class="nw">3.20 / 3.67</td>
+<td class="nw">219 / 217</td>
+<td class="nw">21.8 / 18.2</td>
+<td class="nw">99.8% / 99.9%</td>
+<td class="nw">20% / 10%</td>
+</tr>
+<tr>
+<td class="nw">16</td>
+<td class="nw">4.33 / 5.45</td>
+<td class="nw">272 / 240</td>
+<td class="nw">35.5 / 27.8</td>
+<td class="nw">99.9% / 99.9%</td>
+<td class="nw">39% / 22%</td>
+</tr>
+<tr>
+<td class="nw">32</td>
+<td class="nw">4.60 / 7.10</td>
+<td class="nw">428 / 312</td>
+<td class="nw">72.8 / 45.1</td>
+<td class="nw">99.9% / 99.9%</td>
+<td class="nw">83% / 40%</td>
+</tr>
+<tr>
+<td class="nw">64</td>
+<td class="nw">1.11 / 8.31</td>
+<td class="nw">20,684 / 445</td>
+<td class="nw">428.5 / 74.0</td>
+<td class="nw">17.8% / 99.9%</td>
+<td class="nw">99% / 76%</td>
+</tr>
+</tbody>
+</table></div>
+<p>With an fp8 cache, the G4 holds twice as many tokens, cache usage is about half as high at every load level, and no call loses its prefix at 64 agents. At that level, the G4 serves 8.31 calls per second with a P95 TTFT of 445 ms, whereas the bf16 configuration had already collapsed. Since 64 agents was the highest level tested, the capacity limit of the G4 with fp8 lies above the measured range. Generation was also faster, by 22% at 16 agents and by 38% at 32 agents. I did not profile the cause. A likely explanation is that less cache data has to be read during decoding.</p>
+<p>The cost per 1,000 calls on the G4 decreased from $0.27 to $0.15, which is lower than for any v6e configuration. The earlier ranking was thus a result of the cache data type and not of the hardware.</p>
+<p>The fp8 runs measure performance only. The replay fixes the output length and does not evaluate the generated text. At start-up, vLLM logs a warning that an fp8 cache "may cause accuracy drop without a proper scaling factor", and its documentation recommends calibrating the scaling factors on a data set <a href="#ref-21">[21]</a>. These runs used the default scaling factors. Whether an fp8 cache changes the behaviour of a coding agent over a session of 30 turns has not been tested and is the first item listed under future work.</p>
+<p class="src">Source: summary rows in <code>g4_qwen3-8b</code> and <code>g4_qwen3-8b_fp8kv</code>.</p>
+<h2 id="7-two-vllm-engines-on-the-v6e">7. Two vLLM engines on the v6e</h2>
+<p>Two vLLM engines are available for the v6e: TorchTPU, the newer PyTorch-native engine, and the JAX engine, which Google continues to maintain <a href="#ref-13">[13]</a>. I ran both on the same chip with the same model and the same sessions. Each cell of the table below lists the values for TorchTPU with an fp8 cache, JAX with an fp8 cache, and JAX with its default bf16 cache, in this order.</p>
+<figure>
+<div class="scroll"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" class="pc" role="img" aria-label="Three line charts for the TPU v6e from 1 to 16 agents with three setups. The two fp8 setups overlap up to 8 agents. At 16 agents vLLM JAX with fp8 reaches 4.44 calls per second and vLLM TorchTPU 3.74. vLLM JAX with the default bf16 cache falls to 1.38 calls per second at 16 agents and its P95 wait rises above 9 seconds.">
+<line x1="56" y1="18" x2="78" y2="18" class="ln s-on"/>
+<circle cx="67" cy="18" r="4" class="dot f-on"/>
+<text x="84.0" y="22.0" class="t1" text-anchor="start">vLLM JAX, bf16 cache (default)</text>
+<line x1="316.0" y1="18" x2="338.0" y2="18" class="ln s-fp8"/>
+<circle cx="327.0" cy="18" r="4" class="dot f-fp8"/>
+<text x="344.0" y="22.0" class="t1" text-anchor="start">vLLM TorchTPU, fp8 cache</text>
+<line x1="534.0" y1="18" x2="556.0" y2="18" class="ln s-alt"/>
+<circle cx="545.0" cy="18" r="4" class="dot f-alt"/>
+<text x="562.0" y="22.0" class="t1" text-anchor="start">vLLM JAX, fp8 cache</text>
+<text x="56.0" y="50.0" class="ttl" text-anchor="start">Previous turn still in the cache</text>
+<line x1="56" y1="262.0" x2="252" y2="262.0" class="grid"/>
+<text x="48.0" y="266.0" class="num" text-anchor="end">0%</text>
+<line x1="56" y1="212.0" x2="252" y2="212.0" class="grid"/>
+<text x="48.0" y="216.0" class="num" text-anchor="end">25%</text>
+<line x1="56" y1="162.0" x2="252" y2="162.0" class="grid"/>
+<text x="48.0" y="166.0" class="num" text-anchor="end">50%</text>
+<line x1="56" y1="112.0" x2="252" y2="112.0" class="grid"/>
+<text x="48.0" y="116.0" class="num" text-anchor="end">75%</text>
+<line x1="56" y1="62.0" x2="252" y2="62.0" class="grid"/>
+<text x="48.0" y="66.0" class="num" text-anchor="end">100%</text>
+<text x="75.6" y="280.0" class="num" text-anchor="middle">1</text>
+<text x="114.8" y="280.0" class="num" text-anchor="middle">2</text>
+<text x="154.0" y="280.0" class="num" text-anchor="middle">4</text>
+<text x="193.2" y="280.0" class="num" text-anchor="middle">8</text>
+<text x="232.4" y="280.0" class="num" text-anchor="middle">16</text>
+<text x="154.0" y="300.0" class="" text-anchor="middle">concurrent agents</text>
+<text x="300.0" y="50.0" class="ttl" text-anchor="start">Model calls per second</text>
+<line x1="300" y1="262.0" x2="496" y2="262.0" class="grid"/>
+<text x="292.0" y="266.0" class="num" text-anchor="end">0</text>
+<line x1="300" y1="222.0" x2="496" y2="222.0" class="grid"/>
+<text x="292.0" y="226.0" class="num" text-anchor="end">1</text>
+<line x1="300" y1="182.0" x2="496" y2="182.0" class="grid"/>
+<text x="292.0" y="186.0" class="num" text-anchor="end">2</text>
+<line x1="300" y1="142.0" x2="496" y2="142.0" class="grid"/>
+<text x="292.0" y="146.0" class="num" text-anchor="end">3</text>
+<line x1="300" y1="102.0" x2="496" y2="102.0" class="grid"/>
+<text x="292.0" y="106.0" class="num" text-anchor="end">4</text>
+<line x1="300" y1="62.0" x2="496" y2="62.0" class="grid"/>
+<text x="292.0" y="66.0" class="num" text-anchor="end">5</text>
+<text x="319.6" y="280.0" class="num" text-anchor="middle">1</text>
+<text x="358.8" y="280.0" class="num" text-anchor="middle">2</text>
+<text x="398.0" y="280.0" class="num" text-anchor="middle">4</text>
+<text x="437.2" y="280.0" class="num" text-anchor="middle">8</text>
+<text x="476.4" y="280.0" class="num" text-anchor="middle">16</text>
+<text x="398.0" y="300.0" class="" text-anchor="middle">concurrent agents</text>
+<text x="544.0" y="50.0" class="ttl" text-anchor="start">P95 time to first token</text>
+<line x1="544" y1="262.0" x2="740" y2="262.0" class="grid"/>
+<text x="536.0" y="266.0" class="num" text-anchor="end">0.1 s</text>
+<line x1="544" y1="162.0" x2="740" y2="162.0" class="grid"/>
+<text x="536.0" y="166.0" class="num" text-anchor="end">1 s</text>
+<line x1="544" y1="62.0" x2="740" y2="62.0" class="grid"/>
+<text x="536.0" y="66.0" class="num" text-anchor="end">10 s</text>
+<text x="563.6" y="280.0" class="num" text-anchor="middle">1</text>
+<text x="602.8" y="280.0" class="num" text-anchor="middle">2</text>
+<text x="642.0" y="280.0" class="num" text-anchor="middle">4</text>
+<text x="681.2" y="280.0" class="num" text-anchor="middle">8</text>
+<text x="720.4" y="280.0" class="num" text-anchor="middle">16</text>
+<text x="642.0" y="300.0" class="" text-anchor="middle">concurrent agents</text>
+<path d="M75.6,64.1 L114.8,64.6 L154.0,63.6 L193.2,87.4 L232.4,229.7" class="ln s-on"/>
+<circle cx="75.6" cy="64.1" r="4" class="dot f-on"><title>1 agents: 99.0 %</title></circle>
+<circle cx="114.8" cy="64.6" r="4" class="dot f-on"><title>2 agents: 98.7 %</title></circle>
+<circle cx="154.0" cy="63.6" r="4" class="dot f-on"><title>4 agents: 99.2 %</title></circle>
+<circle cx="193.2" cy="87.4" r="4" class="dot f-on"><title>8 agents: 87.3 %</title></circle>
+<circle cx="232.4" cy="229.7" r="4" class="dot f-on"><title>16 agents: 16.2 %</title></circle>
+<path d="M319.6,237.1 L358.8,217.4 L398.0,168.2 L437.2,167.8 L476.4,206.9" class="ln s-on"/>
+<circle cx="319.6" cy="237.1" r="4" class="dot f-on"><title>1 agents: 0.62 calls/s</title></circle>
+<circle cx="358.8" cy="217.4" r="4" class="dot f-on"><title>2 agents: 1.11 calls/s</title></circle>
+<circle cx="398.0" cy="168.2" r="4" class="dot f-on"><title>4 agents: 2.34 calls/s</title></circle>
+<circle cx="437.2" cy="167.8" r="4" class="dot f-on"><title>8 agents: 2.36 calls/s</title></circle>
+<circle cx="476.4" cy="206.9" r="4" class="dot f-on"><title>16 agents: 1.38 calls/s</title></circle>
+<path d="M563.6,221.7 L602.8,238.9 L642.0,228.6 L681.2,132.6 L720.4,65.7" class="ln s-on"/>
+<circle cx="563.6" cy="221.7" r="4" class="dot f-on"><title>1 agents: 253 ms</title></circle>
+<circle cx="602.8" cy="238.9" r="4" class="dot f-on"><title>2 agents: 170 ms</title></circle>
+<circle cx="642.0" cy="228.6" r="4" class="dot f-on"><title>4 agents: 216 ms</title></circle>
+<circle cx="681.2" cy="132.6" r="4" class="dot f-on"><title>8 agents: 1,969 ms</title></circle>
+<circle cx="720.4" cy="65.7" r="4" class="dot f-on"><title>16 agents: 9,185 ms</title></circle>
+<path d="M75.6,63.9 L114.8,64.7 L154.0,63.6 L193.2,64.7 L232.4,85.7" class="ln s-fp8"/>
+<circle cx="75.6" cy="63.9" r="4" class="dot f-fp8"><title>1 agents: 99.0 %</title></circle>
+<circle cx="114.8" cy="64.7" r="4" class="dot f-fp8"><title>2 agents: 98.6 %</title></circle>
+<circle cx="154.0" cy="63.6" r="4" class="dot f-fp8"><title>4 agents: 99.2 %</title></circle>
+<circle cx="193.2" cy="64.7" r="4" class="dot f-fp8"><title>8 agents: 98.7 %</title></circle>
+<circle cx="232.4" cy="85.7" r="4" class="dot f-fp8"><title>16 agents: 88.1 %</title></circle>
+<path d="M319.6,235.8 L358.8,214.7 L398.0,160.1 L437.2,130.0 L476.4,112.5" class="ln s-fp8"/>
+<circle cx="319.6" cy="235.8" r="4" class="dot f-fp8"><title>1 agents: 0.66 calls/s</title></circle>
+<circle cx="358.8" cy="214.7" r="4" class="dot f-fp8"><title>2 agents: 1.18 calls/s</title></circle>
+<circle cx="398.0" cy="160.1" r="4" class="dot f-fp8"><title>4 agents: 2.55 calls/s</title></circle>
+<circle cx="437.2" cy="130.0" r="4" class="dot f-fp8"><title>8 agents: 3.30 calls/s</title></circle>
+<circle cx="476.4" cy="112.5" r="4" class="dot f-fp8"><title>16 agents: 3.74 calls/s</title></circle>
+<path d="M563.6,222.9 L602.8,238.0 L642.0,225.1 L681.2,224.4 L720.4,132.2" class="ln s-fp8"/>
+<circle cx="563.6" cy="222.9" r="4" class="dot f-fp8"><title>1 agents: 246 ms</title></circle>
+<circle cx="602.8" cy="238.0" r="4" class="dot f-fp8"><title>2 agents: 174 ms</title></circle>
+<circle cx="642.0" cy="225.1" r="4" class="dot f-fp8"><title>4 agents: 234 ms</title></circle>
+<circle cx="681.2" cy="224.4" r="4" class="dot f-fp8"><title>8 agents: 238 ms</title></circle>
+<circle cx="720.4" cy="132.2" r="4" class="dot f-fp8"><title>16 agents: 1,986 ms</title></circle>
+<path d="M75.6,64.0 L114.8,64.7 L154.0,63.7 L193.2,64.7 L232.4,71.5" class="ln s-alt"/>
+<circle cx="75.6" cy="64.0" r="4" class="dot f-alt"><title>1 agents: 99.0 %</title></circle>
+<circle cx="114.8" cy="64.7" r="4" class="dot f-alt"><title>2 agents: 98.7 %</title></circle>
+<circle cx="154.0" cy="63.7" r="4" class="dot f-alt"><title>4 agents: 99.2 %</title></circle>
+<circle cx="193.2" cy="64.7" r="4" class="dot f-alt"><title>8 agents: 98.7 %</title></circle>
+<circle cx="232.4" cy="71.5" r="4" class="dot f-alt"><title>16 agents: 95.3 %</title></circle>
+<path d="M319.6,236.2 L358.8,215.3 L398.0,161.6 L437.2,131.3 L476.4,84.5" class="ln s-alt"/>
+<circle cx="319.6" cy="236.2" r="4" class="dot f-alt"><title>1 agents: 0.64 calls/s</title></circle>
+<circle cx="358.8" cy="215.3" r="4" class="dot f-alt"><title>2 agents: 1.17 calls/s</title></circle>
+<circle cx="398.0" cy="161.6" r="4" class="dot f-alt"><title>4 agents: 2.51 calls/s</title></circle>
+<circle cx="437.2" cy="131.3" r="4" class="dot f-alt"><title>8 agents: 3.27 calls/s</title></circle>
+<circle cx="476.4" cy="84.5" r="4" class="dot f-alt"><title>16 agents: 4.44 calls/s</title></circle>
+<path d="M563.6,219.6 L602.8,236.6 L642.0,222.5 L681.2,223.5 L720.4,173.0" class="ln s-alt"/>
+<circle cx="563.6" cy="219.6" r="4" class="dot f-alt"><title>1 agents: 266 ms</title></circle>
+<circle cx="602.8" cy="236.6" r="4" class="dot f-alt"><title>2 agents: 180 ms</title></circle>
+<circle cx="642.0" cy="222.5" r="4" class="dot f-alt"><title>4 agents: 248 ms</title></circle>
+<circle cx="681.2" cy="223.5" r="4" class="dot f-alt"><title>8 agents: 242 ms</title></circle>
+<circle cx="720.4" cy="173.0" r="4" class="dot f-alt"><title>16 agents: 776 ms</title></circle>
+<line x1="544" y1="131.9" x2="740" y2="131.9" class="ref"/>
+<text x="618.5" y="146.9" class="" text-anchor="middle">target: 2 s</text>
+<text x="467.4" y="78.4" class="t1" text-anchor="end">4.44</text>
+<text x="476.4" y="131.4" class="t1" text-anchor="middle">3.74</text>
+<text x="476.4" y="225.8" class="t1" text-anchor="middle">1.38</text>
+</svg></div><p class="swipe">Swipe sideways to see the whole figure.</p>
+<figcaption><strong>Figure 7.</strong> Qwen3-8B on one TPU v6e chip with caching enabled. Each point is the mean of three runs.</figcaption>
+</figure>
+
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Agents</th>
+<th>Calls/s</th>
+<th>P95 TTFT (ms)</th>
+<th>Time per output token (ms)</th>
+<th>Previous turn still cached</th>
+<th>KV cache in use, peak</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="nw">1</td>
+<td class="nw">0.66 / 0.64 / 0.62</td>
+<td class="nw">246 / 266 / 253</td>
+<td class="nw">14.3 / 14.4 / 14.8</td>
+<td class="nw">99.0% / 99.0% / 99.0%</td>
+<td class="nw">16% / 15% / 30%</td>
+</tr>
+<tr>
+<td class="nw">2</td>
+<td class="nw">1.18 / 1.17 / 1.11</td>
+<td class="nw">174 / 180 / 170</td>
+<td class="nw">15.0 / 15.1 / 15.8</td>
+<td class="nw">98.6% / 98.7% / 98.7%</td>
+<td class="nw">20% / 18% / 44%</td>
+</tr>
+<tr>
+<td class="nw">4</td>
+<td class="nw">2.55 / 2.51 / 2.34</td>
+<td class="nw">234 / 248 / 216</td>
+<td class="nw">18.2 / 18.5 / 21.9</td>
+<td class="nw">99.2% / 99.2% / 99.2%</td>
+<td class="nw">49% / 50% / 98%</td>
+</tr>
+<tr>
+<td class="nw">8</td>
+<td class="nw">3.30 / 3.27 / 2.36</td>
+<td class="nw">238 / 242 / 1,969</td>
+<td class="nw">21.0 / 21.1 / 27.3</td>
+<td class="nw">98.7% / 98.7% / 87.3%</td>
+<td class="nw">57% / 54% / 98%</td>
+</tr>
+<tr>
+<td class="nw">16</td>
+<td class="nw">3.74 / 4.44 / 1.38</td>
+<td class="nw">1,986 / 776 / 9,185</td>
+<td class="nw">30.0 / 30.7 / 50.5</td>
+<td class="nw">88.1% / 95.3% / 16.2%</td>
+<td class="nw">99% / 99% / 100%</td>
+</tr>
+</tbody>
+</table></div>
+<p>With the same fp8 cache, the two engines perform almost identically up to 8 agents (3.30 and 3.27 calls per second, 21.0 and 21.1 ms per output token). At 16 agents, the results diverge. JAX serves 4.44 calls per second with a P95 TTFT of 0.78 s. TorchTPU serves 3.74 calls per second with a P95 TTFT of 1.99 s (between 1.81 and 2.23 s in the three runs), which is at the latency target.</p>
+<p>I initially attributed this difference to the eviction behaviour of the two engines. The server logs suggest a different explanation. The TorchTPU server had a cache of 185,344 tokens and the JAX server a cache of 196,352 tokens, about 6% more. The TorchTPU server was started with <code>--gpu-memory-utilization 0.90</code>, as specified in the recipe, while the JAX server used its default of 0.92. TorchTPU also used slightly more memory before the cache was allocated (15.39 GiB compared with 15.26 GiB). At 16 agents, the prompts of the requests in flight amounted to roughly 180,000 tokens (16 times an average of 11.2K to 11.5K), which is close to both cache sizes. In this range, a difference of 6% in cache size is enough to change the share of calls that lose their prefix from 4% to 12% (Figure 5). The available runs do not allow the effect of the engine to be separated from the effect of the memory setting. They support two narrower statements. The engines perform equally as long as the cache has spare capacity, and close to the limit a difference of a few percent in cache memory can change the P95 TTFT by more than a factor of two.</p>
+<p>Default settings have a larger effect than the choice of engine. Started without additional flags, the JAX engine uses a bf16 cache with a capacity of 98,176 tokens. This cache is full at 4 agents, 12% of calls lose their prefix at 8 agents, and performance collapses at 16 agents. When engines are compared, or when a GPU configuration is carried over to a TPU, the cache data type and the memory limit should be checked first.</p>
+<p>Start-up time differs as well. The v6e servers needed 2 to 5 minutes to become ready when compiled programs were already cached and 4 to 6 minutes on a first start, compared with about 30 seconds for the G4 server. For a long-running server this is a one-time cost. For autoscaling it determines how quickly additional capacity becomes available.</p>
+<p class="src">Source: summary rows in <code>tpu_qwen3-8b</code> and <code>tpu_qwen3-8b_jaxfp8</code>; server start-up logs.</p>
+<h2 id="8-a-larger-hybrid-model-qwen38-27b">8. A larger hybrid model: Qwen3.8-27B</h2>
+<p>Qwen3.8-27B is a larger and more recent model with a hybrid architecture. Three out of every four of its 64 layers use linear attention, which maintains a state of fixed size instead of keys and values for every token, and every fourth layer uses full attention <a href="#ref-20">[20]</a>. I ran this model on the G4 only. Its bf16 weights require 50 GiB and do not fit on a single v6e chip. In addition, two open bug reports describe corrupted output for hybrid Qwen models on 8-chip v6e configurations, one of them only when prefix caching is enabled <a href="#ref-22">[22]</a>. I did not test those configurations.</p>
+<figure>
+<div class="scroll"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 310" class="pc" role="img" aria-label="Two line charts for Qwen3.8-27B on the G4, cache on and off. Calls per second peak at 2.13 with the cache on at 16 agents and fall to 0.46 at 32. P95 TTFT stays under one second with the cache on up to 16 agents and is above the 2 second target at every load above one agent with it off.">
+<line x1="56" y1="18" x2="78" y2="18" class="ln s-on"/>
+<circle cx="67" cy="18" r="4" class="dot f-on"/>
+<text x="84.0" y="22.0" class="t1" text-anchor="start">cache on</text>
+<line x1="162.0" y1="18" x2="184.0" y2="18" class="ln s-off"/>
+<circle cx="173.0" cy="18" r="4" class="dot f-off"/>
+<text x="190.0" y="22.0" class="t1" text-anchor="start">cache off</text>
+<text x="56.0" y="50.0" class="ttl" text-anchor="start">Model calls per second</text>
+<line x1="56" y1="252.0" x2="374" y2="252.0" class="grid"/>
+<text x="48.0" y="256.0" class="num" text-anchor="end">0</text>
+<line x1="56" y1="214.0" x2="374" y2="214.0" class="grid"/>
+<text x="48.0" y="218.0" class="num" text-anchor="end">0.5</text>
+<line x1="56" y1="176.0" x2="374" y2="176.0" class="grid"/>
+<text x="48.0" y="180.0" class="num" text-anchor="end">1</text>
+<line x1="56" y1="138.0" x2="374" y2="138.0" class="grid"/>
+<text x="48.0" y="142.0" class="num" text-anchor="end">1.5</text>
+<line x1="56" y1="100.0" x2="374" y2="100.0" class="grid"/>
+<text x="48.0" y="104.0" class="num" text-anchor="end">2</text>
+<line x1="56" y1="62.0" x2="374" y2="62.0" class="grid"/>
+<text x="48.0" y="66.0" class="num" text-anchor="end">2.5</text>
+<text x="82.5" y="270.0" class="num" text-anchor="middle">1</text>
+<text x="135.5" y="270.0" class="num" text-anchor="middle">4</text>
+<text x="188.5" y="270.0" class="num" text-anchor="middle">8</text>
+<text x="241.5" y="270.0" class="num" text-anchor="middle">16</text>
+<text x="294.5" y="270.0" class="num" text-anchor="middle">32</text>
+<text x="347.5" y="270.0" class="num" text-anchor="middle">64</text>
+<text x="215.0" y="290.0" class="" text-anchor="middle">concurrent agents</text>
+<text x="426.0" y="50.0" class="ttl" text-anchor="start">P95 time to first token</text>
+<line x1="426" y1="252.0" x2="744" y2="252.0" class="grid"/>
+<text x="418.0" y="256.0" class="num" text-anchor="end">0.1 s</text>
+<line x1="426" y1="188.7" x2="744" y2="188.7" class="grid"/>
+<text x="418.0" y="192.7" class="num" text-anchor="end">1 s</text>
+<line x1="426" y1="125.3" x2="744" y2="125.3" class="grid"/>
+<text x="418.0" y="129.3" class="num" text-anchor="end">10 s</text>
+<line x1="426" y1="62.0" x2="744" y2="62.0" class="grid"/>
+<text x="418.0" y="66.0" class="num" text-anchor="end">100 s</text>
+<text x="452.5" y="270.0" class="num" text-anchor="middle">1</text>
+<text x="505.5" y="270.0" class="num" text-anchor="middle">4</text>
+<text x="558.5" y="270.0" class="num" text-anchor="middle">8</text>
+<text x="611.5" y="270.0" class="num" text-anchor="middle">16</text>
+<text x="664.5" y="270.0" class="num" text-anchor="middle">32</text>
+<text x="717.5" y="270.0" class="num" text-anchor="middle">64</text>
+<text x="585.0" y="290.0" class="" text-anchor="middle">concurrent agents</text>
+<path d="M82.5,236.0 L135.5,227.5 L188.5,222.4 L241.5,211.5 L294.5,218.3 L347.5,216.5" class="ln s-off"/>
+<circle cx="82.5" cy="236.0" r="4" class="dot f-off"><title>1 agents: 0.21 calls/s</title></circle>
+<circle cx="135.5" cy="227.5" r="4" class="dot f-off"><title>4 agents: 0.32 calls/s</title></circle>
+<circle cx="188.5" cy="222.4" r="4" class="dot f-off"><title>8 agents: 0.39 calls/s</title></circle>
+<circle cx="241.5" cy="211.5" r="4" class="dot f-off"><title>16 agents: 0.53 calls/s</title></circle>
+<circle cx="294.5" cy="218.3" r="4" class="dot f-off"><title>32 agents: 0.44 calls/s</title></circle>
+<circle cx="347.5" cy="216.5" r="4" class="dot f-off"><title>64 agents: 0.47 calls/s</title></circle>
+<path d="M452.5,174.0 L505.5,150.5 L558.5,149.8 L611.5,139.1 L664.5,116.3 L717.5,75.7" class="ln s-off"/>
+<circle cx="452.5" cy="174.0" r="4" class="dot f-off"><title>1 agents: 1,707 ms</title></circle>
+<circle cx="505.5" cy="150.5" r="4" class="dot f-off"><title>4 agents: 4,011 ms</title></circle>
+<circle cx="558.5" cy="149.8" r="4" class="dot f-off"><title>8 agents: 4,112 ms</title></circle>
+<circle cx="611.5" cy="139.1" r="4" class="dot f-off"><title>16 agents: 6,069 ms</title></circle>
+<circle cx="664.5" cy="116.3" r="4" class="dot f-off"><title>32 agents: 13,873 ms</title></circle>
+<circle cx="717.5" cy="75.7" r="4" class="dot f-off"><title>64 agents: 60,775 ms</title></circle>
+<path d="M82.5,232.5 L135.5,156.5 L188.5,150.7 L241.5,89.9 L294.5,217.3 L347.5,210.7" class="ln s-on"/>
+<circle cx="82.5" cy="232.5" r="4" class="dot f-on"><title>1 agents: 0.26 calls/s</title></circle>
+<circle cx="135.5" cy="156.5" r="4" class="dot f-on"><title>4 agents: 1.26 calls/s</title></circle>
+<circle cx="188.5" cy="150.7" r="4" class="dot f-on"><title>8 agents: 1.33 calls/s</title></circle>
+<circle cx="241.5" cy="89.9" r="4" class="dot f-on"><title>16 agents: 2.13 calls/s</title></circle>
+<circle cx="294.5" cy="217.3" r="4" class="dot f-on"><title>32 agents: 0.46 calls/s</title></circle>
+<circle cx="347.5" cy="210.7" r="4" class="dot f-on"><title>64 agents: 0.54 calls/s</title></circle>
+<path d="M452.5,223.3 L505.5,216.9 L558.5,205.9 L611.5,201.8 L664.5,126.3 L717.5,77.3" class="ln s-on"/>
+<circle cx="452.5" cy="223.3" r="4" class="dot f-on"><title>1 agents: 284 ms</title></circle>
+<circle cx="505.5" cy="216.9" r="4" class="dot f-on"><title>4 agents: 358 ms</title></circle>
+<circle cx="558.5" cy="205.9" r="4" class="dot f-on"><title>8 agents: 535 ms</title></circle>
+<circle cx="611.5" cy="201.8" r="4" class="dot f-on"><title>16 agents: 620 ms</title></circle>
+<circle cx="664.5" cy="126.3" r="4" class="dot f-on"><title>32 agents: 9,640 ms</title></circle>
+<circle cx="717.5" cy="77.3" r="4" class="dot f-on"><title>64 agents: 57,353 ms</title></circle>
+<line x1="426" y1="169.6" x2="744" y2="169.6" class="ref"/>
+<text x="546.8" y="184.6" class="" text-anchor="middle">target: 2 s</text>
+<text x="241.5" y="80.1" class="t1" text-anchor="middle">2.13</text>
+<text x="91.5" y="249.0" class="t1" text-anchor="start">0.21</text>
+</svg></div><p class="swipe">Swipe sideways to see the whole figure.</p>
+<figcaption><strong>Figure 8.</strong> Qwen3.8-27B on the G4 with a bf16 cache. Each point is the mean of two runs.</figcaption>
+</figure>
+
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Agents</th>
+<th>Calls/s on / off</th>
+<th>P95 TTFT on / off (ms)</th>
+<th>Time per output token on / off (ms)</th>
+<th>Prompt tokens from cache</th>
+<th>Previous turn still cached</th>
+<th>KV cache in use, peak</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="nw">1</td>
+<td class="nw">0.26 / 0.21</td>
+<td class="nw">284 / 1,707</td>
+<td class="nw">36.8 / 36.7</td>
+<td class="nw">83%</td>
+<td class="nw">90.2%</td>
+<td class="nw">3%</td>
+</tr>
+<tr>
+<td class="nw">4</td>
+<td class="nw">1.26 / 0.32</td>
+<td class="nw">358 / 4,011</td>
+<td class="nw">45.8 / 180.6</td>
+<td class="nw">96%</td>
+<td class="nw">95.1%</td>
+<td class="nw">15%</td>
+</tr>
+<tr>
+<td class="nw">8</td>
+<td class="nw">1.33 / 0.39</td>
+<td class="nw">535 / 4,112</td>
+<td class="nw">52.8 / 154.1</td>
+<td class="nw">91%</td>
+<td class="nw">92.6%</td>
+<td class="nw">25%</td>
+</tr>
+<tr>
+<td class="nw">16</td>
+<td class="nw">2.13 / 0.53</td>
+<td class="nw">620 / 6,069</td>
+<td class="nw">69.3 / 274.6</td>
+<td class="nw">92%</td>
+<td class="nw">93.5%</td>
+<td class="nw">43%</td>
+</tr>
+<tr>
+<td class="nw">32</td>
+<td class="nw">0.46 / 0.44</td>
+<td class="nw">9,640 / 13,873</td>
+<td class="nw">696.3 / 710.8</td>
+<td class="nw">6%</td>
+<td class="nw">11.8%</td>
+<td class="nw">96%</td>
+</tr>
+<tr>
+<td class="nw">64</td>
+<td class="nw">0.54 / 0.47</td>
+<td class="nw">57,353 / 60,775</td>
+<td class="nw">793.2 / 710.2</td>
+<td class="nw">7%</td>
+<td class="nw">13.2%</td>
+<td class="nw">98%</td>
+</tr>
+</tbody>
+</table></div>
+<p>The benefit of caching is similar to that for the 8B model. The G4 serves 16 agents within the latency target with caching enabled (2.13 calls per second, P95 TTFT 0.62 s) and one agent with caching disabled (0.21 calls per second). After the weights are loaded, 35 GiB remain for the cache. Since only 16 layers store keys and values per token, the cache requires 79 KB per token, about half as much as for the 8B model, and holds 480,412 tokens. The limit is nevertheless reached one load level earlier than for the 8B model, and at 32 agents every call loses its prefix.</p>
+<p>Below the limit, retention is 90–95%, compared with 99.9% for the 8B model. The block size explains the difference. For hybrid models, vLLM stores the recurrent state only at block boundaries, so a cache hit can resume only at a block boundary <a href="#ref-3">[3]</a>. The server reported a block size of 832 tokens for this model. Accordingly, all cached-token counts are multiples of 832, and each turn recomputes 424 tokens on average in addition to the new ones. For an agent that adds a few hundred tokens per turn, this approximately doubles the prefill work per call. It remains far below the roughly 12,000 tokens that are processed without caching.</p>
+<p class="src">Source: summary rows in <code>g4_qwen3.8-27b</code>; <code>analysis.py</code> section C.</p>
+<h2 id="9-cost-per-call">9. Cost per call</h2>
+<figure>
+<div class="scroll"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" class="pc" role="img" aria-label="Horizontal bar chart of cost per 1,000 model calls with the cache on. G4 with fp8 cache: $0.15. v6e with vLLM JAX and fp8: $0.17. v6e with vLLM TorchTPU and fp8: $0.23. G4 with bf16: $0.27. v6e with vLLM JAX and bf16: $0.32. G4 with Qwen3.8-27B: $0.59.">
+<text x="300.0" y="22.0" class="ttl" text-anchor="start">US$ per 1,000 model calls at P95 TTFT ≤ 2 s, cache on</text>
+<text x="290.0" y="55.0" class="t1" text-anchor="end">G4 · Qwen3-8B · fp8 cache</text>
+<text x="290.0" y="71.0" class="" text-anchor="end" style="font-size:11px">64 agents</text>
+<path d="M300,44 h96.3 q4,0 4,4 v10 q0,4 -4,4 h-96.3 z" class="f-on"><title>G4 · Qwen3-8B · fp8 cache: $0.15</title></path>
+<text x="408.3" y="57.0" class="t1 num" text-anchor="start">$0.15</text>
+<text x="290.0" y="95.0" class="t1" text-anchor="end">v6e · Qwen3-8B · vLLM JAX · fp8 cache</text>
+<text x="290.0" y="111.0" class="" text-anchor="end" style="font-size:11px">16 agents</text>
+<path d="M300,84 h108.7 q4,0 4,4 v10 q0,4 -4,4 h-108.7 z" class="f-on"><title>v6e · Qwen3-8B · vLLM JAX · fp8 cache: $0.17</title></path>
+<text x="420.7" y="97.0" class="t1 num" text-anchor="start">$0.17</text>
+<text x="290.0" y="135.0" class="t1" text-anchor="end">v6e · Qwen3-8B · vLLM TorchTPU · fp8 cache</text>
+<text x="290.0" y="151.0" class="" text-anchor="end" style="font-size:11px">8 agents</text>
+<path d="M300,124 h147.5 q4,0 4,4 v10 q0,4 -4,4 h-147.5 z" class="f-on"><title>v6e · Qwen3-8B · vLLM TorchTPU · fp8 cache: $0.23</title></path>
+<text x="459.5" y="137.0" class="t1 num" text-anchor="start">$0.23</text>
+<text x="290.0" y="175.0" class="t1" text-anchor="end">G4 · Qwen3-8B · bf16 cache</text>
+<text x="290.0" y="191.0" class="" text-anchor="end" style="font-size:11px">32 agents</text>
+<path d="M300,164 h177.3 q4,0 4,4 v10 q0,4 -4,4 h-177.3 z" class="f-on"><title>G4 · Qwen3-8B · bf16 cache: $0.27</title></path>
+<text x="489.3" y="177.0" class="t1 num" text-anchor="start">$0.27</text>
+<text x="290.0" y="215.0" class="t1" text-anchor="end">v6e · Qwen3-8B · vLLM JAX · bf16 cache</text>
+<text x="290.0" y="231.0" class="" text-anchor="end" style="font-size:11px">4 agents</text>
+<path d="M300,204 h209.3 q4,0 4,4 v10 q0,4 -4,4 h-209.3 z" class="f-on"><title>v6e · Qwen3-8B · vLLM JAX · bf16 cache: $0.32</title></path>
+<text x="521.3" y="217.0" class="t1 num" text-anchor="start">$0.32</text>
+<text x="290.0" y="255.0" class="t1" text-anchor="end">G4 · Qwen3.8-27B · bf16 cache</text>
+<text x="290.0" y="271.0" class="" text-anchor="end" style="font-size:11px">16 agents</text>
+<path d="M300,244 h386.7 q4,0 4,4 v10 q0,4 -4,4 h-386.7 z" class="f-on"><title>G4 · Qwen3.8-27B · bf16 cache: $0.59</title></path>
+<text x="698.7" y="257.0" class="t1 num" text-anchor="start">$0.59</text>
+</svg></div><p class="swipe">Swipe sideways to see the whole figure.</p>
+<figcaption><strong>Figure 9.</strong> Projected cost per 1,000 model calls at the highest load level that keeps the P95 TTFT at or below 2 s, with caching enabled. For the two configurations whose P95 was at the target at their highest level (TorchTPU at 16 agents and JAX with bf16 at 8 agents), the bar uses the level below.</figcaption>
+</figure>
+
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Setup</th>
+<th>Cache</th>
+<th>Max. agents within the target</th>
+<th>Calls/s at that load</th>
+<th>$ per hour</th>
+<th>$ per 1,000 calls</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="nw">G4 · Qwen3-8B · fp8 cache</td>
+<td class="nw">on</td>
+<td class="nw">64 (highest tested)</td>
+<td class="nw">8.31</td>
+<td class="nw">4.50</td>
+<td class="nw">0.15</td>
+</tr>
+<tr>
+<td>v6e · Qwen3-8B · vLLM JAX · fp8 cache</td>
+<td class="nw">on</td>
+<td class="nw">16</td>
+<td class="nw">4.44</td>
+<td class="nw">2.70</td>
+<td class="nw">0.17</td>
+</tr>
+<tr>
+<td>v6e · Qwen3-8B · vLLM TorchTPU · fp8 cache</td>
+<td class="nw">on</td>
+<td class="nw">8 (16 at the limit)</td>
+<td class="nw">3.30 (3.74)</td>
+<td class="nw">2.70</td>
+<td class="nw">0.23 (0.20)</td>
+</tr>
+<tr>
+<td class="nw">G4 · Qwen3-8B · bf16 cache</td>
+<td class="nw">on</td>
+<td class="nw">32</td>
+<td class="nw">4.60</td>
+<td class="nw">4.50</td>
+<td class="nw">0.27</td>
+</tr>
+<tr>
+<td>v6e · Qwen3-8B · vLLM JAX · bf16 cache</td>
+<td class="nw">on</td>
+<td class="nw">4 (8 at the limit)</td>
+<td class="nw">2.34 (2.36)</td>
+<td class="nw">2.70</td>
+<td class="nw">0.32 (0.32)</td>
+</tr>
+<tr>
+<td class="nw">G4 · Qwen3.8-27B · bf16 cache</td>
+<td class="nw">on</td>
+<td class="nw">16</td>
+<td class="nw">2.13</td>
+<td class="nw">4.50</td>
+<td class="nw">0.59</td>
+</tr>
+<tr>
+<td class="nw">v6e · Qwen3-8B · vLLM TorchTPU</td>
+<td class="nw">off</td>
+<td class="nw">2</td>
+<td class="nw">0.90</td>
+<td class="nw">2.70</td>
+<td class="nw">0.83</td>
+</tr>
+<tr>
+<td class="nw">v6e · Qwen3-8B · vLLM JAX</td>
+<td class="nw">off</td>
+<td class="nw">2</td>
+<td class="nw">0.86</td>
+<td class="nw">2.70</td>
+<td class="nw">0.88</td>
+</tr>
+<tr>
+<td class="nw">G4 · Qwen3-8B</td>
+<td class="nw">off</td>
+<td class="nw">1</td>
+<td class="nw">0.57</td>
+<td class="nw">4.50</td>
+<td class="nw">2.20</td>
+</tr>
+<tr>
+<td class="nw">G4 · Qwen3.8-27B</td>
+<td class="nw">off</td>
+<td class="nw">1</td>
+<td class="nw">0.21</td>
+<td class="nw">4.50</td>
+<td class="nw">5.92</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Cost per 1,000 calls = hourly price ÷ (calls per second × 3.6). The runs with caching disabled used the same flags as the corresponding runs with caching enabled: fp8 for TorchTPU and bf16 for the others.</em></p>
+<p>One call corresponds to an average agent step with about 12,100 prompt tokens and about 100 output tokens.</p>
+<p>At the same latency target and with the same cache data type, caching reduces the cost per call by a factor of 3.6 to 10: from $2.20 to $0.27 on the G4, from $0.83 to $0.23 on the v6e, and from $5.92 to $0.59 for the 27B model. Among the configurations with caching enabled, the cache data type changes the cost by about as much as the choice of accelerator. With matching data types, the G4 has the lower cost per call and supports at least four times as many agents per chip. The v6e is the smaller unit to rent, and at $2.70 per hour it provides capacity for 16 agents at a similar cost per call.</p>
+<p>These figures are projections based on measured throughput and list prices. They assume on-demand prices in US regions as of 2026-12-30 <a href="#ref-18">[18]</a> and not the amounts billed for the runs, full utilization, no start-up time, and a single chip without routing between replicas. At 50% utilization, the cost per call doubles. With several replicas, each request has to be routed to the replica that holds its prefix, which is a separate problem <a href="#ref-25">[25]</a>.</p>
+<p class="src">Source: <code>analysis.py</code> section E.</p>
+<h2 id="10-measuring-the-hit-rate">10. Measuring the hit rate</h2>
+<p>While preparing the TPU runs, I reviewed the agentic benchmark included in the <code>tpu-inference</code> repository <a href="#ref-24">[24]</a> to see how it counts cache hits. Its report contains a line labelled "Turn 1 Prefix Cache Hits".</p>
+<p>This value is not based on cache statistics. Within each group of 16 concurrent requests, the script sorts the first-turn requests by TTFT, counts the slowest one as a miss and the remaining 15 as hits. With the default group size, the reported hit rate is therefore always 93.75%, whether or not caching is enabled, and the reported speed-up on hits compares the slowest request of each group with the others. Passing random latencies to the report function reproduces both lines. I reported the problem as issue #4099 <a href="#ref-23">[23]</a>, with a reproduction and a suggested fix, which is to read <code>cached_tokens</code> from the usage block that the script already requests. The issue is open at the time of writing.</p>
+<figure>
+<div class="scroll"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" class="pc" role="img" aria-label="Line chart of the share of prompt tokens served from the cache on the G4. It stays between 93% and 97% from 1 to 32 agents and falls to 9.2% at 64. A dashed line marks the constant 93.75% that a rank-based report prints.">
+<text x="56.0" y="30.0" class="ttl" text-anchor="start">Prompt tokens served from the cache, read from the server&#x27;s cached_tokens (G4, default cache)</text>
+<line x1="56" y1="237.0" x2="746" y2="237.0" class="grid"/>
+<text x="48.0" y="241.0" class="num" text-anchor="end">0%</text>
+<line x1="56" y1="188.2" x2="746" y2="188.2" class="grid"/>
+<text x="48.0" y="192.2" class="num" text-anchor="end">25%</text>
+<line x1="56" y1="139.5" x2="746" y2="139.5" class="grid"/>
+<text x="48.0" y="143.5" class="num" text-anchor="end">50%</text>
+<line x1="56" y1="90.8" x2="746" y2="90.8" class="grid"/>
+<text x="48.0" y="94.8" class="num" text-anchor="end">75%</text>
+<line x1="56" y1="42.0" x2="746" y2="42.0" class="grid"/>
+<text x="48.0" y="46.0" class="num" text-anchor="end">100%</text>
+<text x="113.5" y="255.0" class="num" text-anchor="middle">1</text>
+<text x="228.5" y="255.0" class="num" text-anchor="middle">4</text>
+<text x="343.5" y="255.0" class="num" text-anchor="middle">8</text>
+<text x="458.5" y="255.0" class="num" text-anchor="middle">16</text>
+<text x="573.5" y="255.0" class="num" text-anchor="middle">32</text>
+<text x="688.5" y="255.0" class="num" text-anchor="middle">64</text>
+<text x="401.0" y="275.0" class="" text-anchor="middle">concurrent agents</text>
+<line x1="56" y1="54.2" x2="746" y2="54.2" class="ref"/>
+<text x="345.8" y="69.2" class="" text-anchor="middle">a rank-based report prints 15/16 = 93.75% at every load</text>
+<path d="M113.5,55.9 L228.5,48.4 L343.5,55.2 L458.5,50.4 L573.5,51.3 L688.5,219.1" class="ln s-on"/>
+<circle cx="113.5" cy="55.9" r="4" class="dot f-on"><title>1 agents: 92.9 %</title></circle>
+<circle cx="228.5" cy="48.4" r="4" class="dot f-on"><title>4 agents: 96.7 %</title></circle>
+<circle cx="343.5" cy="55.2" r="4" class="dot f-on"><title>8 agents: 93.2 %</title></circle>
+<circle cx="458.5" cy="50.4" r="4" class="dot f-on"><title>16 agents: 95.7 %</title></circle>
+<circle cx="573.5" cy="51.3" r="4" class="dot f-on"><title>32 agents: 95.2 %</title></circle>
+<circle cx="688.5" cy="219.1" r="4" class="dot f-on"><title>64 agents: 9.2 %</title></circle>
+<text x="698.5" y="223.1" class="t1" text-anchor="start">9.2%</text>
+</svg></div><p class="swipe">Swipe sideways to see the whole figure.</p>
+<figcaption><strong>Figure 10.</strong> Hit rate on the G4 according to the per-request <code>cached_tokens</code> value reported by the server, compared with the constant value that a rank-based report prints.</figcaption>
+</figure>
+
+<p>On the G4, the measured hit rate lies between 93% and 97% from 1 to 32 agents and is 9% at 64 agents. A constant value of 93.75% is close to the measured rate over most of this range, so the problem is not apparent at low load, and the report does not show the drop that occurs when the cache overflows.</p>
+<h2 id="recommendations">Recommendations</h2>
+<ul>
+<li>Estimate capacity from memory before measuring throughput. The bytes per token follow from the model configuration, the cache size is printed in the server's start-up log, and dividing by the average context length indicated where each limit was reached in these runs.</li>
+<li>Measure cache hits with the per-request <code>cached_tokens</code> value reported by the server. A hit rate inferred from latency can be constant by construction.</li>
+<li>Monitor retention and the share of calls that lose their prefix in addition to the hit rate. The hit rate changed little until the cache overflowed, whereas the evicted share accounted for the P95 TTFT at both 4% and 12%.</li>
+<li>Report capacity at a latency target. Above the cache limit, throughput with caching enabled is the same as with caching disabled.</li>
+<li>Keep some cache memory in reserve. In every run with evictions, peak cache usage was 98% or higher, and in that range a few percent of memory determined the P95 TTFT.</li>
+<li>Use the same cache data type and the same memory limit when comparing accelerators or engines. The difference between bf16 and fp8 reversed the cost ranking of the two chips, and a memory limit of 0.90 compared with 0.92 may account for the difference between the two TPU engines.</li>
+<li>Evaluate answer quality before adopting an fp8 cache. It doubled the number of agents per chip in these runs, but its effect on the output was not measured.</li>
+<li>Replay complete sessions in a closed loop. A replay of only the first turns leaves out the long contexts for which caching matters most.</li>
+<li>Check the block size when serving hybrid models, since it limits how much of each turn can be reused.</li>
+</ul>
+<h2 id="limitations-and-future-work">Limitations and future work</h2>
+<ul>
+<li>The benchmark measures performance only. Model outputs were not evaluated, so the effect of an fp8 KV cache on answer quality is unknown.</li>
+<li>Tool execution time is not modelled. The replay sends the next turn as soon as the previous answer arrives, whereas real agents are idle while tools run. A chip would therefore support more agents than the load levels indicate, and the behaviour of the cache when idle sessions compete with active ones was not measured.</li>
+<li>Each configuration ran on one chip and one server instance, with repetitions executed back to back. The project quota allowed a single accelerator at a time, so multi-chip v6e configurations were not tested.</li>
+<li>Each load level replays a different mix of sessions. The average prompt length ranged from 8K to 18K tokens across levels, which adds variation between levels. The 8-agent level on the G4 is one example.</li>
+<li>The load levels are coarse, since each doubles the previous one, and their range is limited to 64 agents on the G4, which is below the fp8 limit, and 16 agents on the v6e.</li>
+<li>The two TPU engines ran with cache sizes that differed by 6% (Section 7).</li>
+<li>Only two models from one model family were tested, and the 27B model ran only on the G4 with a bf16 cache.</li>
+<li>Costs are projections based on list prices on a given date, full utilization, no start-up time and a single replica.</li>
+<li>SGLang on TPU is not covered. Its TorchTPU build supports only TPU7x, and its JAX build is validated for configurations with four or more chips. The result files also contain a partial reference run on an A100 (Colab) that is not used in the analysis.</li>
+</ul>
+<p>The following items are open questions for future work and are not supported by the present data.</p>
+<ul>
+<li>Compare task success with bf16 and fp8 caches on the same sessions.</li>
+<li>Add the recorded tool execution time between turns and determine at which load idle sessions start to be evicted.</li>
+<li>Run both TPU engines with the same memory limit and repeat the 16-agent level, with additional levels at 12 and 20 agents.</li>
+<li>Run a model with 27 to 32 billion parameters on a 4-chip v6e configuration.</li>
+<li>Evaluate KV-cache offloading to host memory, which the TPU engines list as a feature <a href="#ref-13">[13]</a>, as a way to raise the limit without additional accelerator memory.</li>
+</ul>
+<h2 id="about-the-figures">About the figures</h2>
+<p>All figures are generated by <code>make_figures.py</code> from the result files, without a plotting library and without manual editing. Figure 1 shows a single session that I selected manually. It contains the first 29 calls of that session, which are the calls replayed in the runs and for which the server reported token counts. Figure 2 contains every measured single-agent request, and no request exceeds the axis limit of 2 s. Figure 5 contains every measured call at that load level. The remaining figures show means over repetitions. Colours are used consistently: blue for caching enabled with the default bf16 cache, orange for caching disabled, aqua for an fp8 cache, and yellow for the second TPU engine with an fp8 cache. Values that do not appear in the summary tables, namely the linear fits, the per-call breakdown and the cache sizes, are printed by <code>analysis.py</code>.</p>
+<h2 id="reproducing-the-runs">Reproducing the runs</h2>
+<p>The benchmark consists of a single script. It starts the server, runs the load levels, and writes one summary row per run together with a record for every request.</p>
+<pre class="bash"><code># G4 (g4-standard-48), vLLM 0.33.0. For the fp8 run add: --extra=&quot;--kv-cache-dtype fp8&quot;
+python bench_v2.py run --engine vllm --hw G4 --model Qwen/Qwen3-8B --ctx 40960 \
+    --levels 1,4,8,16,32,64 --reps 3 --warmup 20 --duration 90 --drain 20 --stop-ttft 30
+
+# TPU v6e-1 (ct6e-standard-1t), vLLM TorchTPU 0.33.0, flags from the v6e recipe
+TT=&quot;--tensor-parallel-size 1 --kv-cache-dtype fp8 --max-num-batched-tokens 2048&quot;
+TT=&quot;$TT --gpu-memory-utilization 0.90 --async-scheduling&quot;
+python bench_v2.py run --engine vllm-torchtpu --hw v6e-1 --model Qwen/Qwen3-8B \
+    --ctx 36864 --levels 1,2,4,8,16 --reps 3 --warmup 20 --duration 90 --drain 20 \
+    --stop-ttft 30 --prime 60 --extra=&quot;$TT&quot;
+
+# TPU v6e-1, vLLM JAX 0.33.0. For the fp8 run add --kv-cache-dtype fp8 inside --extra
+python bench_v2.py run --engine vllm-jax --hw v6e-1 --model Qwen/Qwen3-8B \
+    --ctx 36864 --levels 1,2,4,8,16 --reps 3 --warmup 20 --duration 90 --drain 20 \
+    --stop-ttft 30 --prime 60 --extra=&quot;--tensor-parallel-size 1&quot;
+
+# Tables and cost at the latency target
+python bench_v2.py report results/*/results_*.json \
+    --price G4=4.50 --price v6e-1=2.70 --slo-ttft 2</code></pre>
+<p>The runs recorded the following package versions. On the G4: vllm 0.33.0 with torch 2.14.0 (CUDA 13.2 build). For TorchTPU: vllm-torchtpu 0.33.0, torch-tpu 0.2.0, torch 2.13.0 and libtpu 0.0.50. For JAX: vllm-tpu 0.33.0, jax 0.11.2 and libtpu 0.0.48. All servers used bf16 weights. The 27B run adds <code>--language-model-only --max-num-seqs=128</code>. The repository contains the session file, the cloud scripts that created and deleted each VM, the summary rows, the per-request records and the server logs.</p>
+<h2 id="references">References</h2>
+<ol type="1">
+<li><a id="ref-1"></a>Nebius, <em>SWE-agent-trajectories</em> (80,036 trajectories, CC-BY-4.0). <a target="_blank" rel="noopener" href="https://huggingface.co/datasets/nebius/SWE-agent-trajectories">https://huggingface.co/datasets/nebius/SWE-agent-trajectories</a></li>
+<li><a id="ref-2"></a>J. Yang, C. E. Jimenez, A. Wettig, K. Lieret et al., <em>SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering</em>, arXiv:2405.15793, 2024. <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2405.15793">https://arxiv.org/abs/2405.15793</a></li>
+<li><a id="ref-3"></a>vLLM, <em>Automatic Prefix Caching</em>, user guide (unversioned "latest" docs, read 2026-12-30). <a target="_blank" rel="noopener" href="https://docs.vllm.ai/en/latest/features/automatic_prefix_caching/">https://docs.vllm.ai/en/latest/features/automatic_prefix_caching/</a></li>
+<li><a id="ref-4"></a>vLLM, <em>Automatic Prefix Caching</em>, design document: block pool, free queue and LRU eviction (read 2026-12-30). <a target="_blank" rel="noopener" href="https://docs.vllm.ai/en/latest/design/prefix_caching/">https://docs.vllm.ai/en/latest/design/prefix_caching/</a></li>
+<li><a id="ref-5"></a>W. Kwon, Z. Li, S. Zhuang, Y. Sheng et al., <em>Efficient Memory Management for Large Language Model Serving with PagedAttention</em>, SOSP 2023, arXiv:2309.06180. <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2309.06180">https://arxiv.org/abs/2309.06180</a></li>
+<li><a id="ref-6"></a>L. Zheng, L. Yin, Z. Xie, C. Sun et al., <em>SGLang: Efficient Execution of Structured Language Model Programs</em>, arXiv:2312.07104, 2023. <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2312.07104">https://arxiv.org/abs/2312.07104</a></li>
+<li><a id="ref-7"></a>Anthropic, <em>Prompt caching</em>, Claude Platform docs (read 2026-12-30). <a target="_blank" rel="noopener" href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching">https://platform.claude.com/docs/en/build-with-claude/prompt-caching</a></li>
+<li><a id="ref-8"></a>Groq, <em>Prompt Caching</em> (read 2026-12-30). <a target="_blank" rel="noopener" href="https://console.groq.com/docs/prompt-caching">https://console.groq.com/docs/prompt-caching</a></li>
+<li><a id="ref-9"></a>B. Liu, H. Qiu, Í. Goiri, R. Fonseca, R. Bianchini, E. Choukse, <em>Agentic Coding in the Wild: Characterizing GitHub Copilot Traces at Production Scale</em>, arXiv:2608.00101, 2026. <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2608.00101">https://arxiv.org/abs/2608.00101</a></li>
+<li><a id="ref-10"></a>SemiAnalysis, <em>AgentX - InferenceXv3: Does CUDA Moat Hold up in Agentic Inferencing?</em>, 2026-08-24. <a target="_blank" rel="noopener" href="https://newsletter.semianalysis.com/p/agentx-inferencexv3-does-cuda-moat">https://newsletter.semianalysis.com/p/agentx-inferencexv3-does-cuda-moat</a></li>
+<li><a id="ref-11"></a>Artificial Analysis, <em>First results from AA-AgentPerf: the hardware benchmark for the agent era</em>, 2026-06-12. <a target="_blank" rel="noopener" href="https://artificialanalysis.ai/articles/aa-agentperf">https://artificialanalysis.ai/articles/aa-agentperf</a></li>
+<li><a id="ref-12"></a>C. H. Lau, Z. Cao, K. Wong, Y. Lai et al., <em>AgentPerfBench: A Benchmarking and Evaluation Suite for Inference Performance of Agentic LLMs</em>, arXiv:2609.34683, 2026. <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2609.34683">https://arxiv.org/abs/2609.34683</a></li>
+<li><a id="ref-13"></a>Google Developers Blog, <em>Announcing New vLLM and SGLang Inference Engines on TPU</em>, 2026-10-20. <a target="_blank" rel="noopener" href="https://developers.googleblog.com/announcing-new-vllm-and-sglang-inference-engines-on-tpu/">https://developers.googleblog.com/announcing-new-vllm-and-sglang-inference-engines-on-tpu/</a></li>
+<li><a id="ref-14"></a>vLLM Blog, <em>Introducing vLLM TorchTPU</em>, 2026-10-20. <a target="_blank" rel="noopener" href="https://vllm.ai/blog/2026-10-20-vllm-torchtpu">https://vllm.ai/blog/2026-10-20-vllm-torchtpu</a></li>
+<li><a id="ref-15"></a>vllm-torchtpu, <em>TPU v6e (Trillium) Serving Recipes</em> (main branch, read 2026-12-30). <a target="_blank" rel="noopener" href="https://github.com/vllm-project/vllm-torchtpu/blob/main/docs/deployment/v6e_recipes.md">https://github.com/vllm-project/vllm-torchtpu/blob/main/docs/deployment/v6e_recipes.md</a></li>
+<li><a id="ref-16"></a>Google Cloud, <em>TPU v6e</em> documentation: 32 GB of HBM per chip. <a target="_blank" rel="noopener" href="https://docs.cloud.google.com/tpu/docs/v6e">https://docs.cloud.google.com/tpu/docs/v6e</a></li>
+<li><a id="ref-17"></a>Google Cloud, <em>GPU machine types</em>: G4 with NVIDIA RTX PRO 6000 Blackwell Server Edition, 96 GB. <a target="_blank" rel="noopener" href="https://docs.cloud.google.com/compute/docs/gpus">https://docs.cloud.google.com/compute/docs/gpus</a></li>
+<li><a id="ref-18"></a>Google Cloud, <em>TPU Pricing</em> and <em>Accelerator-optimized VM Pricing</em> (read 2026-12-30: Trillium $2.70 per chip-hour in us-east1 and us-east5; <code>g4-standard-48</code> $4.49993 per hour). <a target="_blank" rel="noopener" href="https://cloud.google.com/tpu/pricing">https://cloud.google.com/tpu/pricing</a> · <a target="_blank" rel="noopener" href="https://cloud.google.com/products/compute/pricing/accelerator-optimized">https://cloud.google.com/products/compute/pricing/accelerator-optimized</a></li>
+<li><a id="ref-19"></a>Qwen, <em>Qwen3-8B</em> model card and <code>config.json</code>, Apache-2.0. <a target="_blank" rel="noopener" href="https://huggingface.co/Qwen/Qwen3-8B">https://huggingface.co/Qwen/Qwen3-8B</a> — A. Yang et al., <em>Qwen3 Technical Report</em>, arXiv:2505.09388, 2025. <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2505.09388">https://arxiv.org/abs/2505.09388</a></li>
+<li><a id="ref-20"></a>Qwen, <em>Qwen3.8-27B</em> model card and <code>config.json</code>, Apache-2.0. <a target="_blank" rel="noopener" href="https://huggingface.co/Qwen/Qwen3.8-27B">https://huggingface.co/Qwen/Qwen3.8-27B</a></li>
+<li><a id="ref-21"></a>vLLM, <em>Quantized KV Cache</em> (read 2026-12-30). <a target="_blank" rel="noopener" href="https://docs.vllm.ai/en/latest/features/quantization/quantized_kvcache/">https://docs.vllm.ai/en/latest/features/quantization/quantized_kvcache/</a></li>
+<li><a id="ref-22"></a>vllm-project/tpu-inference issue #3735 and vllm-project/vllm-torchtpu issue #2662, both open on 2026-12-30. <a target="_blank" rel="noopener" href="https://github.com/vllm-project/tpu-inference/issues/3735">https://github.com/vllm-project/tpu-inference/issues/3735</a> · <a target="_blank" rel="noopener" href="https://github.com/vllm-project/vllm-torchtpu/issues/2662">https://github.com/vllm-project/vllm-torchtpu/issues/2662</a></li>
+<li><a id="ref-23"></a>vllm-project/tpu-inference issue #4099, <em>Agentic benchmark counts Turn-1 prefix cache hits by TTFT rank, so it always prints (G-1)/G</em>, reported 2026-12-07, open on 2026-12-30. <a target="_blank" rel="noopener" href="https://github.com/vllm-project/tpu-inference/issues/4099">https://github.com/vllm-project/tpu-inference/issues/4099</a></li>
+<li><a id="ref-24"></a>vllm-project/tpu-inference, <code>scripts/vllm/benchmarking/agentic_benchmark/benchmark_agentic.py</code> (main branch). <a target="_blank" rel="noopener" href="https://github.com/vllm-project/tpu-inference/blob/main/scripts/vllm/benchmarking/agentic_benchmark/benchmark_agentic.py">https://github.com/vllm-project/tpu-inference/blob/main/scripts/vllm/benchmarking/agentic_benchmark/benchmark_agentic.py</a></li>
+<li><a id="ref-25"></a>Google Cloud Blog, <em>GKE Inference Gateway prefix caching accelerates AI inference</em>, 2026-06-09. <a target="_blank" rel="noopener" href="https://cloud.google.com/blog/products/containers-kubernetes/gke-inference-gateway-prefix-caching-accelerates-ai-inference/">https://cloud.google.com/blog/products/containers-kubernetes/gke-inference-gateway-prefix-caching-accelerates-ai-inference/</a></li>
+</ol>
+<h2 id="cite-this-article">Cite this article</h2>
+<p>This is an independent technical article that has not been peer reviewed. All numbers are derived from the result files and scripts named in each section.</p>
+<p>Ruoxuan Song. "How Many Agents Fit on One Chip? Prefix Caching for Coding Agents on a TPU and a GPU." December 2026. <a target="_blank" rel="noopener" href="https://srx7703.github.io/posts/prefix-caching-coding-agents/">https://srx7703.github.io/posts/prefix-caching-coding-agents/</a></p>
+<pre class="bibtex"><code>@misc{song2026agentsperchip,
+  author = {Ruoxuan Song},
+  title  = {{How Many Agents Fit on One Chip? Prefix Caching for Coding Agents
+             on a TPU and a GPU}},
+  year   = {2026},
+  month  = dec,
+  note   = {Technical article, not peer reviewed},
+  url    = {https://srx7703.github.io/posts/prefix-caching-coding-agents/}
+}</code></pre>
+
+</article>
+</main>
+</body>
+</html>
