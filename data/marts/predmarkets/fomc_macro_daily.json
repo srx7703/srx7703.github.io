@@ -8655,7 +8655,7 @@
   "date": "2026-12-30",
   "panel": "rate",
   "series": "implied_polymarket",
-  "value": 4.6188,
+  "value": 4.621,
   "segment": "2027-01"
  },
  {
@@ -8663,6 +8663,20 @@
   "panel": "rate",
   "series": "implied_kalshi",
   "value": 4.6275,
+  "segment": "2027-01"
+ },
+ {
+  "date": "2026-12-31",
+  "panel": "rate",
+  "series": "implied_polymarket",
+  "value": 4.6391,
+  "segment": "2027-01"
+ },
+ {
+  "date": "2026-12-31",
+  "panel": "rate",
+  "series": "implied_kalshi",
+  "value": 4.6375,
   "segment": "2027-01"
  },
  {
@@ -13769,6 +13783,13 @@
   "segment": null
  },
  {
+  "date": "2026-12-31",
+  "panel": "rate",
+  "series": "target",
+  "value": 4.25,
+  "segment": null
+ },
+ {
   "date": "2025-01-02",
   "panel": "rate",
   "series": "dgs2",
@@ -17235,6 +17256,13 @@
  },
  {
   "date": "2026-12-28",
+  "panel": "rate",
+  "series": "dgs2",
+  "value": 4.85,
+  "segment": null
+ },
+ {
+  "date": "2026-12-29",
   "panel": "rate",
   "series": "dgs2",
   "value": 4.85,
@@ -20720,6 +20748,13 @@
   "segment": null
  },
  {
+  "date": "2026-12-30",
+  "panel": "inflation",
+  "series": "t5yie",
+  "value": 2.15,
+  "segment": null
+ },
+ {
   "date": "2025-01-02",
   "panel": "inflation",
   "series": "t5yifr",
@@ -24199,6 +24234,13 @@
   "segment": null
  },
  {
+  "date": "2026-12-30",
+  "panel": "inflation",
+  "series": "t5yifr",
+  "value": 2.17,
+  "segment": null
+ },
+ {
   "date": "2025-01-02",
   "panel": "oil",
   "series": "wti",
@@ -27647,6 +27689,34 @@
   "panel": "oil",
   "series": "wti",
   "value": 86.64,
+  "segment": null
+ },
+ {
+  "date": "2026-12-23",
+  "panel": "oil",
+  "series": "wti",
+  "value": 84.02,
+  "segment": null
+ },
+ {
+  "date": "2026-12-24",
+  "panel": "oil",
+  "series": "wti",
+  "value": 83.18,
+  "segment": null
+ },
+ {
+  "date": "2026-12-28",
+  "panel": "oil",
+  "series": "wti",
+  "value": 82.42,
+  "segment": null
+ },
+ {
+  "date": "2026-12-29",
+  "panel": "oil",
+  "series": "wti",
+  "value": 80.9,
   "segment": null
  },
  {
@@ -31157,6 +31227,27 @@
   "segment": null
  },
  {
+  "date": "2026-12-23",
+  "panel": "oil",
+  "series": "brent",
+  "value": 90.23,
+  "segment": null
+ },
+ {
+  "date": "2026-12-24",
+  "panel": "oil",
+  "series": "brent",
+  "value": 90.11,
+  "segment": null
+ },
+ {
+  "date": "2026-12-29",
+  "panel": "oil",
+  "series": "brent",
+  "value": 88.09,
+  "segment": null
+ },
+ {
   "date": "2025-01-02",
   "panel": "claims",
   "series": "ic4wsa",
@@ -31833,6 +31924,13 @@
   "panel": "claims",
   "series": "ic4wsa",
   "value": 184.5,
+  "segment": null
+ },
+ {
+  "date": "2026-12-31",
+  "panel": "claims",
+  "series": "ic4wsa",
+  "value": 186.25,
   "segment": null
  }
 ]
